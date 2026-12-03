@@ -173,7 +173,31 @@
   font-size: var(--text-subheading);
   line-height: 1.25;
   letter-spacing: -0.015em;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+/* Legacy display sizes, kept for the pages that still use them, given the
+   same weight and tracking as the h-scale so every heading on the site
+   reads as one family. */
+@utility text-display-lg {
+  font-size: var(--text-display-lg);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@utility text-display-md {
+  font-size: var(--text-display-md);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+@utility text-display-sm {
+  font-size: var(--text-display-sm);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 @utility text-body-lg {
@@ -289,42 +313,42 @@ body {
   font-size: var(--text-display);
   line-height: 0.92;
   letter-spacing: -0.045em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-hero {
   font-size: var(--text-hero);
   line-height: 1;
   letter-spacing: -0.04em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-h1 {
   font-size: var(--text-h1);
   line-height: 1.05;
   letter-spacing: -0.035em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-h2 {
   font-size: var(--text-h2);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-h3 {
   font-size: var(--text-h3);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-h4 {
   font-size: var(--text-h4);
   line-height: 1.3;
   letter-spacing: -0.015em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @utility text-lead {
@@ -348,6 +372,17 @@ body {
   text-transform: uppercase;
   font-weight: 600;
   color: #6b6b6b;
+}
+
+/* One heading voice site-wide: Manrope, semibold, tight. Utilities above
+   override size/weight; this only catches headings with no type class. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 }
 
 @utility serif-accent {

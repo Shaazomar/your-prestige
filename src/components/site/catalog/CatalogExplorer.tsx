@@ -268,7 +268,7 @@ export function CatalogExplorer({
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 bg-stone-50/50 py-24 text-center px-4">
-              <p className="text-xl font-bold font-serif text-ink">No matching surfaces found</p>
+              <p className="text-xl font-semibold tracking-tight text-ink">No matching surfaces found</p>
               <p className="mt-2 text-xs text-stone-500 max-w-sm">
                 Try broadening your filter criteria or search terms.
               </p>
@@ -304,7 +304,7 @@ export function CatalogExplorer({
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gold">
                       {product.brand} • {product.collection}
                     </span>
-                    <h3 className="text-xl font-bold font-serif text-ink">{product.name}</h3>
+                    <h3 className="text-xl font-semibold tracking-tight text-ink">{product.name}</h3>
                     <p className="text-xs text-stone-500 mt-1">{product.description}</p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 border border-stone-200">
@@ -353,7 +353,7 @@ export function CatalogExplorer({
               <div className="flex items-center justify-between border-b border-stone-200 p-6">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-gold" />
-                  <h2 className="font-serif text-lg font-bold text-ink">Catalogue Filters</h2>
+                  <h2 className="text-lg font-semibold tracking-tight text-ink">Catalogue Filters</h2>
                 </div>
                 <button
                   onClick={() => setDrawerOpen(false)}

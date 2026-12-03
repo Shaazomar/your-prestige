@@ -37,7 +37,7 @@ export function TechnicalAccordion({ product }: TechnicalAccordionProps) {
           <div className="flex items-center gap-3">
             <FileText className="h-5 w-5 text-gold" />
             <div>
-              <h3 className="font-serif text-base font-medium text-text">
+              <h3 className="text-base font-semibold tracking-tight text-text">
                 Technical Specifications
               </h3>
               <p className="text-[11px] text-muted">
@@ -68,7 +68,7 @@ export function TechnicalAccordion({ product }: TechnicalAccordionProps) {
       {/* Desktop Specification Grid */}
       <div className="hidden md:block">
         <div className="rounded-3xl border border-line/60 bg-surface p-8 shadow-soft">
-          <h3 className="font-serif text-2xl font-light text-text mb-6">
+          <h3 className="text-2xl font-semibold tracking-tight text-text mb-6">
             Technical Specifications & Standards
           </h3>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
@@ -81,7 +81,7 @@ export function TechnicalAccordion({ product }: TechnicalAccordionProps) {
                   <CheckCircle2 className="h-3 w-3 text-gold" />
                   {item.label}
                 </div>
-                <div className="mt-1.5 font-serif text-lg text-text font-medium">
+                <div className="mt-1.5 text-lg text-text font-semibold tracking-tight">
                   {item.value}
                 </div>
               </div>

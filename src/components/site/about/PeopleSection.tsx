@@ -62,7 +62,7 @@ export function PeopleSection({
                   displayOverlayContent={true}
                   overlayContent={
                     <div className="space-y-1 text-left w-full">
-                      <h3 className="text-2xl font-serif font-bold text-white tracking-tight drop-shadow-md">
+                      <h3 className="text-2xl font-semibold text-white tracking-tight drop-shadow-md">
                         {person.name}
                       </h3>
                       <p className="text-sm font-medium text-amber-200/90 leading-snug drop-shadow-sm">

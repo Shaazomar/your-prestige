@@ -110,7 +110,7 @@ export function PortfolioGrid() {
 
                   {/* Title Overlay */}
                   <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 space-y-1">
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight">
                       {p.title}
                     </h3>
                     <div className="flex items-center gap-4 text-xs font-medium text-white/80">
@@ -137,7 +137,7 @@ export function PortfolioGrid() {
 
         {visible.length === 0 && (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 bg-stone-50/50 py-20 text-center px-4">
-            <p className="text-xl font-bold font-serif text-ink">No matching landmark projects found</p>
+            <p className="text-xl font-semibold tracking-tight text-ink">No matching landmark projects found</p>
             <p className="mt-2 text-xs text-stone-500 max-w-sm">
               Try search keywords like villa, apartment, or location.
             </p>

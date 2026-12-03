@@ -14,7 +14,7 @@ export default function ProductNotFound() {
           <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold block mb-2">
             SURFACE UNAVAILABLE
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-text">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-text">
             PRODUCT NOT FOUND
           </h1>
           <p className="mt-4 text-sm sm:text-base text-muted max-w-md mx-auto leading-relaxed">

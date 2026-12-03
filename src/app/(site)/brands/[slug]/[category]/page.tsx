@@ -91,7 +91,7 @@ export default async function BrandCategoryPage({
 
   return (
     <main className="min-h-screen bg-white">
-      <section className="pb-4 pt-8">
+      <section className="relative z-10 pb-4 pt-24 lg:pt-[7.5rem]">
         <Container size="wide">
           <Breadcrumbs
             items={[
@@ -125,6 +125,7 @@ export default async function BrandCategoryPage({
       )}
 
       <CatalogBrowser
+        compactTop
         result={result}
         lockedCategory={cat.slug}
         lockedBrand={brand.name}

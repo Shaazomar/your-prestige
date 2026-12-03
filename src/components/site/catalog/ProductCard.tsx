@@ -56,6 +56,9 @@ export function ProductCard({ product, className, priority = false, showCategory
   const href = `/products/${product.category}/${product.slug}`;
   const compared = isComparing(product.slug);
   const size = product.sizes?.[0];
+  // Tile photography is a surface texture and should fill the frame; every
+  // other section is shot as a cut-out on white, which cropping slices apart.
+  const isSurface = product.category === "tiles";
 
   /* Finish and collection often carry the same word on imported rows;
      showing it twice looks like a bug. */
@@ -67,7 +70,7 @@ export function ProductCard({ product, className, priority = false, showCategory
 
   return (
     <article className={cn("group relative flex flex-col", className)}>
-      <div className="relative overflow-hidden rounded-[1.25rem] bg-stone-100">
+      <div className={cn("relative overflow-hidden rounded-[1.25rem] ring-1 ring-line transition-shadow duration-500 group-hover:shadow-lift", isSurface ? "bg-stone-100" : "bg-white")}>
         <Link
           href={href}
           className="block focus-visible:outline-none"
@@ -81,7 +84,7 @@ export function ProductCard({ product, className, priority = false, showCategory
               priority={priority}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               placeholderLabel={product.brand}
-              className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              className={cn(isSurface ? "object-cover object-center" : "object-contain p-[10%]", "transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]")}
               lightSkeleton
             />
           </div>

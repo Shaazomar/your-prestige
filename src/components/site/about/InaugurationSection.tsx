@@ -72,7 +72,7 @@ export function InaugurationSection({ inauguration }: InaugurationSectionProps) 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-4xl font-serif font-bold text-stone-900 sm:text-5xl md:text-6xl tracking-tight leading-[1.08]"
+              className="text-4xl font-semibold text-stone-900 sm:text-5xl md:text-6xl tracking-tight leading-[1.08]"
             >
               {name}
             </motion.h2>

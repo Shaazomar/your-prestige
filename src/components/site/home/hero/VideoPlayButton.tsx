@@ -28,7 +28,7 @@ export function VideoPlayButton({ onClick }: VideoPlayButtonProps) {
             d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
             fill="none"
           />
-          <text className="font-serif text-[7.5px] uppercase tracking-[0.22em] fill-[#F6C600] font-bold">
+          <text className="text-[7.5px] uppercase tracking-[0.22em] fill-[#F6C600] font-semibold">
             <textPath href="#playCirclePath" startOffset="0%">
               • WATCH BRAND STORY • PRESTIGE TILES
             </textPath>

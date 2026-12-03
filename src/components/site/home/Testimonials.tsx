@@ -1,71 +1,95 @@
-import { Star } from "lucide-react";
-import { getPublishedTestimonials } from "@/lib/testimonials";
+import Link from "next/link";
+import { ArrowRight, Star } from "lucide-react";
+import { getPublishedTestimonials, type TestimonialItem } from "@/lib/testimonials";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { RevealStagger, RevealItem } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 
 function getInitials(name: string) {
   const cleanName = name.replace(/^(Ar\.|Dr\.|Mr\.|Mrs\.|Ms\.)\s+/i, "");
-  const parts = cleanName.split(/\s+/).filter(p => p !== "&" && p.toLowerCase() !== "and");
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
+  const parts = cleanName.split(/\s+/).filter((p) => p !== "&" && p.toLowerCase() !== "and");
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
   return parts[0] ? parts[0][0].toUpperCase() : "";
 }
 
+/**
+ * Voices: the first testimonial set at editorial scale on a dark ground, the
+ * rest as a staggered column of compact quotes beside it.
+ */
 export async function Testimonials() {
-  const testimonialsList = await getPublishedTestimonials();
+  const list = await getPublishedTestimonials();
+  if (list.length === 0) return null;
+  const [lead, ...rest] = list;
 
   return (
-    <section className="bg-[#FAF9F6] py-28 md:py-40">
+    <section className="bg-secondary py-24 lg:py-32">
       <Container size="wide">
-        <SectionHeading
-          eyebrow="Voices of Prestige"
-          title="Trusted by homeowners, architects & builders"
-          align="center"
-          className="mb-16 md:mb-20"
-        />
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16">
+          <div>
+            <p className="text-eyebrow mb-5 text-gold-ink">Voices of Prestige</p>
+            <h2 className="text-h2 max-w-2xl text-text">
+              Trusted by homeowners, <span className="serif-accent">architects &amp; builders.</span>
+            </h2>
+          </div>
+          <Link href="/testimonials" className="arrow-slide inline-flex items-center gap-2 text-sm font-semibold text-text">
+            Read all stories <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
-        <RevealStagger className="grid gap-8 md:grid-cols-2 lg:grid-cols-4" stagger={0.12}>
-          {testimonialsList.map((t, i) => (
-            <RevealItem key={t.name} className={i % 2 === 1 ? "lg:mt-8" : ""}>
-              <figure className="relative overflow-hidden flex h-full flex-col justify-between rounded-3xl border border-stone-200/60 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(246,198,0,0.08),0_10px_30px_rgba(0,0,0,0.04)] hover:border-gold/30 group">
-                {/* Large Background Quote Mark */}
-                <span className="absolute -top-6 -right-2 text-[10rem] font-serif leading-none select-none text-stone-100/70 transition-colors duration-500 group-hover:text-gold/5 pointer-events-none">
-                  &ldquo;
-                </span>
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+          <Reveal className="lg:col-span-6">
+            <figure className="relative flex h-full min-h-[26rem] flex-col overflow-hidden rounded-[1.75rem] bg-[#141412] p-8 text-white md:p-12">
+              <span aria-hidden className="pointer-events-none absolute right-8 top-6 select-none font-serif text-[12rem] leading-[0.75] text-white/[0.06]">
+                &rdquo;
+              </span>
+              <Rating value={lead.rating} />
+              <blockquote className="relative flex flex-1 items-center py-10 font-serif text-[clamp(1.75rem,3vw,2.75rem)] italic leading-[1.25] tracking-[-0.01em] text-white">
+                <p>&ldquo;{lead.quote}&rdquo;</p>
+              </blockquote>
+              <Caption t={lead} dark />
+            </figure>
+          </Reveal>
 
-                <div className="relative z-10">
-                  <div className="mb-6 flex items-center justify-between">
-                    <div className="flex gap-1" aria-label={`${t.rating} star rating`}>
-                      {Array.from({ length: t.rating }).map((_, s) => (
-                        <Star key={s} className="h-4 w-4 fill-gold text-gold" />
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-stone-500 group-hover:bg-gold/10 group-hover:text-gold transition-colors duration-500">
-                      Verified
-                    </span>
-                  </div>
-                  <blockquote className="text-[0.98rem] font-serif italic leading-relaxed text-stone-700 group-hover:text-stone-900 transition-colors duration-300">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                </div>
-
-                <figcaption className="relative z-10 mt-8 border-t border-stone-100 pt-6 flex items-center gap-4">
-                  {/* Initials Avatar Badge */}
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-stone-50 text-stone-700 font-serif font-semibold text-sm border border-stone-200/50 group-hover:bg-gold group-hover:text-black group-hover:border-gold transition-all duration-500">
-                    {getInitials(t.name)}
-                  </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:gap-6">
+            {rest.slice(0, 4).map((t, i) => (
+              <Reveal key={t.name} delay={0.06 * i} className={i % 2 === 1 ? "sm:mt-10" : ""}>
+                <figure className="flex h-full flex-col justify-between rounded-[1.5rem] bg-surface p-6 ring-1 ring-line transition-shadow duration-500 hover:shadow-lift">
                   <div>
-                    <p className="font-serif font-bold text-ink leading-tight text-[0.95rem]">{t.name}</p>
-                    <p className="mt-1 text-[10px] font-semibold tracking-wider uppercase text-stone-400">{t.role}</p>
+                    <Rating value={t.rating} />
+                    <blockquote className="mt-4 line-clamp-6 text-[0.9375rem] leading-relaxed text-muted">&ldquo;{t.quote}&rdquo;</blockquote>
                   </div>
-                </figcaption>
-              </figure>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+                  <Caption t={t} />
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
+  );
+}
+
+function Rating({ value }: { value: number }) {
+  return (
+    <div className="flex gap-0.5" role="img" aria-label={`${value} out of 5 stars`}>
+      {Array.from({ length: value }).map((_, s) => (
+        <Star key={s} className="h-4 w-4 fill-gold text-gold" />
+      ))}
+    </div>
+  );
+}
+
+function Caption({ t, dark = false }: { t: TestimonialItem; dark?: boolean }) {
+  return (
+    <figcaption className={`mt-8 flex items-center gap-3 border-t pt-5 ${dark ? "border-white/15" : "border-line"}`}>
+      <span
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-semibold ${dark ? "bg-gold text-text" : "bg-secondary text-text"}`}
+      >
+        {getInitials(t.name)}
+      </span>
+      <span>
+        <span className={`block text-[0.9375rem] font-semibold ${dark ? "text-white" : "text-text"}`}>{t.name}</span>
+        <span className={`block text-[0.75rem] ${dark ? "text-white/60" : "text-faint"}`}>{t.role}</span>
+      </span>
+    </figcaption>
   );
 }

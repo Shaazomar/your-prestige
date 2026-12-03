@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { getStorefront } from "@/lib/storefront";
+import { SPACES } from "@/lib/spaces";
+import { DepartmentHero } from "@/components/site/catalog/DepartmentHero";
 import { CatalogBrowser } from "@/components/site/catalog/CatalogBrowser";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
@@ -44,22 +45,27 @@ export default async function TilesPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const result = await searchCatalog({ ...parseFilters(sp), category: "tiles" });
+  const [result, storefront] = await Promise.all([
+    searchCatalog({ ...parseFilters(sp), category: "tiles" }),
+    getStorefront(),
+  ]);
 
   return (
     <main className="min-h-screen bg-white">
-      <section className="pb-4 pt-8">
-        <Container size="wide">
-          <Breadcrumbs items={[{ label: "Tiles" }]} />
-        </Container>
-      </section>
+      <DepartmentHero
+        section={storefront.sections.find((x) => x.slug === "tiles")}
+        brands={storefront.brands.filter((b) => b.section === "tiles")}
+        eyebrow="Tiles collection"
+        title="Premium Tiles"
+        description="Italian marble slabs, large-format porcelain and artisan ceramics — engineered surfaces with the soul of natural stone."
+        image="/premium-tile.png"
+        extraLinks={SPACES.map((x) => ({ label: x.title, href: `/applications/${x.slug}`, image: x.image }))}
+      />
 
       <CatalogBrowser
         result={result}
         lockedCategory="tiles"
-        eyebrow="Tiles Collection"
-        title="Premium Tiles"
-        description="Italian marble slabs, large-format porcelain and artisan ceramics — engineered surfaces with the soul of natural stone."
+        showHero={false}
       />
     </main>
   );

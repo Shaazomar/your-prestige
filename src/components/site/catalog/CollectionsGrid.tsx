@@ -133,7 +133,7 @@ export function CollectionsGrid({ collections }: { collections: CollectionView[]
                         {col.brandName}
                       </span>
                     )}
-                    <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">
+                    <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight">
                       {col.name}
                     </h2>
                     {col.description && (

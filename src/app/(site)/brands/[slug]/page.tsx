@@ -9,6 +9,7 @@ import { CatalogBrowser } from "@/components/site/catalog/CatalogBrowser";
 import { ProductCard } from "@/components/site/catalog/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { BrandHero } from "@/components/site/brands/BrandHero";
+import { getStorefront } from "@/lib/storefront";
 import { BrandCategoryCard } from "@/components/site/brands/BrandCategoryCard";
 import { FeaturedCollectionCard } from "@/components/site/brands/FeaturedCollectionCard";
 import {
@@ -77,23 +78,25 @@ export default async function BrandPage({
   if (!brand) notFound();
 
   const sp = await searchParams;
-  const [categories, collections, featuredProducts, featuredCollections, result] = await Promise.all([
+  const [categories, collections, featuredProducts, featuredCollections, result, storefront] = await Promise.all([
     getBrandCategories(slug),
     getBrandCollections(slug),
     getBrandFeaturedProducts({ id: brand.id, featuredProductIds: brand.featuredProductIds }),
     getBrandFeaturedCollections(slug),
     searchCatalog({ ...parseFilters(sp), brand: brand.name }),
+    getStorefront(),
   ]);
+  const showcaseBrand = storefront.brands.find((b) => b.slug === brand.slug);
 
   return (
     <>
-      <section className="pb-2 pt-8">
+      <section className="relative z-10 pb-2 pt-24 lg:pt-[7.5rem]">
         <Container size="wide">
           <Breadcrumbs items={[{ label: "Brands", href: "/brands" }, { label: brand.name }]} />
         </Container>
       </section>
 
-      <BrandHero brand={brand} />
+      <BrandHero brand={brand} showcase={showcaseBrand?.images} showcaseCover={showcaseBrand?.section === "tiles"} />
 
       {brand.productCount === 0 ? (
         <section className="py-24 text-center">

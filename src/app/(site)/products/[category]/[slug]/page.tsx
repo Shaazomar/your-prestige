@@ -235,6 +235,7 @@ export default async function ProductPage({
                 productName={product.name}
                 brand={product.brand}
                 tag={product.tag}
+                fit={product.category === "tiles" ? "cover" : "contain"}
               />
             </div>
 
@@ -255,7 +256,7 @@ export default async function ProductPage({
 
               {/* Editorial Main Heading */}
               <div>
-                <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.75rem)] font-light leading-[1.1] text-text tracking-tight">
+                <h1 className="text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.1] text-text tracking-tight">
                   {product.name}
                 </h1>
                 <p className="mt-3 text-sm md:text-base leading-relaxed text-muted font-normal max-w-xl">
@@ -320,7 +321,7 @@ export default async function ProductPage({
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold block mb-2">
                 MATERIAL DIMENSIONS & ATTRIBUTES
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light text-text">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-text">
                 Architectural Specifications
               </h2>
             </div>
@@ -331,7 +332,7 @@ export default async function ProductPage({
                   <Ruler className="h-4 w-4 text-gold" />
                   <span>FORMAT SIZES</span>
                 </div>
-                <div className="font-serif text-xl sm:text-2xl font-medium text-text">
+                <div className="text-xl sm:text-2xl font-semibold tracking-tight text-text">
                   {product.sizes[0] || "Standard"}
                 </div>
                 {product.sizes.length > 1 && (
@@ -346,7 +347,7 @@ export default async function ProductPage({
                   <Layers className="h-4 w-4 text-gold" />
                   <span>SURFACE FINISH</span>
                 </div>
-                <div className="font-serif text-xl sm:text-2xl font-medium text-text">
+                <div className="text-xl sm:text-2xl font-semibold tracking-tight text-text">
                   {product.finish}
                 </div>
                 {isTile && <p className="mt-1 text-[11px] text-muted">High durability vitrified</p>}
@@ -357,7 +358,7 @@ export default async function ProductPage({
                   <Palette className="h-4 w-4 text-gold" />
                   <span>COLOR TONE</span>
                 </div>
-                <div className="font-serif text-xl sm:text-2xl font-medium text-text">
+                <div className="text-xl sm:text-2xl font-semibold tracking-tight text-text">
                   {product.color}
                 </div>
                 {isTile && <p className="mt-1 text-[11px] text-muted">Natural mineral hue</p>}
@@ -368,7 +369,7 @@ export default async function ProductPage({
                   <Fingerprint className="h-4 w-4 text-gold" />
                   <span>TEXTURE GRAIN</span>
                 </div>
-                <div className="font-serif text-xl sm:text-2xl font-medium text-text truncate">
+                <div className="text-xl sm:text-2xl font-semibold tracking-tight text-text truncate">
                   {product.texture}
                 </div>
                 <p className="mt-1 text-[11px] text-muted">Tactile depth</p>
@@ -432,7 +433,7 @@ export default async function ProductPage({
                 <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold mb-1">
                   <Sparkles className="h-3 w-3" /> TACTILE DEPTH & ARTISANRY
                 </span>
-                <p className="font-serif text-lg md:text-xl font-light">
+                <p className="text-lg md:text-xl font-semibold tracking-tight">
                   Precision engineered to capture authentic geological movement.
                 </p>
               </div>
@@ -443,7 +444,7 @@ export default async function ProductPage({
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
                 THE MATERIAL STORY
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-text leading-[1.15]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-text leading-[1.15]">
                 Crafted for Contemporary Architectural Spaces
               </h2>
               <div className="space-y-4 text-sm sm:text-base leading-relaxed text-muted font-normal">
@@ -457,13 +458,13 @@ export default async function ProductPage({
 
               <div className="pt-4 border-t border-line/40 flex flex-wrap gap-6">
                 <div>
-                  <span className="font-serif text-2xl font-medium text-text block">
+                  <span className="text-2xl font-semibold tracking-tight text-text block">
                     Zero Maintenance
                   </span>
                   <span className="text-xs text-muted">Stain & scratch resistant</span>
                 </div>
                 <div>
-                  <span className="font-serif text-2xl font-medium text-text block">
+                  <span className="text-2xl font-semibold tracking-tight text-text block">
                     Eco Certified
                   </span>
                   <span className="text-xs text-muted">Sustainably manufactured</span>
@@ -483,7 +484,7 @@ export default async function ProductPage({
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold block mb-2">
                 APPLICATION SUITABILITY
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-text">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-text">
                 Ideal Environments
               </h2>
               <p className="mt-3 text-sm text-muted">
@@ -518,7 +519,7 @@ export default async function ProductPage({
                 <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold">
                   PRESTIGE ARCHITECTURAL COLLECTION
                 </span>
-                <h3 className="font-serif text-2xl sm:text-4xl md:text-5xl font-light leading-tight">
+                <h3 className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
                   {product.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-300 font-normal max-w-lg mx-auto">
@@ -546,7 +547,7 @@ export default async function ProductPage({
                 <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">
                   PERSONAL CONSULTATION
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light leading-snug text-white">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-snug text-white">
                   Experience {product.name} in person at our Showroom
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-300">
@@ -587,7 +588,7 @@ export default async function ProductPage({
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold block mb-2">
                   CURATED SELECTION
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light text-text">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-text">
                   Explore Similar Surfaces
                 </h2>
               </div>

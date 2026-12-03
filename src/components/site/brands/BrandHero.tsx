@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SafeImage } from "@/components/ui/SafeImage";
 import type { BrandView } from "@/lib/brands";
 
 /**
@@ -10,9 +11,62 @@ import type { BrandView } from "@/lib/brands";
  * of this: autoplay/muted/loop/playsInline is plain HTML, and the poster
  * *is* the graceful fallback while the video loads or if it never does.
  */
-export function BrandHero({ brand }: { brand: BrandView }) {
+export function BrandHero({
+  brand,
+  showcase = [],
+  showcaseCover = false,
+}: {
+  brand: BrandView;
+  /** Product photographs for the no-media fallback layout. */
+  showcase?: string[];
+  /** Fill the frames (tile textures) instead of containing cut-outs. */
+  showcaseCover?: boolean;
+}) {
   const poster = brand.heroPoster ?? brand.banner ?? brand.mobileCoverImage ?? undefined;
   const fallbackImage = brand.banner ?? brand.mobileCoverImage;
+
+  // No video and no cover image in the CMS: rather than a full-height empty
+  // black block, open editorially with the brand's own product photography.
+  // The video/image paths below are untouched — this only replaces the void.
+  if (!brand.heroVideo && !fallbackImage && showcase.length > 0) {
+    return (
+      <section className="bg-canvas pb-14 pt-6 lg:pb-20">
+        <Container size="wide">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              {brand.logo && (
+                <div className="relative mb-6 h-12 w-32">
+                  <Image src={brand.logo} alt="" fill sizes="128px" className="object-contain object-left" />
+                </div>
+              )}
+              <p className="text-eyebrow mb-4 text-gold-ink">Authorised partner</p>
+              <h1 className="text-display text-text">{brand.name}</h1>
+              <p className="text-lead mt-6 max-w-md">
+                {brand.description ?? `The complete ${brand.name} range, displayed at full scale across our Mangaluru showrooms.`}
+              </p>
+              <a
+                href="#products"
+                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-text px-7 text-sm font-semibold text-surface transition-colors hover:bg-graphite"
+              >
+                Explore {brand.productCount > 0 ? `${brand.productCount.toLocaleString("en-IN")} products` : "products"}
+                <ArrowDown className="h-4 w-4" />
+              </a>
+            </div>
+            <div className="grid grid-cols-3 grid-rows-2 gap-3 lg:col-span-7 lg:h-[30rem]">
+              {showcase.slice(0, 3).map((src, i) => (
+                <div
+                  key={src}
+                  className={`relative overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-line ${i === 0 ? "col-span-2 row-span-2 aspect-square lg:aspect-auto" : "aspect-square lg:aspect-auto"}`}
+                >
+                  <SafeImage src={src} alt="" fill priority={i === 0} sizes="(max-width:1024px) 60vw, 35vw" className={showcaseCover ? "object-cover" : "object-contain p-[12%]"} lightSkeleton />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+    );
+  }
 
   return (
     <section className="relative flex h-[70vh] min-h-[420px] w-full items-end overflow-hidden bg-ink text-ivory md:h-[82vh]">

@@ -19,6 +19,8 @@ interface CatalogueHeroProps {
    * stock photo would be worse than none.
    */
   hideMedia?: boolean;
+  /** Set when a breadcrumb row above already clears the fixed header. */
+  compactTop?: boolean;
 }
 
 export function CatalogueHero({
@@ -29,6 +31,7 @@ export function CatalogueHero({
   heroVideo,
   heroPoster,
   hideMedia = false,
+  compactTop = false,
 }: CatalogueHeroProps) {
   const [videoFailed, setVideoFailed] = useState(false);
   const showVideo = !!heroVideo && !videoFailed;
@@ -50,7 +53,7 @@ export function CatalogueHero({
       to a band rather than a full screen, so the toolbar and the first row
       of products are reachable immediately.
     */
-    <section className="relative overflow-hidden bg-white pt-24 pb-8 lg:pt-28 lg:pb-10">
+    <section className={`relative overflow-hidden bg-white pb-8 lg:pb-10 ${compactTop ? "pt-4 lg:pt-6" : "pt-24 lg:pt-28"}`}>
       {/* SVG Organic Clip Path Definition */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
@@ -80,7 +83,7 @@ export function CatalogueHero({
               initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
               animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="font-serif text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08] font-bold tracking-tight text-ink"
+              className="text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.08] font-semibold tracking-tight text-ink"
             >
               {titleLines[0]}
               {titleLines[1] && (
@@ -178,8 +181,8 @@ export function CatalogueHero({
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="absolute bottom-6 left-6 sm:left-8 z-20 rounded-2xl border border-white/30 bg-white/70 p-4 sm:p-5 shadow-lg backdrop-blur-md max-w-xs"
               >
-                <p className="text-xs font-serif font-bold text-ink leading-tight">Curated surfaces.</p>
-                <p className="text-xs font-serif font-bold text-stone-600 leading-tight">Timeless spaces.</p>
+                <p className="text-xs font-semibold tracking-tight text-ink leading-tight">Curated surfaces.</p>
+                <p className="text-xs font-semibold tracking-tight text-stone-600 leading-tight">Timeless spaces.</p>
                 <p className="text-[11px] font-medium text-stone-500 mt-1">Endless inspiration.</p>
               </motion.div>
             </div>

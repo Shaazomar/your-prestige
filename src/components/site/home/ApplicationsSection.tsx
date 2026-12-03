@@ -1,111 +1,69 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SafeImage } from "@/components/ui/SafeImage";
+import { Reveal } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
+import { SPACES } from "@/lib/spaces";
 
-const roomApplications = [
-  {
-    slug: "living-room",
-    title: "Living Room",
-    subtitle: "Elegant & Timeless",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop",
-  },
-  {
-    slug: "kitchen",
-    title: "Kitchen",
-    subtitle: "Stylish & Functional",
-    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=600&auto=format&fit=crop",
-  },
-  {
-    slug: "bathroom",
-    title: "Bathroom",
-    subtitle: "Luxury & Comfort",
-    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600&auto=format&fit=crop",
-  },
-  {
-    slug: "outdoor",
-    title: "Outdoor",
-    subtitle: "Durable & Beautiful",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=600&auto=format&fit=crop",
-  },
-  {
-    slug: "commercial",
-    title: "Commercial",
-    subtitle: "Striking & Professional",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600&auto=format&fit=crop",
-  },
-];
-
+/**
+ * Shop by space, as a staggered editorial row: the bathroom leads large,
+ * the others step down in alternating offsets with their captions set
+ * outside the photograph, so the row reads as a spread rather than a strip
+ * of identical cards.
+ */
 export function ApplicationsSection() {
+  const [lead, ...rest] = SPACES;
+
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-canvas py-20 lg:py-32">
       <Container size="wide">
-        {/* Section Header */}
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink">
-                Designed for Every Space
-              </h2>
-              <span className="h-[2px] w-8 bg-accent inline-block align-middle ml-2" />
-            </div>
-            <p className="text-xs text-slate-warm">Tailored porcelain surface solutions engineered for every architectural context.</p>
-          </div>
-
-          <Link
-            href="/applications"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-ink hover:text-accent transition-colors"
-          >
-            View all applications <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        {/* Applications Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {roomApplications.map((app, i) => (
-            <motion.div
-              key={app.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.7 }}
-            >
-              <Link
-                href={`/applications/${app.slug}`}
-                className="group relative block aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] shadow-soft hover:shadow-float transition-all duration-500"
-              >
-                <Image
-                  src={app.image}
-                  alt={app.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 20vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-
-                {/* Content Overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+          <Reveal className="lg:col-span-5">
+            <Link href={`/applications/${lead.slug}`} className="hover-zoom group block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-stone-200">
+                <SafeImage src={lead.image} alt={lead.title} fill sizes="(max-width:1024px) 100vw, 40vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7 text-white">
                   <div>
-                    <h3 className="font-bold text-base text-white group-hover:text-accent transition-colors">
-                      {app.title}
-                    </h3>
-                    <p className="text-[11px] text-stone-300 font-normal">
-                      {app.subtitle}
-                    </p>
+                    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">{lead.subtitle}</p>
+                    <h3 className="mt-1 text-h3 text-white">{lead.title}</h3>
                   </div>
-
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md group-hover:bg-accent group-hover:text-ink transition-all duration-300">
-                    <ArrowRight className="h-4 w-4" />
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-text transition-transform duration-500 group-hover:rotate-45">
+                    <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
+              </div>
+            </Link>
+          </Reveal>
+
+          <div className="lg:col-span-7 lg:pl-8">
+            <div className="mb-10 max-w-md lg:mb-14 lg:ml-auto lg:text-right">
+              <p className="text-eyebrow mb-4 text-gold-ink">Shop by space</p>
+              <h2 className="text-h2 text-text">
+                Start with the <span className="serif-accent">room</span>, not the catalogue.
+              </h2>
+              <Link href="/applications" className="arrow-slide mt-6 inline-flex items-center gap-2 text-sm font-semibold text-text">
+                All spaces <ArrowRight className="h-4 w-4" />
               </Link>
-            </motion.div>
-          ))}
+            </div>
+
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
+              {rest.map((s, i) => (
+                <li key={s.slug} className={cn(i % 2 === 1 && "md:mt-16")}>
+                  <Reveal delay={0.07 * i}>
+                    <Link href={`/applications/${s.slug}`} className="hover-zoom group block">
+                      <div className={cn("relative overflow-hidden rounded-2xl bg-stone-200", i % 2 === 0 ? "aspect-[3/4]" : "aspect-square")}>
+                        <SafeImage src={s.image} alt={s.title} fill sizes="(max-width:768px) 50vw, 15vw" className="object-cover" />
+                      </div>
+                      <p className="mt-3 text-[0.9375rem] font-medium tracking-tight text-text">{s.title}</p>
+                      <p className="text-[0.8125rem] text-faint">{s.subtitle}</p>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>

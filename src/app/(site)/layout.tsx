@@ -10,7 +10,7 @@ import { MaintenancePage } from "@/components/site/MaintenancePage";
 import { QuickViewProvider } from "@/components/site/catalog/QuickViewProvider";
 import { getMaintenanceState, getMaintenanceWhitelist, isValidBypassToken, MAINTENANCE_COOKIE } from "@/lib/maintenance";
 import { getBusiness } from "@/lib/business";
-import { getBrandNavGroups } from "@/lib/brands";
+import { getStorefront } from "@/lib/storefront";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const state = await getMaintenanceState();
@@ -30,7 +30,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     }
   }
 
-  const [business, brandGroups] = await Promise.all([getBusiness(), getBrandNavGroups()]);
+  const [business, nav] = await Promise.all([getBusiness(), getStorefront()]);
 
   return (
     <SmoothScroll>
@@ -46,7 +46,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             facebook: business.facebook,
             threads: business.threads,
           }}
-          brandGroups={brandGroups}
+          nav={nav}
         />
         <main>
           <PageTransition>{children}</PageTransition>
