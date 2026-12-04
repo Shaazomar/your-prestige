@@ -18,6 +18,7 @@ import { getShowrooms, getShowroomBySlug, formatAddress, directionsHref } from "
 import { telHref, waHref } from "@/lib/business";
 import { siteUrl } from "@/lib/site-config";
 import { resolveImageRef } from "@/lib/s3-url";
+import { snippet } from "@/lib/seo-copy";
 import { PRODUCT_INCLUDE, resolveCategory, PUBLIC_PRODUCT_WHERE } from "@/lib/products";
 
 export const revalidate = 300;
@@ -36,13 +37,17 @@ export async function generateMetadata({
   const s = await getShowroomBySlug(slug);
   if (!s) return {};
 
-  const title = `${s.name} — ${s.locality ?? s.city}`;
-  const description =
-    s.description ??
-    `Visit ${s.name} at ${formatAddress(s)}. ${s.hoursWeekdays}. Call ${s.phone} or get directions.`;
+  // "Pro Prestige, Puttur — Tiles & Sanitaryware Showroom": the branch name
+  // people search for, the town, and what it is.
+  const branded = /prestige/i.test(s.name) ? s.name : `Prestige ${s.name}`;
+  const town = s.city === "Mangaluru" ? "Mangalore" : s.city;
+  const title = `${branded}, ${town} | Tiles & Sanitaryware Showroom`;
+  const description = snippet(
+    `${branded}: Prestige showroom at ${[s.locality, s.city].filter(Boolean).join(", ")}${town !== s.city ? ` (${town})` : ""}. Tiles and sanitaryware. Call ${s.phone} or get directions.`
+  );
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/showrooms/${s.slug}` },
     openGraph: {
