@@ -35,10 +35,6 @@ production. The site now works without it.
   `us-east-2`, so moving functions to Mumbai would slow every query.
 - Image optimisation is switched off (plan quota); upload web-sized images.
 
-## Data to correct in the admin
-- Showroom "Pandeshwer" is probably meant to be "Pandeshwar".
-- "15+ Years of Craft" in the homepage story disagrees with "18+ years".
-
 ## Review the new copy
 Local pages live in `src/lib/local-pages.ts` and brand text in
 `src/lib/seo-copy.ts`. Please confirm they are accurate before launch.
