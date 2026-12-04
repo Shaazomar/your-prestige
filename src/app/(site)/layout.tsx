@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { Analytics } from "@/components/site/Analytics";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 import { MaintenancePage } from "@/components/site/MaintenancePage";
@@ -35,6 +36,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   return (
     <SmoothScroll>
       <OrganizationJsonLd />
+      <Analytics />
       <QuickViewProvider>
         <Header
           business={{

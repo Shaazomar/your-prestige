@@ -103,8 +103,9 @@ export const getBrandSitemapRows = cache(async (): Promise<SitemapRow[]> => {
         products: {
           where: PUBLIC_PRODUCT_WHERE,
           select: { category: { select: { slug: true } } },
-          // Enough to cover a brand's category set without loading its catalogue.
-          take: 500,
+          // One product per category: a plain `take` missed categories on the
+          // largest brands.
+          distinct: ["categoryId"],
         },
       },
     });

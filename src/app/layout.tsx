@@ -21,6 +21,11 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: business.name,
+  // Search Console / Bing ownership tags, set as deployment variables.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {},
+  },
   title: {
     // Prestige is not a tile-only business — the catalogue spans tiles and
     // surfaces plus bathware, sanitaryware, faucets, showers and wellness, so

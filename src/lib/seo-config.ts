@@ -13,6 +13,8 @@
  * from here; it never re-narrows the brand to "tiles".
  */
 
+const PRODUCTION_URL = "https://www.prestigetilessanitary.com";
+
 function resolveSiteUrl(): string {
   const explicit =
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -23,7 +25,9 @@ function resolveSiteUrl(): string {
       ? `https://${process.env.VERCEL_URL}`
       : undefined);
 
-  const raw = explicit ?? "https://prestigetiles.in";
+  // `prestigetiles.in` was a placeholder the business never owned. Ignore it
+  // even if a deployment variable still names it.
+  const raw = explicit && !explicit.includes("prestigetiles.in") ? explicit : PRODUCTION_URL;
   // Trailing slashes produce "https://site.com//path" canonicals.
   return raw.replace(/\/+$/, "");
 }

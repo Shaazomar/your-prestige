@@ -219,18 +219,30 @@ export interface BrandCategoryView {
 export const getBrandCategories = cache(
   async (brandSlug: string): Promise<BrandCategoryView[]> => {
     try {
-      const catSelect = {
+      const baseSelect = {
         id: true,
         slug: true,
         name: true,
         image: true,
         bannerImage: true,
-        video: true,
-        videoPoster: true,
         description: true,
         sortOrder: true,
         parent: { select: { slug: true } },
       } as const;
+      // `video`, `videoPoster` and `brandId` come from a hand-written SQL file
+      // that not every database has had applied. Without these fallbacks the
+      // whole query throws and every /brands/[slug]/[category] page 404s.
+      const findCategories = async (where: Prisma.CategoryWhereInput) => {
+        try {
+          return await prisma.category.findMany({
+            where,
+            select: { ...baseSelect, video: true, videoPoster: true },
+          });
+        } catch {
+          const rows = await prisma.category.findMany({ where, select: baseSelect });
+          return rows.map((r) => ({ ...r, video: null as string | null, videoPoster: null as string | null }));
+        }
+      };
 
       const brand = await prisma.brand.findUnique({ where: { slug: brandSlug }, select: { id: true } });
       if (!brand) return [];
@@ -244,18 +256,12 @@ export const getBrandCategories = cache(
         // Categories an admin created *for this brand*. Listed even while
         // empty, so a brand's structure is browsable (with a proper empty
         // state) before its products are filed.
-        prisma.category.findMany({
-          where: { brandId: brand.id, published: true, deletedAt: null },
-          select: catSelect,
-        }),
+        findCategories({ brandId: brand.id, published: true, deletedAt: null }).catch(() => []),
       ]);
 
       const productCategoryIds = rows.map((r) => r.categoryId).filter((id): id is string => !!id);
       const derived = productCategoryIds.length
-        ? await prisma.category.findMany({
-            where: { id: { in: productCategoryIds }, deletedAt: null },
-            select: catSelect,
-          })
+        ? await findCategories({ id: { in: productCategoryIds }, deletedAt: null })
         : [];
 
       const byId = new Map([...derived, ...owned].map((c) => [c.id, c]));
