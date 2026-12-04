@@ -58,7 +58,7 @@ export default async function TilesPage({
         eyebrow="Tiles collection"
         title="Premium Tiles"
         description="Italian marble slabs, large-format porcelain and artisan ceramics — engineered surfaces with the soul of natural stone."
-        image="/premium-tile.png"
+        image="/premium-tile.webp"
         extraLinks={SPACES.map((x) => ({ label: x.title, href: `/applications/${x.slug}`, image: x.image }))}
       />
 

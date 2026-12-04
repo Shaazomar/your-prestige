@@ -98,7 +98,7 @@ function SectionPanel({ nav, sectionSlug }: { nav: StorefrontData; sectionSlug: 
   const preview = categories[hovered];
   const brands = nav.brands.filter((b) => b.section === sectionSlug);
   const title = sectionSlug === "bathware" ? "Bathware" : "Tiles";
-  const fallbackImage = sectionSlug === "bathware" ? "/bathrooms.png" : "/premium-tile.png";
+  const fallbackImage = sectionSlug === "bathware" ? "/bathrooms.webp" : "/premium-tile.webp";
 
   // Split long category lists into two columns, Samsung-style.
   const half = Math.ceil(categories.length / 2);

@@ -47,7 +47,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
           {bath && (
             <Reveal className="col-span-2 lg:col-span-5 lg:row-span-3">
               <Link href={bath.href} className="hover-zoom group relative block h-[26rem] overflow-hidden rounded-[1.5rem] bg-[#141412] lg:h-full">
-                <SafeImage src="/bathrooms.png" alt="Bathware" fill sizes="(max-width:1024px) 100vw, 42vw" className="object-cover opacity-90" />
+                <SafeImage src="/bathrooms.webp" alt="Bathware" fill sizes="(max-width:1024px) 100vw, 42vw" className="object-cover opacity-90" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">
@@ -71,7 +71,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
           {tiles && (
             <Reveal delay={0.08} className="col-span-2 lg:col-span-7 lg:row-span-2">
               <Link href={tiles.href} className="hover-zoom group relative block h-64 overflow-hidden rounded-[1.5rem] bg-stone-200 lg:h-full">
-                <SafeImage src="/premium-tile.png" alt="Tiles" fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover" />
+                <SafeImage src="/premium-tile.webp" alt="Tiles" fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 max-w-sm p-6 text-white md:p-8">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">

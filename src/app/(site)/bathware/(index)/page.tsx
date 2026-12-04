@@ -50,7 +50,7 @@ export default async function BathwarePage({
         eyebrow="Sanitary collection"
         title="Luxury Sanitaryware"
         description="Faucets, wellness systems, freestanding tubs and sculptural basins from the world's finest houses."
-        image="/bathrooms.png"
+        image="/bathrooms.webp"
       />
 
       <CatalogBrowser result={result} showCategoryOnCards showHero={false} />

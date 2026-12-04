@@ -27,3 +27,18 @@ These need account access, so they cannot be done in code.
 ## Optional database change
 `prisma/sql/2026-10-13-brand-categories-and-orders.sql` has not been applied to
 production. The site now works without it.
+
+## Speed
+- The homepage hero video is about 50 MB. Upload a compressed copy (720p–1080p,
+  no audio, ideally under 8 MB) through the admin. This is the biggest win left.
+- Keep Vercel functions in the US East region: the database is in AWS
+  `us-east-2`, so moving functions to Mumbai would slow every query.
+- Image optimisation is switched off (plan quota); upload web-sized images.
+
+## Data to correct in the admin
+- Showroom "Pandeshwer" is probably meant to be "Pandeshwar".
+- "15+ Years of Craft" in the homepage story disagrees with "18+ years".
+
+## Review the new copy
+Local pages live in `src/lib/local-pages.ts` and brand text in
+`src/lib/seo-copy.ts`. Please confirm they are accurate before launch.
