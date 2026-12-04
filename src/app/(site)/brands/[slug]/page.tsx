@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Download, ExternalLink, Layers } from "lucide-react";
+import { ArrowUpRight, Download, ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Reveal, RevealStagger, RevealItem } from "@/components/motion/Reveal";
+import { RevealStagger, RevealItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { CatalogBrowser } from "@/components/site/catalog/CatalogBrowser";
-import { ProductCard } from "@/components/site/catalog/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { BrandHero } from "@/components/site/brands/BrandHero";
-import { getStorefront } from "@/lib/storefront";
 import { SeoContent } from "@/components/site/SeoContent";
 import { brandCopy } from "@/lib/seo-copy";
 import { getShowrooms } from "@/lib/showrooms";
@@ -26,11 +24,10 @@ import {
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { buildBrandMetadata } from "@/lib/seo-metadata";
-import { siteUrl } from "@/lib/site-config";
 
 /**
- * A brand's dedicated mini-website — hero, categories, featured products and
- * collections, then the full faceted catalogue for everything else.
+ * A brand's page: hero (video, cover or top products), its categories and
+ * collections, then one searchable catalogue of everything it sells.
  */
 
 export const revalidate = 600;
@@ -81,83 +78,61 @@ export default async function BrandPage({
   if (!brand) notFound();
 
   const sp = await searchParams;
-  const [categories, collections, featuredProducts, featuredCollections, result, storefront, showrooms] = await Promise.all([
+  const [categories, collections, featuredProducts, featuredCollections, result, showrooms] = await Promise.all([
     getBrandCategories(slug),
     getBrandCollections(slug),
     getBrandFeaturedProducts({ id: brand.id, featuredProductIds: brand.featuredProductIds }),
     getBrandFeaturedCollections(slug),
     searchCatalog({ ...parseFilters(sp), brand: brand.name }),
-    getStorefront(),
     getShowrooms(),
   ]);
-  const showcaseBrand = storefront.brands.find((b) => b.slug === brand.slug);
+  const outline = "inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-[0.8125rem] font-semibold text-text transition-colors hover:border-line-strong";
 
   return (
     <>
-      <section className="relative z-10 pb-2 pt-24 lg:pt-[7.5rem]">
+      <div className="bg-canvas pb-4 pt-24 lg:pt-[8.25rem]">
         <Container size="wide">
-          <Breadcrumbs items={[{ label: "Brands", href: "/brands" }, { label: brand.name }]} />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumbs items={[{ label: "Brands", href: "/brands" }, { label: brand.name }]} />
+            <div className="flex flex-wrap gap-2">
+              {brand.catalogPdf && (
+                <a href={brand.catalogPdf} target="_blank" rel="noopener noreferrer" className={outline}>
+                  <Download className="h-4 w-4" /> Catalogue PDF
+                </a>
+              )}
+              {brand.website && (
+                <a href={brand.website} target="_blank" rel="noopener noreferrer" className={outline}>
+                  <ExternalLink className="h-4 w-4" /> Brand site
+                </a>
+              )}
+              <Link href="/book-visit" className={outline}>
+                Book a viewing
+              </Link>
+            </div>
+          </div>
         </Container>
-      </section>
+      </div>
 
-      <BrandHero brand={brand} showcase={showcaseBrand?.images} showcaseCover={showcaseBrand?.section === "tiles"} />
+      <BrandHero brand={brand} topProducts={featuredProducts} />
 
       {brand.productCount === 0 ? (
-        <section className="py-24 text-center">
+        <section className="bg-canvas py-20 text-center">
           <Container>
-            <p className="text-lg text-ink/50">No products available in this collection yet.</p>
-            <p className="mt-2 text-sm text-ink/35">Check back soon, or explore another brand.</p>
-            <div className="mt-8">
-              <ButtonLink href="/brands">Browse All Brands</ButtonLink>
+            <p className="text-lead">No {brand.name} products are listed online yet. Ask us what is in the showrooms.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <ButtonLink href="/contact">Enquire</ButtonLink>
+              <ButtonLink href="/brands" variant="outline">All brands</ButtonLink>
             </div>
           </Container>
         </section>
       ) : (
         <>
-          <section className="py-12">
-            <Container>
-              <div className="flex flex-wrap items-center gap-6 rounded-3xl border border-ink/8 bg-white/60 p-8">
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm text-ink/50">
-                    {brand.productCount} product{brand.productCount === 1 ? "" : "s"} across{" "}
-                    {brand.categoryCount} categor{brand.categoryCount === 1 ? "y" : "ies"}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {brand.catalogPdf && (
-                    <a
-                      href={brand.catalogPdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-ink/10 px-5 py-2.5 text-sm transition-colors hover:border-gold/50"
-                    >
-                      <Download className="h-4 w-4" /> Catalogue PDF
-                    </a>
-                  )}
-                  {brand.website && (
-                    <a
-                      href={brand.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-ink/10 px-5 py-2.5 text-sm transition-colors hover:border-gold/50"
-                    >
-                      <ExternalLink className="h-4 w-4" /> Brand site
-                    </a>
-                  )}
-                  <ButtonLink href="/book-visit">Book a Viewing</ButtonLink>
-                </div>
-              </div>
-            </Container>
-          </section>
-
-          {categories.length > 0 && (
-            <section className="pb-16">
-              <Container>
-                <Reveal>
-                  <p className="text-eyebrow mb-5 flex items-center gap-2 text-ink/40">
-                    <Layers className="h-3.5 w-3.5" /> Shop by Category
-                  </p>
-                </Reveal>
+          {categories.length > 1 && (
+            <section className="bg-canvas py-12 lg:py-16">
+              <Container size="wide">
+                <h2 className="text-h3 mb-6 text-text">
+                  Shop {brand.name} <span className="serif-accent">by category</span>
+                </h2>
                 <RevealStagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {categories.map((c) => (
                     <RevealItem key={c.slug}>
@@ -170,11 +145,9 @@ export default async function BrandPage({
           )}
 
           {featuredCollections.length > 0 && (
-            <section className="pb-16">
-              <Container>
-                <Reveal>
-                  <p className="text-eyebrow mb-5 text-ink/40">Featured Collections</p>
-                </Reveal>
+            <section className="bg-canvas pb-12">
+              <Container size="wide">
+                <h2 className="text-h4 mb-5 text-text">Featured collections</h2>
                 <RevealStagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                   {featuredCollections.map((c) => (
                     <RevealItem key={c.slug}>
@@ -186,56 +159,23 @@ export default async function BrandPage({
             </section>
           )}
 
-          {featuredProducts.length > 0 && (
-            <section className="pb-16">
-              <Container>
-                <div className="mb-5 flex items-end justify-between">
-                  <Reveal>
-                    <p className="text-eyebrow text-ink/40">Featured from {brand.name}</p>
-                  </Reveal>
-                  <Link
-                    href="#products"
-                    className="hidden items-center gap-1.5 text-sm text-gold hover:underline sm:inline-flex"
-                  >
-                    View All {brand.name} Products <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-                  {featuredProducts.map((p) => (
-                    <ProductCard key={p.slug} product={p} />
-                  ))}
-                </div>
-              </Container>
-            </section>
-          )}
-
-          {collections.length > 1 && (
-            <section className="pb-8">
-              <Container>
-                <Reveal>
-                  <p className="text-eyebrow mb-4 flex items-center gap-2 text-ink/40">
-                    <Layers className="h-3.5 w-3.5" /> Collections
-                  </p>
-                </Reveal>
-                <RevealStagger className="flex flex-wrap gap-3">
+          <div id="products" className="scroll-mt-28 border-t border-line bg-white pt-10">
+            <Container size="wide">
+              <h2 className="text-h3 mb-4 text-text">All {brand.name} products</h2>
+              {collections.length > 1 && (
+                <ul className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]" aria-label="Collections">
                   {collections.map((c) => (
-                    <RevealItem key={c.name}>
-                      <Link
-                        href={`/brands/${brand.slug}?collection=${encodeURIComponent(c.name)}`}
-                        className="group inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm transition-colors hover:border-gold/50"
-                      >
+                    <li key={c.name} className="shrink-0">
+                      <Link href={`/brands/${brand.slug}?collection=${encodeURIComponent(c.name)}#products`} className={outline}>
                         {c.name}
-                        <span className="text-ink/35">{c.count}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-gold opacity-0 transition-opacity group-hover:opacity-100" />
+                        <span className="font-normal text-faint">{c.count}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-faint" />
                       </Link>
-                    </RevealItem>
+                    </li>
                   ))}
-                </RevealStagger>
-              </Container>
-            </section>
-          )}
-
-          <div id="products" className="scroll-mt-24">
+                </ul>
+              )}
+            </Container>
             <CatalogBrowser result={result} lockedBrand={brand.name} showHero={false} />
           </div>
         </>

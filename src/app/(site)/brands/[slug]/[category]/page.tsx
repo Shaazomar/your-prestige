@@ -11,7 +11,6 @@ import { buildBrandCategoryMetadata } from "@/lib/seo-metadata";
 import { SeoContent } from "@/components/site/SeoContent";
 import { brandCopy } from "@/lib/seo-copy";
 import { getShowrooms } from "@/lib/showrooms";
-import { siteUrl } from "@/lib/site-config";
 
 /**
  * A brand's single category — e.g. `/brands/jaquar/faucets` — the narrower
