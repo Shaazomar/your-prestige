@@ -3,6 +3,7 @@ import { ArrowDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import type { BrandView } from "@/lib/brands";
+import { isAuthorisedBrand } from "@/lib/seo-copy";
 
 /**
  * Full-bleed brand hero. Video is optional and never blocks render — the
@@ -39,7 +40,7 @@ export function BrandHero({
                   <Image src={brand.logo} alt="" fill sizes="128px" className="object-contain object-left" />
                 </div>
               )}
-              <p className="text-eyebrow mb-4 text-gold-ink">Authorised partner</p>
+              <p className="text-eyebrow mb-4 text-gold-ink">{isAuthorisedBrand(brand.slug) ? "Authorised dealer" : "Available at Prestige"}</p>
               <h1 className="text-display text-text">{brand.name}</h1>
               <p className="text-lead mt-6 max-w-md">
                 {brand.description ?? `The complete ${brand.name} range, displayed at full scale across our Mangaluru showrooms.`}

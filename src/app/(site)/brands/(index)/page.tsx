@@ -10,9 +10,9 @@ import { siteUrl } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Brands",
+  title: { absolute: "Jaquar, Essco, Artize & Tile Brands in Mangalore | Prestige" },
   description:
-    "Authorised partners for premium Indian and international brands — Jaquar, Artize, Essco and more, across our Mangaluru showrooms.",
+    "Jaquar (authorised dealer), Artize, Essco and tile brands in Mangalore (Mangaluru). Browse products by brand and visit our showrooms.",
   // Was unset: no canonical at all, on the page every brand and brand ×
   // category page ultimately links back to.
   alternates: { canonical: `${siteUrl}/brands` },

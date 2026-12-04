@@ -45,10 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const isMangaluruArea = cities.includes("Mangaluru");
 
   const title = isMangaluruArea
-    ? "Prestige | Tiles, Bathware & Sanitaryware in Mangaluru"
+    ? "Prestige | Tiles, Bathware & Sanitaryware in Mangalore"
     : DEFAULT_TITLE;
   const description = isMangaluruArea
-    ? `Premium tiles, surfaces, bathware, sanitaryware, faucets and showers from the world's leading brands — displayed at full scale across our showrooms in ${cities.join(", ")}.`
+    ? `Premium tiles, surfaces, bathware, sanitaryware, faucets and showers from the world's leading brands — displayed at full scale across our showrooms in ${cities.join(", ").replace("Mangaluru", "Mangalore (Mangaluru)")}.`
     : DEFAULT_DESCRIPTION;
 
   const base: Metadata = {

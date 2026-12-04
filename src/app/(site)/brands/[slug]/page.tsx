@@ -10,6 +10,9 @@ import { ProductCard } from "@/components/site/catalog/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { BrandHero } from "@/components/site/brands/BrandHero";
 import { getStorefront } from "@/lib/storefront";
+import { SeoContent } from "@/components/site/SeoContent";
+import { brandCopy } from "@/lib/seo-copy";
+import { getShowrooms } from "@/lib/showrooms";
 import { BrandCategoryCard } from "@/components/site/brands/BrandCategoryCard";
 import { FeaturedCollectionCard } from "@/components/site/brands/FeaturedCollectionCard";
 import {
@@ -78,13 +81,14 @@ export default async function BrandPage({
   if (!brand) notFound();
 
   const sp = await searchParams;
-  const [categories, collections, featuredProducts, featuredCollections, result, storefront] = await Promise.all([
+  const [categories, collections, featuredProducts, featuredCollections, result, storefront, showrooms] = await Promise.all([
     getBrandCategories(slug),
     getBrandCollections(slug),
     getBrandFeaturedProducts({ id: brand.id, featuredProductIds: brand.featuredProductIds }),
     getBrandFeaturedCollections(slug),
     searchCatalog({ ...parseFilters(sp), brand: brand.name }),
     getStorefront(),
+    getShowrooms(),
   ]);
   const showcaseBrand = storefront.brands.find((b) => b.slug === brand.slug);
 
@@ -235,6 +239,19 @@ export default async function BrandPage({
             <CatalogBrowser result={result} lockedBrand={brand.name} showHero={false} />
           </div>
         </>
+      )}
+
+      {brand.productCount > 0 && (
+        <SeoContent
+          copy={brandCopy({
+            brandName: brand.name,
+            brandSlug: brand.slug,
+            count: brand.productCount,
+            categoryNames: categories.map((c) => c.name),
+            showrooms,
+          })}
+          links={categories.map((c) => ({ label: `${brand.name} ${c.name}`, href: `/brands/${brand.slug}/${c.slug}` }))}
+        />
       )}
     </>
   );

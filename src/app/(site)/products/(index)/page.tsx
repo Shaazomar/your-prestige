@@ -28,7 +28,7 @@ export async function generateMetadata({
   // filter surface of any of them, had been missed.
   const count = await countPublishedProducts();
   return buildCategoryMetadata({
-    name: "The Catalogue",
+    name: "Tiles & Bathroom Products",
     path: "/products",
     count,
     description:
