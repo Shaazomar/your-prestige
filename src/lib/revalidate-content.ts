@@ -1,4 +1,5 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/catalog-cache";
 import { resolveCategory } from "@/lib/products";
 
 /**
@@ -18,6 +19,8 @@ import { resolveCategory } from "@/lib/products";
 
 function safeRevalidate(path: string) {
   try {
+    // The cached database reads behind the page, then the page itself.
+    revalidateTag(CATALOG_TAG);
     revalidatePath(path);
   } catch (err) {
     // Not fatal: the write is already committed and the page will refresh when

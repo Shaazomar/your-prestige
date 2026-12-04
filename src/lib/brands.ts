@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { cachedRead } from "@/lib/catalog-cache";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { brands as fallbackBrandNames } from "@/lib/demo-content";
@@ -140,8 +141,9 @@ export const getBrands = cache(async (): Promise<BrandView[]> => {
   }
 });
 
-export const getBrandBySlug = cache(async (slug: string): Promise<BrandView | null> => {
-  try {
+const loadBrandBySlug = cachedRead(
+  "loadBrandBySlug",
+  async (slug: string): Promise<BrandView | null> => {
     const b = await prisma.brand.findFirst({
       where: { slug, published: true, deletedAt: null },
       select: {
@@ -158,10 +160,16 @@ export const getBrandBySlug = cache(async (slug: string): Promise<BrandView | nu
     });
 
     return toBrandView(b, b._count.products, distinctCategories.length);
+  }
+);
+
+export async function getBrandBySlug(slug: string): Promise<BrandView | null> {
+  try {
+    return await loadBrandBySlug(slug);
   } catch {
     return null;
   }
-});
+}
 
 /**
  * The real bathware category labels (Faucets, Showers, ...) — see
@@ -181,24 +189,29 @@ const CATEGORY_LABELS = new Set(
 );
 
 /** Collections this brand has in the catalogue — the spine of its library page. */
-export const getBrandCollections = cache(
+const loadBrandCollections = cachedRead(
+  "loadBrandCollections",
   async (brandSlug: string): Promise<{ name: string; count: number }[]> => {
-    try {
-      const rows = await prisma.product.groupBy({
-        by: ["collection"],
-        where: { ...PUBLIC_PRODUCT_WHERE, brand: { slug: brandSlug } },
-        _count: { _all: true },
-      });
-      return rows
-        .filter((r): r is typeof r & { collection: string } => !!r.collection)
-        .filter((r) => !CATEGORY_LABELS.has(r.collection.trim().toLowerCase()))
-        .map((r) => ({ name: r.collection, count: r._count._all }))
-        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-    } catch {
-      return [];
-    }
+    const rows = await prisma.product.groupBy({
+      by: ["collection"],
+      where: { ...PUBLIC_PRODUCT_WHERE, brand: { slug: brandSlug } },
+      _count: { _all: true },
+    });
+    return rows
+      .filter((r): r is typeof r & { collection: string } => !!r.collection)
+      .filter((r) => !CATEGORY_LABELS.has(r.collection.trim().toLowerCase()))
+      .map((r) => ({ name: r.collection, count: r._count._all }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }
 );
+
+export async function getBrandCollections(brandSlug: string): Promise<{ name: string; count: number }[]> {
+  try {
+    return await loadBrandCollections(brandSlug);
+  } catch {
+    return [];
+  }
+}
 
 export interface BrandCategoryView {
   slug: string;
@@ -216,97 +229,102 @@ export interface BrandCategoryView {
 }
 
 /** This brand's category breakdown — the spine of its `/brands/[slug]` navigation. */
-export const getBrandCategories = cache(
+const loadBrandCategories = cachedRead(
+  "loadBrandCategories",
   async (brandSlug: string): Promise<BrandCategoryView[]> => {
-    try {
-      const baseSelect = {
-        id: true,
-        slug: true,
-        name: true,
-        image: true,
-        bannerImage: true,
-        description: true,
-        sortOrder: true,
-        parent: { select: { slug: true } },
-      } as const;
-      // `video`, `videoPoster` and `brandId` come from a hand-written SQL file
-      // that not every database has had applied. Without these fallbacks the
-      // whole query throws and every /brands/[slug]/[category] page 404s.
-      const findCategories = async (where: Prisma.CategoryWhereInput) => {
-        try {
-          return await prisma.category.findMany({
-            where,
-            select: { ...baseSelect, video: true, videoPoster: true },
-          });
-        } catch {
-          const rows = await prisma.category.findMany({ where, select: baseSelect });
-          return rows.map((r) => ({ ...r, video: null as string | null, videoPoster: null as string | null }));
-        }
-      };
+    const baseSelect = {
+      id: true,
+      slug: true,
+      name: true,
+      image: true,
+      bannerImage: true,
+      description: true,
+      sortOrder: true,
+      parent: { select: { slug: true } },
+    } as const;
+    // `video`, `videoPoster` and `brandId` come from a hand-written SQL file
+    // that not every database has had applied. Without these fallbacks the
+    // whole query throws and every /brands/[slug]/[category] page 404s.
+    const findCategories = async (where: Prisma.CategoryWhereInput) => {
+      try {
+        return await prisma.category.findMany({
+          where,
+          select: { ...baseSelect, video: true, videoPoster: true },
+        });
+      } catch {
+        const rows = await prisma.category.findMany({ where, select: baseSelect });
+        return rows.map((r) => ({ ...r, video: null as string | null, videoPoster: null as string | null }));
+      }
+    };
 
-      const brand = await prisma.brand.findUnique({ where: { slug: brandSlug }, select: { id: true } });
-      if (!brand) return [];
+    const brand = await prisma.brand.findUnique({ where: { slug: brandSlug }, select: { id: true } });
+    if (!brand) return [];
 
-      const [rows, owned] = await Promise.all([
-        prisma.product.groupBy({
-          by: ["categoryId"],
-          where: { ...PUBLIC_PRODUCT_WHERE, brand: { slug: brandSlug } },
-          _count: { _all: true },
-        }),
-        // Categories an admin created *for this brand*. Listed even while
-        // empty, so a brand's structure is browsable (with a proper empty
-        // state) before its products are filed.
-        findCategories({ brandId: brand.id, published: true, deletedAt: null }).catch(() => []),
-      ]);
+    const [rows, owned] = await Promise.all([
+      prisma.product.groupBy({
+        by: ["categoryId"],
+        where: { ...PUBLIC_PRODUCT_WHERE, brand: { slug: brandSlug } },
+        _count: { _all: true },
+      }),
+      // Categories an admin created *for this brand*. Listed even while
+      // empty, so a brand's structure is browsable (with a proper empty
+      // state) before its products are filed.
+      findCategories({ brandId: brand.id, published: true, deletedAt: null }).catch(() => []),
+    ]);
 
-      const productCategoryIds = rows.map((r) => r.categoryId).filter((id): id is string => !!id);
-      const derived = productCategoryIds.length
-        ? await findCategories({ id: { in: productCategoryIds }, deletedAt: null })
-        : [];
+    const productCategoryIds = rows.map((r) => r.categoryId).filter((id): id is string => !!id);
+    const derived = productCategoryIds.length
+      ? await findCategories({ id: { in: productCategoryIds }, deletedAt: null })
+      : [];
 
-      const byId = new Map([...derived, ...owned].map((c) => [c.id, c]));
-      const directCount = new Map(rows.map((r) => [r.categoryId, r._count._all]));
+    const byId = new Map([...derived, ...owned].map((c) => [c.id, c]));
+    const directCount = new Map(rows.map((r) => [r.categoryId, r._count._all]));
 
-      // The page behind each chip lists the category's whole subtree, so the
-      // chip counts it the same way. `groupBy` above only says which
-      // categories this brand files products in — 48 brand/category pairs in
-      // the catalogue have products on both a category and its children, and
-      // those chips used to under-report.
-      const allIds = [...byId.keys()];
-      const subtreeCounts = allIds.length
-        ? await getSubtreeProductCounts(allIds, brand.id)
-        : new Map<string, number>();
+    // The page behind each chip lists the category's whole subtree, so the
+    // chip counts it the same way. `groupBy` above only says which
+    // categories this brand files products in — 48 brand/category pairs in
+    // the catalogue have products on both a category and its children, and
+    // those chips used to under-report.
+    const allIds = [...byId.keys()];
+    const subtreeCounts = allIds.length
+      ? await getSubtreeProductCounts(allIds, brand.id)
+      : new Map<string, number>();
 
-      return allIds
-        .map((id) => {
-          const cat = byId.get(id)!;
-          return {
-            view: {
-              slug: cat.slug,
-              name: cat.name,
-              count: Number(subtreeCounts.get(id) ?? directCount.get(id) ?? 0),
-              image: resolveImageRef(cat.image),
-              description: cat.description,
-              banner: resolveImageRef(cat.bannerImage),
-              video: cat.video,
-              videoPoster: resolveImageRef(cat.videoPoster),
-              parentSlug: cat.parent?.slug ?? null,
-            } satisfies BrandCategoryView,
-            sortOrder: cat.sortOrder,
-          };
-        })
-        // Admin ordering first (all zeros today, so existing pages keep their
-        // by-count order), then the old by-count / by-name rule as the tiebreak.
-        .sort(
-          (a, b) =>
-            a.sortOrder - b.sortOrder || b.view.count - a.view.count || a.view.name.localeCompare(b.view.name)
-        )
-        .map((x) => x.view);
-    } catch {
-      return [];
-    }
+    return allIds
+      .map((id) => {
+        const cat = byId.get(id)!;
+        return {
+          view: {
+            slug: cat.slug,
+            name: cat.name,
+            count: Number(subtreeCounts.get(id) ?? directCount.get(id) ?? 0),
+            image: resolveImageRef(cat.image),
+            description: cat.description,
+            banner: resolveImageRef(cat.bannerImage),
+            video: cat.video,
+            videoPoster: resolveImageRef(cat.videoPoster),
+            parentSlug: cat.parent?.slug ?? null,
+          } satisfies BrandCategoryView,
+          sortOrder: cat.sortOrder,
+        };
+      })
+      // Admin ordering first (all zeros today, so existing pages keep their
+      // by-count order), then the old by-count / by-name rule as the tiebreak.
+      .sort(
+        (a, b) =>
+          a.sortOrder - b.sortOrder || b.view.count - a.view.count || a.view.name.localeCompare(b.view.name)
+      )
+      .map((x) => x.view);
   }
 );
+
+export async function getBrandCategories(brandSlug: string): Promise<BrandCategoryView[]> {
+  try {
+    return await loadBrandCategories(brandSlug);
+  } catch {
+    return [];
+  }
+}
 
 /**
  * Products to feature on the brand's hero page. Curated via
@@ -319,63 +337,73 @@ export const getBrandCategories = cache(
  * the time it needs featured products, and this page already fires a dozen-
  * plus small queries in parallel, so skipping an avoidable one matters.
  */
-export const getBrandFeaturedProducts = cache(
-  async (brand: { id: string; featuredProductIds: BrandView["featuredProductIds"] }, limit = 8) => {
-    try {
-      const curatedIds = Array.isArray(brand.featuredProductIds)
-        ? (brand.featuredProductIds as unknown[]).filter((v): v is string => typeof v === "string")
-        : [];
+const loadBrandFeaturedProducts = cachedRead(
+  "loadBrandFeaturedProducts",
+  async (brand: { id: string; featuredProductIds: BrandView["featuredProductIds"] }, limit: number = 8) => {
+    const curatedIds = Array.isArray(brand.featuredProductIds)
+      ? (brand.featuredProductIds as unknown[]).filter((v): v is string => typeof v === "string")
+      : [];
 
-      if (curatedIds.length > 0) {
-        const rows = await prisma.product.findMany({
-          where: { id: { in: curatedIds }, ...PUBLIC_PRODUCT_WHERE },
-          include: PRODUCT_INCLUDE,
-        });
-        const byId = new Map(rows.map((r) => [r.id, r]));
-        const ordered = curatedIds.map((id) => byId.get(id)).filter((r): r is NonNullable<typeof r> => !!r);
-        if (ordered.length > 0) return ordered.slice(0, limit).map(toCatalogProduct);
-      }
-
-      const fallback = await prisma.product.findMany({
-        where: { brandId: brand.id, ...PUBLIC_PRODUCT_WHERE },
+    if (curatedIds.length > 0) {
+      const rows = await prisma.product.findMany({
+        where: { id: { in: curatedIds }, ...PUBLIC_PRODUCT_WHERE },
         include: PRODUCT_INCLUDE,
-        orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
-        take: limit,
       });
-      return fallback.map(toCatalogProduct);
-    } catch {
-      return [];
+      const byId = new Map(rows.map((r) => [r.id, r]));
+      const ordered = curatedIds.map((id) => byId.get(id)).filter((r): r is NonNullable<typeof r> => !!r);
+      if (ordered.length > 0) return ordered.slice(0, limit).map(toCatalogProduct);
     }
+
+    const fallback = await prisma.product.findMany({
+      where: { brandId: brand.id, ...PUBLIC_PRODUCT_WHERE },
+      include: PRODUCT_INCLUDE,
+      orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
+      take: limit,
+    });
+    return fallback.map(toCatalogProduct);
   }
 );
+
+export async function getBrandFeaturedProducts(brand: { id: string; featuredProductIds: BrandView["featuredProductIds"] }, limit: number = 8) {
+  try {
+    return await loadBrandFeaturedProducts(brand, limit);
+  } catch {
+    return [];
+  }
+}
 
 /** Admin-curated "Featured Collections" for this brand (e.g. Jaquar → "Signature Bath"). */
-export const getBrandFeaturedCollections = cache(
+const loadBrandFeaturedCollections = cachedRead(
+  "loadBrandFeaturedCollections",
   async (brandSlug: string) => {
-    try {
-      const rows = await prisma.collection.findMany({
-        where: { brand: { slug: brandSlug }, published: true, deletedAt: null },
-        orderBy: { sortOrder: "asc" },
-        select: {
-          slug: true,
-          name: true,
-          description: true,
-          image: true,
-          _count: { select: { products: { where: PUBLIC_PRODUCT_WHERE } } },
-        },
-      });
-      return rows.map((r) => ({
-        slug: r.slug,
-        name: r.name,
-        description: r.description,
-        image: resolveImageRef(r.image),
-        count: r._count.products,
-      }));
-    } catch {
-      return [];
-    }
+    const rows = await prisma.collection.findMany({
+      where: { brand: { slug: brandSlug }, published: true, deletedAt: null },
+      orderBy: { sortOrder: "asc" },
+      select: {
+        slug: true,
+        name: true,
+        description: true,
+        image: true,
+        _count: { select: { products: { where: PUBLIC_PRODUCT_WHERE } } },
+      },
+    });
+    return rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      description: r.description,
+      image: resolveImageRef(r.image),
+      count: r._count.products,
+    }));
   }
 );
+
+export async function getBrandFeaturedCollections(brandSlug: string) {
+  try {
+    return await loadBrandFeaturedCollections(brandSlug);
+  } catch {
+    return [];
+  }
+}
 
 /**
  * The live "Bathware" category tree (children of the `bathware` parent, with

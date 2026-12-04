@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/catalog-cache";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
@@ -154,6 +155,7 @@ export async function reorderBrand(id: string, direction: "up" | "down") {
 
   await logAudit({ action: "brand.reorder", entity: "Brand", entityId: id, meta: { direction } });
   // Order shows on the brand index and in the shared mega-menu / footer.
+  revalidateTag(CATALOG_TAG);
   revalidatePath("/brands");
   revalidatePath("/");
 }
