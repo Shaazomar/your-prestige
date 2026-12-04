@@ -32,7 +32,7 @@ export function StatsSection() {
                 <div className="flex h-12 w-12 items-center justify-center text-accent mb-4 transition-all duration-500 group-hover:scale-110">
                   <stat.icon className="h-6 w-6" />
                 </div>
-                <p className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-1 transition-all duration-500 group-hover:scale-105 group-hover:text-accent">
+                <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-1 transition-all duration-500 group-hover:scale-105 group-hover:text-accent">
                   {stat.value}
                 </p>
                 <p className="text-xs text-slate-warm font-medium max-w-[140px] transition-colors duration-300 group-hover:text-ink">

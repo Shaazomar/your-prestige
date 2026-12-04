@@ -4,13 +4,14 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { Analytics } from "@/components/site/Analytics";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 import { MaintenancePage } from "@/components/site/MaintenancePage";
 import { QuickViewProvider } from "@/components/site/catalog/QuickViewProvider";
 import { getMaintenanceState, getMaintenanceWhitelist, isValidBypassToken, MAINTENANCE_COOKIE } from "@/lib/maintenance";
 import { getBusiness } from "@/lib/business";
-import { getBrandNavGroups } from "@/lib/brands";
+import { getStorefront } from "@/lib/storefront";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const state = await getMaintenanceState();
@@ -30,11 +31,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     }
   }
 
-  const [business, brandGroups] = await Promise.all([getBusiness(), getBrandNavGroups()]);
+  const [business, nav] = await Promise.all([getBusiness(), getStorefront()]);
 
   return (
     <SmoothScroll>
       <OrganizationJsonLd />
+      <Analytics />
       <QuickViewProvider>
         <Header
           business={{
@@ -46,7 +48,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             facebook: business.facebook,
             threads: business.threads,
           }}
-          brandGroups={brandGroups}
+          nav={nav}
         />
         <main>
           <PageTransition>{children}</PageTransition>

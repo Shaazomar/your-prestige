@@ -17,6 +17,7 @@ import { getCatalogProducts } from "@/lib/products";
 import { getBusiness, telHref } from "@/lib/business";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-config";
+import type { LocalPage } from "@/lib/local-pages";
 
 /**
  * Local-SEO landing pages at root URLs — /tiles-mangaluru, /jaquar-dealer-mangaluru.
@@ -90,9 +91,14 @@ export default async function LandingPage({
     getCatalogProducts({ limit: 6 }),
   ]);
 
+  // Bundled pages name showrooms by slug and carry their own catalogue links.
+  const { showroomSlugs = [], links = [] } = page as Partial<LocalPage>;
+  const bundled = page.id.startsWith("local-");
   const showrooms = page.showroomIds.length
     ? allShowrooms.filter((s) => page.showroomIds.includes(s.id))
-    : allShowrooms;
+    : showroomSlugs.length
+      ? allShowrooms.filter((s) => showroomSlugs.includes(s.slug))
+      : allShowrooms;
 
   /**
    * A `Service` describing what this page offers and where, provided by the
@@ -197,7 +203,9 @@ export default async function LandingPage({
               {showrooms.map((s) => (
                 <RevealItem key={s.id}>
                   <div className="flex h-full flex-col rounded-3xl border hairline bg-white p-7">
-                    <h3 className="font-semibold tracking-tight">{s.name}</h3>
+                    <h3 className="font-semibold tracking-tight">
+                      <Link href={`/showrooms/${s.slug}`} className="hover:underline">{s.name}</Link>
+                    </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/50">
                       {formatAddress(s)}
                     </p>
@@ -228,7 +236,24 @@ export default async function LandingPage({
       )}
 
       {/* A genuine route into the catalogue, not a dead end */}
-      {products.length > 0 && (
+      {links.length > 0 && (
+        <section className="pb-16">
+          <Container>
+            <ul className="flex flex-wrap gap-3">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <ButtonLink href={l.href} variant="outline">
+                    {l.label}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </ButtonLink>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+
+      {!bundled && products.length > 0 && (
         <section className="py-20 md:py-28">
           <Container>
             <SectionHeading

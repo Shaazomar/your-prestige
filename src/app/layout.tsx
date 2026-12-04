@@ -21,6 +21,11 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: business.name,
+  // Search Console / Bing ownership tags, set as deployment variables.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {},
+  },
   title: {
     // Prestige is not a tile-only business — the catalogue spans tiles and
     // surfaces plus bathware, sanitaryware, faucets, showers and wellness, so
@@ -72,8 +77,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${manrope.variable} ${instrument.variable} antialiased`}>
+    // Font variables live on <html>: the `--font-sans`/`--font-serif` theme
+    // tokens are declared on :root and resolve var(--font-manrope) there, so
+    // the next/font variables must exist at that level or the stack is invalid.
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

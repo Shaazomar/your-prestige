@@ -18,6 +18,8 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // One-off data scripts, not part of the app.
+      "scratch/**",
     ],
   },
 ];

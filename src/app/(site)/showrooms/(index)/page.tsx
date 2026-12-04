@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const showrooms = await getShowrooms();
   const cities = showroomCities(showrooms).join(", ");
   return {
-    title: "Our Showrooms",
-    description: `Visit any of our ${showrooms.length} showrooms across ${cities}. Full tile and sanitaryware displays, design consultation and directions.`,
+    title: { absolute: "Prestige Showrooms in Mangalore, Puttur & Moodbidri" },
+    description: `${showrooms.length} Prestige showrooms in ${cities.replace("Mangaluru", "Mangalore")}: ${showrooms.map((s) => s.name).join(", ")}. Addresses, hours and directions.`,
     alternates: { canonical: "/showrooms" },
   };
 }

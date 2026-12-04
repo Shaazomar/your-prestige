@@ -1,13 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SafeImage } from "@/components/ui/SafeImage";
 import type { HomepageHeroInput } from "@/app/admin/(dashboard)/content/homepage/schema";
-import { HeroVideo } from "./hero/HeroVideo";
+import { StageMedia } from "./hero/StageMedia";
 
-export function Hero({ data }: { data: HomepageHeroInput }) {
+export interface HeroShortcut {
+  name: string;
+  href: string;
+  count: number;
+  image: string | null;
+  /** Texture photography (tiles) fills its thumbnail; cut-outs are contained. */
+  cover: boolean;
+}
+
+const nf = new Intl.NumberFormat("en-IN");
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Homepage opener: the CMS video (or poster) as a full-width stage with the
+ * headline set over it, and a row of live category shortcuts overlapping its
+ * lower edge — the storefront's front window and its aisles in one view.
+ */
+export function Hero({
+  data,
+  shortcuts = [],
+  totalProducts = 0,
+}: {
+  data: HomepageHeroInput;
+  shortcuts?: HeroShortcut[];
+  totalProducts?: number;
+}) {
+  const reduced = useReducedMotion();
   const eyebrow = data?.eyebrow || "CRAFTING SURFACES";
   const heading = data?.heading || "Surfaces that Inspire Spaces";
   const subheading =
@@ -22,119 +49,132 @@ export function Hero({ data }: { data: HomepageHeroInput }) {
   const secondaryLabel = data?.secondaryCtaLabel || "Download Catalogue";
   const secondaryHref = data?.secondaryCtaHref || "/catalogue";
 
+  const rise = (delay: number) =>
+    reduced
+      ? {}
+      : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: EASE, delay } };
+
   return (
-    <section className="relative overflow-hidden bg-white pt-28 pb-16 lg:pt-36 lg:pb-24">
-      <Container size="wide">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Column Text & CTAs */}
-          <div className="lg:col-span-6 space-y-8 z-10 lg:self-center">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="inline-flex items-center gap-2"
-            >
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-stone-500">
-                {eyebrow}
-              </span>
-              <span className="h-[2px] w-8 bg-accent" />
-            </motion.div>
+    <section className="relative bg-surface pb-16 pt-[5.5rem] lg:pb-20 lg:pt-[8.25rem]">
+      <Container size="wide" className="max-sm:px-3">
+        {/* Stage */}
+        <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[1.5rem] bg-[#141412] sm:rounded-[2rem] lg:h-[min(76vh,46rem)]">
+          <StageMedia posterImage={heroImage} videoSrc={data?.heroVideo} />
+          {/* Legibility scrim: functional, not decorative — darkens only where the copy sits. */}
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.28)_45%,transparent_75%)]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgb(0_0_0/0.55),transparent)]" />
+          {/* On narrow screens the copy spans the full width, so the whole stage needs a base tint. */}
+          <div aria-hidden className="absolute inset-0 bg-black/30 lg:hidden" />
+
+          <div className="relative z-10 flex w-full flex-col justify-end p-6 pb-24 sm:p-10 sm:pb-28 lg:p-14 lg:pb-32">
+            <motion.p {...rise(0)} className="flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-white/75">
+              <span className="h-px w-8 bg-gold" />
+              {eyebrow}
+            </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, filter: "blur(12px)", y: 24 }}
-              animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-              transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] font-bold tracking-tight text-ink whitespace-pre-line"
+              {...rise(0.08)}
+              className="mt-5 max-w-4xl whitespace-pre-line text-hero text-white"
             >
               {heading}
             </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-warm"
-            >
+            <motion.p {...rise(0.18)} className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
               {subheading}
             </motion.p>
 
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-wrap items-center gap-4 pt-2"
-            >
+            <motion.div {...rise(0.26)} className="mt-8 flex flex-wrap items-center gap-3">
               {primaryLabel && primaryHref && (
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent-hover transition-all duration-300 shadow-yellow group"
+                  className="arrow-slide inline-flex h-12 items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-text transition-colors hover:bg-white"
                 >
                   {primaryLabel}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
-
               {secondaryLabel && secondaryHref && (
                 <Link
                   href={secondaryHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-7 py-4 text-xs font-bold uppercase tracking-wider text-ink hover:border-ink transition-all duration-300 shadow-xs"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-text"
                 >
                   {secondaryLabel}
-                  <Download className="h-4 w-4 text-slate-warm" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               )}
             </motion.div>
-
-            {/* Trust Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="flex items-center gap-4 pt-4 border-t border-stone-100"
-            >
-              {/*
-                Previously three Unsplash portraits of real, unrelated people,
-                captioned as the architects and designers who trust this
-                showroom — fabricated social proof built from strangers'
-                photographs. They were also bare `next/image` rather than
-                `SafeImage`, so when the host was unreachable the hero
-                rendered three broken-image glyphs directly under the
-                headline.
-
-                A non-photographic monogram cluster makes the same visual
-                point, claims nothing about specific people, needs no network
-                request, and cannot break. Swap in real client logos or
-                credited portraits once there are ones the business owns.
-              */}
-              <div className="flex -space-x-3" aria-hidden="true">
-                {["A", "D", "S"].map((initial, i) => (
-                  <span
-                    key={initial}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#efece4] to-[#ded9cc] text-[11px] font-semibold tracking-wide text-ink/55 shadow-sm"
-                    style={{ zIndex: 3 - i }}
-                  >
-                    {initial}
-                  </span>
-                ))}
-              </div>
-              <div>
-                <p className="text-xs font-bold text-ink">Trusted by 1500+ Architects & Designers</p>
-                <p className="text-[11px] text-stone-400">Across 25+ Countries</p>
-              </div>
-            </motion.div>
           </div>
 
-          {/* Right Column Organic Hero Video Composition */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="lg:col-span-6 relative pt-4 lg:pt-0"
-          >
-            <HeroVideo posterImage={heroImage} videoSrc={data.heroVideo} />
+          {/* Showroom card — solid, not frosted: sits on moving video, so it must stay legible. */}
+          <motion.div {...rise(0.4)} className="absolute right-6 top-6 z-10 hidden lg:right-10 lg:top-10 lg:block">
+            <Link
+              href="/showrooms"
+              className="group flex w-80 items-center gap-4 rounded-2xl bg-surface p-3 pr-5 shadow-lift transition-transform duration-500 hover:-translate-y-0.5"
+            >
+              <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+                <SafeImage src="/showrooms/showroom-04.webp" alt="" fill sizes="64px" className="object-cover" />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold-ink">
+                  <MapPin className="h-3 w-3" /> Visit us
+                </span>
+                <span className="mt-0.5 block text-[0.9375rem] font-semibold leading-snug text-text">
+                  Mangaluru · Puttur · Moodbidri
+                </span>
+              </span>
+              <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-text" />
+            </Link>
           </motion.div>
         </div>
+
+        {/* Category shortcuts — overlap the stage's lower edge */}
+        {shortcuts.length > 0 && (
+          <motion.nav
+            aria-label="Shop by category"
+            {...(reduced ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: EASE, delay: 0.35 } })}
+            className="relative z-20 -mt-16 px-3 sm:px-6 lg:px-10"
+          >
+            <ul className="flex gap-2 overflow-x-auto rounded-[1.25rem] bg-surface p-2 shadow-lift ring-1 ring-line [scrollbar-width:none] sm:gap-1 lg:grid lg:grid-cols-7 [&::-webkit-scrollbar]:hidden">
+              {shortcuts.slice(0, 6).map((s) => (
+                <li key={s.href} className="shrink-0">
+                  <Link
+                    href={s.href}
+                    className="group flex h-full w-44 items-center gap-3 rounded-xl p-2 transition-colors hover:bg-secondary lg:w-auto"
+                  >
+                    <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-line">
+                      {s.image && (
+                        <SafeImage
+                          src={s.image}
+                          alt=""
+                          fill
+                          sizes="56px"
+                          className={s.cover ? "object-cover" : "object-contain p-1.5 transition-transform duration-500 group-hover:scale-110"}
+                          lightSkeleton
+                        />
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[0.875rem] font-semibold text-text">{s.name}</span>
+                      <span className="tabular block text-[0.75rem] text-faint">{nf.format(s.count)} products</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+              <li className="shrink-0">
+                <Link
+                  href="/products"
+                  className="group flex h-full w-44 flex-col justify-center rounded-xl bg-text px-4 py-3 text-surface transition-colors hover:bg-graphite lg:w-auto"
+                >
+                  <span className="text-[0.75rem] text-white/60">Browse all</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-[0.9375rem] font-semibold">
+                    {totalProducts > 0 ? `${nf.format(totalProducts)} products` : "All products"}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          </motion.nav>
+        )}
       </Container>
     </section>
   );

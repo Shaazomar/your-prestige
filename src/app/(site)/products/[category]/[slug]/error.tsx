@@ -27,7 +27,7 @@ export default function ProductError({
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold block mb-2">
             UNABLE TO LOAD SURFACE
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-light text-text">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-text">
             Something went wrong while loading this product
           </h1>
           <p className="mt-3 text-sm text-muted max-w-md mx-auto">

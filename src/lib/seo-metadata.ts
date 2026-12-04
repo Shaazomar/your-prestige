@@ -5,6 +5,7 @@ import {
   absoluteUrl,
   crawlDirectivesFor,
 } from "@/lib/seo-config";
+import { CITY, CITY_BOTH, isAuthorisedBrand, listText, snippet } from "@/lib/seo-copy";
 
 /**
  * Reusable metadata generators.
@@ -106,7 +107,7 @@ export function buildProductMetadata(p: ProductSeoInput): Metadata {
   // already the first word of the product name.
   const brandPrefix =
     p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? `${p.brand} ` : "";
-  const pageTitle = title(`${brandPrefix}${p.name}`.trim(), p.categoryName ?? undefined);
+  const pageTitle = title(`${brandPrefix}${p.name}`.trim(), p.categoryName ? `${p.categoryName} in ${CITY}` : CITY);
 
   const attributes = [
     p.finish ? `${p.finish.toLowerCase()} finish` : null,
@@ -115,12 +116,12 @@ export function buildProductMetadata(p: ProductSeoInput): Metadata {
     p.material ? `${p.material.toLowerCase()}` : null,
   ].filter(Boolean);
 
-  const description =
-    p.description?.trim() ||
-    sentence([
+  const description = p.description?.trim()
+    ? snippet(p.description)
+    : sentence([
       `${brandPrefix}${p.name}`.trim() + (p.categoryName ? ` — ${p.categoryName.toLowerCase()}` : "") + ".",
       attributes.length ? `${attributes.join(", ")}.` : null,
-      "View specifications, sizes and variants, or see it at full scale in our Mangaluru showrooms.",
+      `View specifications and enquire at Prestige, ${CITY}.`,
     ]);
 
   return {
@@ -152,20 +153,21 @@ export function buildBrandMetadata(b: BrandSeoInput): Metadata {
   // "Jaquar Bathroom Products & Collections" comes from the brand's own
   // categories rather than an assumption about what the brand sells.
   const cats = (b.categoryNames ?? []).filter(Boolean);
-  const focus = cats.length
-    ? `${cats.slice(0, 3).join(", ")}${cats.length > 3 ? " & more" : ""}`
-    : null;
+  const focus = cats.length ? `${cats.slice(0, 2).join(", ")}${cats.length > 2 ? " & more" : ""}` : null;
 
-  const pageTitle = title(`${b.name}${focus ? ` ${cats.length > 1 ? "Products" : cats[0]}` : " Products"} & Collections`);
+  const role = isAuthorisedBrand(b.slug) ? "Dealer " : "";
+  const pageTitle = title(`${b.name} ${role}in ${CITY}`, focus);
 
   const description =
     b.shortDescription?.trim() ||
-    b.description?.trim() ||
-    sentence([
-      `Explore ${b.name}${focus ? ` ${focus.toLowerCase()}` : ""} at ${SITE_NAME}.`,
-      b.productCount ? `${b.productCount.toLocaleString("en-IN")} products` : null,
-      "available to view across our Mangaluru showrooms.",
-    ]);
+    snippet(
+      b.description?.trim() ||
+        sentence([
+          `${b.name}${cats.length ? ` ${listText(cats.slice(0, 3).map((c) => c.toLowerCase()))}` : " products"} in ${CITY_BOTH} at ${SITE_NAME}.`,
+          b.productCount ? `${b.productCount.toLocaleString("en-IN")} products online.` : null,
+          "Visit a showroom or enquire.",
+        ])
+    );
 
   return {
     title: { absolute: pageTitle },
@@ -197,12 +199,12 @@ export function buildBrandCategoryMetadata(i: BrandCategorySeoInput): Metadata {
   const path = `/brands/${i.brandSlug}/${i.categorySlug}`;
   const { canonical, robots } = crawlDirectivesFor(path, i.searchParams ?? {});
 
-  const pageTitle = title(`${i.brandName} ${i.categoryName}`, i.qualifier ?? undefined);
+  const pageTitle = title(`${i.brandName} ${i.categoryName} in ${CITY}`, i.qualifier ?? undefined);
   const description = sentence([
-    `Browse ${i.brandName} ${i.categoryName.toLowerCase()} at ${SITE_NAME}${
-      i.count ? ` — ${i.count.toLocaleString("en-IN")} products` : ""
-    }.`,
-    "Compare sizes, finishes and collections, or see them at full scale in our Mangaluru showrooms.",
+    `${i.brandName} ${i.categoryName.toLowerCase()} in ${CITY_BOTH}${
+      i.count ? `: ${i.count.toLocaleString("en-IN")} products` : ""
+    } at ${SITE_NAME}.`,
+    "See finishes in our showrooms or request a quotation.",
   ]);
 
   return {
@@ -230,13 +232,12 @@ export interface CategorySeoInput {
 export function buildCategoryMetadata(c: CategorySeoInput): Metadata {
   const { canonical, robots } = crawlDirectivesFor(c.path, c.searchParams ?? {});
 
-  const pageTitle = title(c.name, c.qualifier ?? undefined);
+  const pageTitle = title(`${c.name} in ${CITY}`, c.qualifier ?? undefined);
   const description =
     c.description?.trim() ||
     sentence([
-      `${c.name} at ${SITE_NAME}${c.count ? ` — ${c.count.toLocaleString("en-IN")} products` : ""}`,
-      "across every brand we carry.",
-      "Compare sizes, finishes and collections, or view them at full scale in our Mangaluru showrooms.",
+      `${c.name} in ${CITY_BOTH}${c.count ? `: ${c.count.toLocaleString("en-IN")} products` : ""} at ${SITE_NAME}.`,
+      "Compare brands, sizes and finishes, or visit a showroom.",
     ]);
 
   return {

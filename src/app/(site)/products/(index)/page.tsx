@@ -5,6 +5,9 @@ import { BrandStrip } from "@/components/site/catalog/BrandStrip";
 import { getCatalogProducts, CATALOG_CLIENT_LIMIT } from "@/lib/products";
 import { countPublishedProducts, parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { getBrands } from "@/lib/brands";
+import { getStorefront } from "@/lib/storefront";
+import { CategoryRail } from "@/components/site/catalog/CategoryRail";
+import { ShopPromo } from "@/components/site/catalog/ShopPromo";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
 
 // Published product changes should surface without a redeploy.
@@ -25,7 +28,7 @@ export async function generateMetadata({
   // filter surface of any of them, had been missed.
   const count = await countPublishedProducts();
   return buildCategoryMetadata({
-    name: "The Catalogue",
+    name: "Tiles & Bathroom Products",
     path: "/products",
     count,
     description:
@@ -53,12 +56,16 @@ export default async function ProductsPage({
           eyebrow="PRODUCTS"
           title={"Explore our\ncomplete collection."}
           description="Search by brand, product code or collection — then filter by room, finish or size to find exactly what you need."
+          promo={<ShopPromo />}
           brandStrip={
+            <>
+            <CategoryRail sections={(await getStorefront()).sections} />
             <BrandStrip
               brands={(await getBrands())
                 .filter((b) => b.productCount > 0)
                 .map((b) => ({ slug: b.slug, name: b.name, count: b.productCount }))}
             />
+            </>
           }
           searchPlaceholder="Search products, brands, product codes, collections…"
           showCategoryOnCards

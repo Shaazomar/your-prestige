@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl } from "@/lib/seo-config";
+import { LOCAL_PAGES } from "@/lib/local-pages";
 import { PRODUCT_INCLUDE, resolveCategory, PUBLIC_PRODUCT_WHERE } from "@/lib/products";
 
 /**
@@ -66,23 +67,21 @@ export const getProductSitemapRows = cache(async (page = 0): Promise<SitemapRow[
  * internal link on the site pointed at any of them either.
  */
 export const getLandingPageSitemapRows = cache(async (): Promise<SitemapRow[]> => {
+  let rows: { slug: string; updatedAt: Date }[] = [];
   try {
-    const rows = await prisma.landingPage.findMany({
-      where: PUBLISHED,
-      select: { slug: true, updatedAt: true },
-    });
-    return rows.map((r) => ({
-      url: absoluteUrl(`/${r.slug}`),
-      lastModified: r.updatedAt,
-      changeFrequency: "monthly" as const,
-      // Above a product page, on par with a category page: these target real
-      // local search demand ("tiles in Mangalore") and are genuinely distinct
-      // content, not a thin duplicate.
-      priority: 0.8,
-    }));
+    rows = await prisma.landingPage.findMany({ where: PUBLISHED, select: { slug: true, updatedAt: true } });
   } catch {
-    return [];
+    /* the bundled pages are still listed */
   }
+  const taken = new Set(rows.map((r) => r.slug));
+  const all = [...rows, ...LOCAL_PAGES.filter((p) => !taken.has(p.slug)).map((p) => ({ slug: p.slug, updatedAt: new Date() }))];
+  return all.map((r) => ({
+    url: absoluteUrl(`/${r.slug}`),
+    lastModified: r.updatedAt,
+    changeFrequency: "monthly" as const,
+    // These target real local search demand ("tiles in Mangalore").
+    priority: 0.8,
+  }));
 });
 
 export const countPublishedProducts = cache(async (): Promise<number> => {
@@ -103,8 +102,9 @@ export const getBrandSitemapRows = cache(async (): Promise<SitemapRow[]> => {
         products: {
           where: PUBLIC_PRODUCT_WHERE,
           select: { category: { select: { slug: true } } },
-          // Enough to cover a brand's category set without loading its catalogue.
-          take: 500,
+          // One product per category: a plain `take` missed categories on the
+          // largest brands.
+          distinct: ["categoryId"],
         },
       },
     });

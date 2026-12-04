@@ -134,6 +134,7 @@ export function TiltedCard({
         {failed || !imageSrc ? (
           <TiltedCardFallback label={altText} />
         ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- sized and transformed by the animation
           <img
             src={imageSrc}
             alt={altText}

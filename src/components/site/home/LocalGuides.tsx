@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal, RevealStagger, RevealItem } from "@/components/motion/Reveal";
 import { getLandingPages } from "@/lib/landing-pages";
 
 /**
@@ -23,38 +21,37 @@ export async function LocalGuides() {
   if (pages.length === 0) return null;
 
   return (
-    <section className="border-t hairline bg-white py-20 md:py-28">
+    <section className="border-t border-line bg-surface py-20 lg:py-24">
       <Container size="wide">
-        <SectionHeading
-          eyebrow="Local Guides"
-          title="Wherever you're building in coastal Karnataka."
-          description="Genuine, showroom-specific guidance for the searches people actually run — not the same page with the place name swapped."
-          className="mb-12"
-        />
-        <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
-          {pages.map((p) => (
-            <RevealItem key={p.slug}>
-              <Link
-                href={`/${p.slug}`}
-                className="group flex h-full flex-col justify-between rounded-2xl border hairline bg-porcelain/60 p-6 transition-colors hover:border-gold/40 hover:bg-white"
-              >
-                <div>
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
-                    <MapPin className="h-3 w-3" />
-                    {[p.locality, p.city].filter(Boolean).join(", ") || "Karnataka"}
-                  </p>
-                  <h3 className="mt-2 text-base font-medium leading-snug text-ink">
-                    {p.heading}
-                  </h3>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-ink/50 transition-colors group-hover:text-gold">
-                  Read more
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="text-eyebrow mb-5 text-gold-ink">Local guides</p>
+            <h2 className="text-h3 text-text">
+              Wherever you&rsquo;re building in <span className="serif-accent">coastal Karnataka.</span>
+            </h2>
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-muted">
+              Genuine, showroom-specific guidance for the searches people actually run — not the same page with the place name swapped.
+            </p>
+          </div>
+
+          {/* Dense index: a deliberate quiet beat between two image-led sections. */}
+          <ul className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {pages.map((p) => (
+              <li key={p.slug} className="border-b border-line">
+                <Link href={`/${p.slug}`} className="group flex items-center gap-4 py-5">
+                  <MapPin className="h-4 w-4 shrink-0 text-gold-ink" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.9375rem] font-semibold leading-snug text-text">{p.heading}</span>
+                    <span className="block text-[0.75rem] text-faint">
+                      {[p.locality, p.city].filter(Boolean).join(", ") || "Karnataka"}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

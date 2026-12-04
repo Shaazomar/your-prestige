@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
+import { LOCAL_PAGES } from "@/lib/local-pages";
 
 /**
  * Keyword landing pages served at root URLs (/tiles-mangaluru).
@@ -71,44 +72,30 @@ function toView(row: {
 }
 
 export const getLandingPages = cache(async (): Promise<LandingPageView[]> => {
+  let rows: LandingPageView[] = [];
   try {
-    const rows = await prisma.landingPage.findMany({
-      where: { published: true, deletedAt: null },
-      orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
-    });
-    return rows.map(toView);
+    rows = (
+      await prisma.landingPage.findMany({
+        where: { published: true, deletedAt: null },
+        orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
+      })
+    ).map(toView);
   } catch {
-    return [];
+    /* fall back to the bundled pages */
   }
+  const taken = new Set(rows.map((r) => r.slug));
+  return [...rows, ...LOCAL_PAGES.filter((p) => !taken.has(p.slug))];
 });
 
-export const getLandingPage = cache(async (slug: string): Promise<LandingPageView | null> => {
-  try {
-    const row = await prisma.landingPage.findFirst({
-      where: { slug, published: true, deletedAt: null },
-    });
-    return row ? toView(row) : null;
-  } catch {
-    return null;
-  }
-});
+export const getLandingPage = cache(
+  async (slug: string): Promise<LandingPageView | null> =>
+    (await getLandingPages()).find((p) => p.slug === slug) ?? null
+);
 
 /**
- * Slugs the root `[landing]` segment is allowed to serve.
- *
- * Returned from generateStaticParams as an explicit allowlist. The segment
- * cannot shadow a real route — Next resolves static segments like /about and
- * /products first — but keeping the list explicit means an unknown path still
- * reaches the existing not-found page rather than a database round trip.
+ * Slugs the root `[landing]` segment is allowed to serve — an explicit
+ * allowlist, so an unknown path still reaches the not-found page.
  */
 export async function getLandingSlugs(): Promise<string[]> {
-  try {
-    const rows = await prisma.landingPage.findMany({
-      where: { published: true, deletedAt: null },
-      select: { slug: true },
-    });
-    return rows.map((r) => r.slug);
-  } catch {
-    return [];
-  }
+  return (await getLandingPages()).map((p) => p.slug);
 }

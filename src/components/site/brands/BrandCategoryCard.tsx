@@ -14,17 +14,34 @@ export function BrandCategoryCard({
   brandName?: string;
   category: BrandCategoryView;
 }) {
+  // No photograph for this category: a plain card, never an empty image frame.
+  if (!category.image) {
+    return (
+      <Link
+        href={`/brands/${brandSlug}/${category.slug}`}
+        className="group flex h-full min-h-28 flex-col justify-between rounded-2xl bg-white p-4 ring-1 ring-line transition-shadow hover:shadow-lift md:p-5"
+      >
+        <span className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-semibold text-text">{category.name}</h3>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-faint group-hover:text-text" />
+        </span>
+        <span className="mt-3 text-xs text-faint">
+          {category.count} Product{category.count === 1 ? "" : "s"}
+        </span>
+      </Link>
+    );
+  }
+
   return (
     <Link
       href={`/brands/${brandSlug}/${category.slug}`}
       className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-stone-100"
     >
       <SafeImage
-        src={category.image ?? ""}
+        src={category.image}
         alt={brandName ? `${category.name} by ${brandName} at Prestige` : `${category.name} at Prestige`}
         fill
         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-        placeholderLabel={category.name}
         className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />

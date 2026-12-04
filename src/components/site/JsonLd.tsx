@@ -38,6 +38,7 @@ export async function OrganizationJsonLd() {
     "@id": `${siteUrl}/#organization`,
     name: business.name,
     legalName: business.legalName,
+    alternateName: [...new Set(["Prestige Tiles & Sanitary", "Your Prestige", ...showrooms.map((s) => s.name)])],
     slogan: business.tagline,
     description: business.description,
     url: siteUrl,
@@ -73,7 +74,9 @@ export function ShowroomJsonLd({ showroom: s }: { showroom: Showroom }) {
     "@context": "https://schema.org",
     "@type": "HomeGoodsStore",
     "@id": `${siteUrl}/showrooms/${s.slug}/#localbusiness`,
-    name: s.subtitle ? `${s.name} — ${s.subtitle}` : s.name,
+    // The name people search for; older and branch spellings as alternates.
+    name: /prestige/i.test(s.name) ? s.name : `Prestige ${s.name}`,
+    alternateName: [...new Set([s.name, "Prestige", "Prestige Tiles & Sanitary"])],
     ...(s.description ? { description: s.description } : {}),
     url: `${siteUrl}/showrooms/${s.slug}`,
     telephone: s.phone,

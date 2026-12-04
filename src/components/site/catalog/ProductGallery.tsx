@@ -22,6 +22,11 @@ interface ProductGalleryProps {
   brand: string;
   tag?: string;
   className?: string;
+  /**
+   * `contain` for cut-out product photography (bathware), so the product is
+   * never cropped; `cover` (default) for surface textures that should fill.
+   */
+  fit?: "cover" | "contain";
 }
 
 export function ProductGallery({
@@ -32,7 +37,9 @@ export function ProductGallery({
   brand,
   tag,
   className,
+  fit = "cover",
 }: ProductGalleryProps) {
+  const fitClass = fit === "contain" ? "object-contain p-[8%]" : "object-cover object-center";
   // Combine all images cleanly without duplicates
   const allImages = Array.from(
     new Set([mainImage, textureImage, ...galleryImages].filter(Boolean) as string[])
@@ -108,7 +115,8 @@ export function ProductGallery({
           onTouchEnd={handleTouchEnd}
           className={cn(
             "relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] w-full cursor-zoom-in overflow-hidden",
-            "bg-gradient-to-b from-stone-100 to-stone-200/60 shadow-lift transition-all duration-700 ease-luxury",
+            fit === "contain" ? "bg-white ring-1 ring-line shadow-depth" : "bg-gradient-to-b from-stone-100 to-stone-200/60 shadow-lift",
+            "transition-all duration-700 ease-luxury",
             // Asymmetric curved corner shape: top-left 36px, top-right 16px, bottom-right 80px, bottom-left 24px
             "rounded-[32px_14px_72px_20px] md:rounded-[40px_18px_96px_28px]",
             "border border-line/40 hover:border-gold/30 hover:shadow-2xl"
@@ -130,7 +138,7 @@ export function ProductGallery({
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 placeholderLabel={brand}
-                className="object-cover object-center transition-transform duration-[1200ms] ease-luxury group-hover:scale-[1.03]"
+                className={`${fitClass} transition-transform duration-[1200ms] ease-luxury group-hover:scale-[1.03]`}
                 lightSkeleton
               />
             </motion.div>
@@ -199,7 +207,7 @@ export function ProductGallery({
                   fill
                   sizes="80px"
                   placeholderLabel={brand}
-                  className="object-cover"
+                  className={fit === "contain" ? "object-contain p-1" : "object-cover"}
                 />
                 {index === 1 && textureImage && (
                   <div className="absolute inset-x-0 bottom-0 bg-black/60 py-0.5 text-center text-[8px] font-bold tracking-wider text-gold uppercase">
@@ -228,7 +236,7 @@ export function ProductGallery({
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">
                   {brand}
                 </p>
-                <h3 className="font-serif text-lg font-light text-white sm:text-xl">
+                <h3 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
                   {productName}
                 </h3>
               </div>

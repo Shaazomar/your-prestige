@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type ReactNode } from "react";
+import { Fragment, useState, useTransition, type ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
@@ -39,6 +39,8 @@ export function CatalogBrowser({
   heroVideo,
   heroPoster,
   noHeroMedia,
+  promo,
+  compactTop,
 }: {
   result: CatalogSearchResult;
   lockedCategory?: string;
@@ -79,6 +81,13 @@ export function CatalogBrowser({
   heroPoster?: string;
   /** Text-only hero when no image/video exists (instead of the stock default). */
   noHeroMedia?: boolean;
+  /**
+   * An editorial tile set into the first page of an unfiltered grid, two
+   * columns wide — breaks the uniform rows without pushing products down.
+   */
+  promo?: ReactNode;
+  /** Forwarded to the hero — pages with a breadcrumb row above set this. */
+  compactTop?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -134,6 +143,7 @@ export function CatalogBrowser({
           heroVideo={heroVideo}
           heroPoster={heroPoster}
           hideMedia={noHeroMedia}
+          compactTop={compactTop}
         />
       )}
 
@@ -291,8 +301,13 @@ export function CatalogBrowser({
           </div>
         ) : (
           <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5 ${isPending ? "opacity-60" : ""} transition-opacity`}>
-            {products.map((product) => (
-              <ProductCard key={product.slug} product={product} showCategory={showCategoryOnCards} />
+            {products.map((product, i) => (
+              <Fragment key={product.slug}>
+                {promo && i === 7 && page === 1 && activeFilters.length === 0 && (
+                  <div className="col-span-2 row-span-1">{promo}</div>
+                )}
+                <ProductCard product={product} showCategory={showCategoryOnCards} />
+              </Fragment>
             ))}
           </div>
         )}

@@ -35,7 +35,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
                 Featured Products
               </h2>
               <span className="h-[2px] w-8 bg-accent inline-block align-middle ml-2" />

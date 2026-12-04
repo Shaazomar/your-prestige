@@ -21,7 +21,7 @@ export function WatchStoryBadge({ onClick }: WatchStoryBadgeProps) {
         <Play className="h-3.5 w-3.5 fill-ink ml-0.5" />
       </span>
       <div className="text-left leading-tight">
-        <span className="block font-serif font-bold tracking-tight text-white group-hover:text-[#F6C600] transition-colors">Watch Story</span>
+        <span className="block font-semibold tracking-tight text-white group-hover:text-[#F6C600] transition-colors">Watch Story</span>
         <span className="block text-[10px] text-stone-400 font-normal">1:25 min</span>
       </div>
     </motion.button>

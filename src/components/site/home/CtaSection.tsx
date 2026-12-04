@@ -1,100 +1,113 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Building2, Download, PhoneCall } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Building2, Download, PhoneCall, ArrowRight } from "lucide-react";
+import { SafeImage } from "@/components/ui/SafeImage";
+import { Reveal } from "@/components/motion/Reveal";
 
-
+/**
+ * Closing call to action. The dealership route leads at photo scale; the
+ * catalogue and specialist routes stack beside it at a quieter weight.
+ */
 export function CtaSection() {
   return (
-    <section className="bg-white text-ink py-24 md:py-32 relative overflow-hidden">
-      <Container size="wide" className="relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-eyebrow text-accent block mb-3 font-bold">Partner With Prestige</span>
-          <h2 className="text-heading text-ink">Elevate Your Next Architectural Project</h2>
-          <p className="text-body-lg text-slate-warm mt-3">
-            Whether you are expanding your retail dealership or specifying slabs for a landmark skyscraper, our technical sales team is ready.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Become Dealer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-2xl border border-stone-200/60 bg-offwhite p-8 flex flex-col justify-between hover:border-accent/40 hover:bg-white transition-all duration-500 group shadow-soft hover:shadow-float relative overflow-hidden"
-          >
-            <div>
-              <div className="mb-5 flex h-12 w-12 items-center justify-center text-accent group-hover:scale-110 transition-transform duration-500">
-                <Building2 className="h-7 w-7" />
-              </div>
-              <h3 className="text-2xl font-bold text-ink mb-2">Become a Dealer</h3>
-              <p className="text-sm text-slate-warm leading-relaxed mb-8">
-                Join our regional B2B retail network. Enjoy exclusive territorial protection, margin structures, and direct depot allocation.
-              </p>
-            </div>
+    <section className="bg-surface py-24 lg:py-32">
+      <Container size="wide">
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+          <Reveal className="lg:col-span-7">
             <Link
               href="/become-dealer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent-hover hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-yellow"
+              className="hover-zoom group relative flex h-full min-h-[30rem] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-[#141412] p-8 text-white md:p-12"
             >
-              Apply For Dealership <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-
-          {/* Card 2: Download Catalogue */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="rounded-2xl border border-stone-200/60 bg-offwhite p-8 flex flex-col justify-between hover:border-accent/40 hover:bg-white transition-all duration-500 group shadow-soft hover:shadow-float relative overflow-hidden"
-          >
-            <div>
-              <div className="mb-5 flex h-12 w-12 items-center justify-center text-accent group-hover:scale-110 transition-transform duration-500">
-                <Download className="h-7 w-7" />
-              </div>
-              <h3 className="text-2xl font-bold text-ink mb-2">Download Master Catalogue</h3>
-              <p className="text-sm text-slate-warm leading-relaxed mb-8">
-                Access high-resolution digital lookbooks, technical CAD spec sheets, and installation packing details.
+              <SafeImage src="/showrooms/showroom-15.webp" alt="" fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover opacity-45" />
+              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgb(0_0_0/0.75),transparent_65%)]" />
+              <p className="relative flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-white/75">
+                <span className="h-px w-8 bg-gold" /> Partner with Prestige
               </p>
-            </div>
-            <Link
-              href="/catalogue"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-soft"
-            >
-              Download PDF Catalogue <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-
-          {/* Card 3: Contact Sales */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="rounded-2xl border border-stone-200/60 bg-offwhite p-8 flex flex-col justify-between hover:border-accent/40 hover:bg-white transition-all duration-500 group shadow-soft hover:shadow-float relative overflow-hidden"
-          >
-            <div>
-              <div className="mb-5 flex h-12 w-12 items-center justify-center text-accent group-hover:scale-110 transition-transform duration-500">
-                <PhoneCall className="h-7 w-7" />
+              <div className="relative">
+                <h2 className="text-h1 max-w-xl text-white">
+                  Elevate your next <span className="serif-accent">architectural project.</span>
+                </h2>
+                <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-white/70">
+                  Whether you are expanding your retail dealership or specifying slabs for a landmark skyscraper, our technical sales team is ready.
+                </p>
+                <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="flex items-center gap-3">
+                    <Building2 className="h-5 w-5 text-gold" strokeWidth={1.5} />
+                    <span>
+                      <span className="block font-semibold">Become a Dealer</span>
+                      <span className="block max-w-sm text-[0.8125rem] text-white/60">
+                        Join our regional B2B retail network. Enjoy exclusive territorial protection, margin structures, and direct depot allocation.
+                      </span>
+                    </span>
+                  </span>
+                  <span className="arrow-slide inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-gold px-6 text-sm font-semibold text-text transition-colors group-hover:bg-white sm:self-auto">
+                    Apply For Dealership <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-ink mb-2">Contact Technical Sales</h3>
-              <p className="text-sm text-slate-warm leading-relaxed mb-8">
-                Need custom sample swatches, instant project quotations, or technical advice for structural slab laying?
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-soft"
-            >
-              Speak With Specialist <ArrowRight className="h-4 w-4" />
             </Link>
-          </motion.div>
+          </Reveal>
+
+          <div className="grid gap-5 lg:col-span-5 lg:gap-6">
+            <Reveal delay={0.08}>
+              <RouteCard
+                href="/catalogue"
+                icon={<Download className="h-5 w-5" strokeWidth={1.5} />}
+                title="Download Master Catalogue"
+                body="Access high-resolution digital lookbooks, technical CAD spec sheets, and installation packing details."
+                cta="Download PDF Catalogue"
+                tone="gold"
+              />
+            </Reveal>
+            <Reveal delay={0.16}>
+              <RouteCard
+                href="/contact"
+                icon={<PhoneCall className="h-5 w-5" strokeWidth={1.5} />}
+                title="Contact Technical Sales"
+                body="Need custom sample swatches, instant project quotations, or technical advice for structural slab laying?"
+                cta="Speak With Specialist"
+              />
+            </Reveal>
+          </div>
         </div>
       </Container>
     </section>
+  );
+}
+
+function RouteCard({
+  href,
+  icon,
+  title,
+  body,
+  cta,
+  tone = "light",
+}: {
+  href: string;
+  icon: React.ReactNode;
+  title: string;
+  body: string;
+  cta: string;
+  tone?: "light" | "gold";
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group flex h-full flex-col justify-between rounded-[1.5rem] p-7 transition-all duration-500 md:p-8 ${
+        tone === "gold" ? "bg-gold text-text hover:shadow-lift" : "bg-secondary text-text ring-1 ring-line hover:bg-surface hover:shadow-lift"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-6">
+        <span className={`flex h-11 w-11 items-center justify-center rounded-full ${tone === "gold" ? "bg-text text-gold" : "bg-surface text-gold-ink ring-1 ring-line"}`}>
+          {icon}
+        </span>
+        <ArrowUpRight className="h-5 w-5 opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+      </div>
+      <div className="mt-10">
+        <h3 className="text-h4">{title}</h3>
+        <p className={`mt-2 text-[0.9375rem] leading-relaxed ${tone === "gold" ? "text-text/70" : "text-muted"}`}>{body}</p>
+        <p className="mt-5 text-sm font-semibold underline decoration-1 underline-offset-4">{cta}</p>
+      </div>
+    </Link>
   );
 }

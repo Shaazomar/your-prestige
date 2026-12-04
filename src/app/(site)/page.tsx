@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/site/home/Hero";
-import { Collections } from "@/components/site/home/Collections";
-import { FeaturedProductsSection } from "@/components/site/home/FeaturedProductsSection";
-import { StatsSection } from "@/components/site/home/StatsSection";
+import { Hero, type HeroShortcut } from "@/components/site/home/Hero";
+import { CategoryMosaic } from "@/components/site/home/CategoryMosaic";
+import { ProductSpotlight } from "@/components/site/home/ProductSpotlight";
+import { BrandShowcase } from "@/components/site/home/BrandShowcase";
+import { SurfaceSwatches } from "@/components/site/home/SurfaceSwatches";
 import { ApplicationsSection } from "@/components/site/home/ApplicationsSection";
 import { AboutEditorial } from "@/components/site/home/AboutEditorial";
 import { WhyChooseUs } from "@/components/site/home/WhyChooseUs";
@@ -12,6 +13,7 @@ import { Testimonials } from "@/components/site/home/Testimonials";
 import { CtaSection } from "@/components/site/home/CtaSection";
 import { getPublishedHomepageHero } from "@/app/admin/(dashboard)/content/homepage/actions";
 import { getCatalogProducts } from "@/lib/products";
+import { getStorefront, getSectionProducts } from "@/lib/storefront";
 import { getShowrooms, showroomCities } from "@/lib/showrooms";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE } from "@/lib/seo-config";
@@ -43,10 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const isMangaluruArea = cities.includes("Mangaluru");
 
   const title = isMangaluruArea
-    ? "Prestige | Tiles, Bathware & Sanitaryware in Mangaluru"
+    ? "Prestige | Tiles, Bathware & Sanitaryware in Mangalore"
     : DEFAULT_TITLE;
   const description = isMangaluruArea
-    ? `Premium tiles, surfaces, bathware, sanitaryware, faucets and showers from the world's leading brands — displayed at full scale across our showrooms in ${cities.join(", ")}.`
+    ? `Premium tiles, surfaces, bathware, sanitaryware, faucets and showers from the world's leading brands — displayed at full scale across our showrooms in ${cities.join(", ").replace("Mangaluru", "Mangalore (Mangaluru)")}.`
     : DEFAULT_DESCRIPTION;
 
   const base: Metadata = {
@@ -67,16 +69,35 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const hero = await getPublishedHomepageHero();
-  const featuredProducts = await getCatalogProducts({ limit: 12 });
+  const [hero, featuredProducts, storefront, tileProducts] = await Promise.all([
+    getPublishedHomepageHero(),
+    getCatalogProducts({ limit: 12 }),
+    getStorefront(),
+    getSectionProducts("tiles", 16),
+  ]);
 
+  // Hero shortcuts: whole departments without sub-categories (Tiles) first,
+  // then the busiest bathware categories — all live counts.
+  const shortcuts: HeroShortcut[] = storefront.sections
+    .flatMap((s) =>
+      s.categories.length > 0
+        ? s.categories.map((c) => ({ name: c.name, href: c.href, count: c.count, image: c.image, cover: false }))
+        : [{ name: s.name, href: s.href, count: s.count, image: s.image, cover: true }]
+    )
+    .sort((a, b) => Number(b.cover) - Number(a.cover) || b.count - a.count);
+
+  // Rhythm, top to bottom: video stage → uneven category mosaic → editorial
+  // product spread → dark brand band → staggered spaces → dense swatch wall →
+  // story → the trade case (one set of numbers) → showrooms → guides index →
+  // voices → close.
   return (
     <main className="min-h-screen bg-white">
-      <Hero data={hero} />
-      <Collections />
-      <FeaturedProductsSection products={featuredProducts} />
-      <StatsSection />
+      <Hero data={hero} shortcuts={shortcuts} totalProducts={storefront.totalProducts} />
+      <CategoryMosaic data={storefront} />
+      <ProductSpotlight products={featuredProducts} />
+      <BrandShowcase data={storefront} />
       <ApplicationsSection />
+      <SurfaceSwatches products={tileProducts} />
       <AboutEditorial data={hero} />
       <WhyChooseUs />
       <ShowroomsSection />

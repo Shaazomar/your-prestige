@@ -8,7 +8,9 @@ import { getBrandBySlug, getBrandCategories } from "@/lib/brands";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { buildBrandCategoryMetadata } from "@/lib/seo-metadata";
-import { siteUrl } from "@/lib/site-config";
+import { SeoContent } from "@/components/site/SeoContent";
+import { brandCopy } from "@/lib/seo-copy";
+import { getShowrooms } from "@/lib/showrooms";
 
 /**
  * A brand's single category — e.g. `/brands/jaquar/faucets` — the narrower
@@ -80,6 +82,7 @@ export default async function BrandCategoryPage({
   const cat = categories.find((c) => c.slug === category);
   if (!cat) notFound();
 
+  const showrooms = await getShowrooms();
   const sp = await searchParams;
   const result = await searchCatalog({ ...parseFilters(sp), brand: brand.name, category: cat.slug });
 
@@ -91,7 +94,7 @@ export default async function BrandCategoryPage({
 
   return (
     <main className="min-h-screen bg-white">
-      <section className="pb-4 pt-8">
+      <section className="relative z-10 pb-4 pt-24 lg:pt-[7.5rem]">
         <Container size="wide">
           <Breadcrumbs
             items={[
@@ -125,6 +128,7 @@ export default async function BrandCategoryPage({
       )}
 
       <CatalogBrowser
+        compactTop
         result={result}
         lockedCategory={cat.slug}
         lockedBrand={brand.name}
@@ -133,13 +137,21 @@ export default async function BrandCategoryPage({
         description={
           cat.description ??
           (cat.count > 0
-            ? `${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} from ${brand.name}, displayed at full scale across our Mangaluru showrooms.`
+            ? `${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} from ${brand.name}, available to view across our Mangalore (Mangaluru) showrooms.`
             : `${brand.name} ${cat.name.toLowerCase()} are being added to the catalogue. Visit a showroom or ask us on WhatsApp for what is available today.`)
         }
         heroImage={cat.banner ?? cat.image ?? undefined}
         heroVideo={cat.video ?? undefined}
         heroPoster={cat.videoPoster ?? cat.banner ?? cat.image ?? undefined}
         noHeroMedia={!cat.video && !cat.banner && !cat.image}
+      />
+
+      <SeoContent
+        copy={brandCopy({ brandName: brand.name, brandSlug: brand.slug, categoryName: cat.name, count: cat.count, showrooms })}
+        links={[
+          { label: `All ${brand.name}`, href: `/brands/${brand.slug}` },
+          ...categories.filter((c) => c.slug !== cat.slug).map((c) => ({ label: `${brand.name} ${c.name}`, href: `/brands/${brand.slug}/${c.slug}` })),
+        ]}
       />
     </main>
   );

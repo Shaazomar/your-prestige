@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/site/PageHero";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { RevealStagger, RevealItem } from "@/components/motion/Reveal";
 import { CatalogBrowser } from "@/components/site/catalog/CatalogBrowser";
-import { getBathwareCategories } from "@/lib/brands";
+import { getStorefront } from "@/lib/storefront";
+import { DepartmentHero } from "@/components/site/catalog/DepartmentHero";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
 
@@ -41,44 +37,21 @@ export default async function BathwarePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const [categories, result] = await Promise.all([
-    getBathwareCategories(),
+  const [storefront, result] = await Promise.all([
+    getStorefront(),
     searchCatalog({ ...parseFilters(sp), categoryGroup: "bathware" }),
   ]);
 
   return (
     <main className="min-h-screen bg-white">
-      <section className="pb-4 pt-8">
-        <Container size="wide">
-          <Breadcrumbs items={[{ label: "Bathware" }]} />
-        </Container>
-      </section>
-
-      <PageHero
-        eyebrow="Sanitary Collection"
+      <DepartmentHero
+        section={storefront.sections.find((x) => x.slug === "bathware")}
+        brands={storefront.brands.filter((b) => b.section === "bathware")}
+        eyebrow="Sanitary collection"
         title="Luxury Sanitaryware"
         description="Faucets, wellness systems, freestanding tubs and sculptural basins from the world's finest houses."
+        image="/bathrooms.webp"
       />
-
-      {categories.length > 0 && (
-        <section className="py-12">
-          <Container size="wide">
-            <RevealStagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-              {categories.map((c) => (
-                <RevealItem key={c.slug}>
-                  <Link
-                    href={`/bathware/${c.slug}`}
-                    className="group flex flex-col items-center justify-center gap-1 rounded-2xl border border-ink/8 bg-white px-4 py-6 text-center transition-colors hover:border-gold/50"
-                  >
-                    <span className="text-sm font-semibold text-slate-warm">{c.name}</span>
-                    <span className="text-xs text-ink/40">{c.count} piece{c.count === 1 ? "" : "s"}</span>
-                  </Link>
-                </RevealItem>
-              ))}
-            </RevealStagger>
-          </Container>
-        </section>
-      )}
 
       <CatalogBrowser result={result} showCategoryOnCards showHero={false} />
     </main>
