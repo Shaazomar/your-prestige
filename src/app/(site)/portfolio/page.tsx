@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getPublishedProjects } from "@/lib/projects";
 import { PortfolioGrid } from "@/components/site/PortfolioGrid";
 import { CatalogueHero } from "@/components/site/catalog/CatalogueHero";
 import { siteUrl } from "@/lib/site-config";
@@ -6,19 +8,24 @@ import { siteUrl } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Projects & Portfolio",
   description:
-    "2,400+ projects delivered — villas, apartments, hotels and commercial landmarks across Mangaluru and Dakshina Kannada, finished with Prestige surfaces.",
+    "Villas, apartments, hotels and commercial spaces across Mangaluru and Dakshina Kannada, finished with Prestige surfaces.",
   alternates: { canonical: `${siteUrl}/portfolio` },
 };
 
-export default function PortfolioPage() {
+export const revalidate = 300;
+
+export default async function PortfolioPage() {
+  const projects = await getPublishedProjects();
+  if (projects.length === 0) notFound();
+
   return (
     <main className="min-h-screen bg-surface">
       <CatalogueHero
         eyebrow="THE PORTFOLIO"
         title={"Landmarks we've had\nthe honour to finish."}
-        description="Villas, apartments, hotels and commercial spaces — a selection from 2,400+ delivered projects across coastal Karnataka."
+        description="Villas, apartments, hotels and commercial spaces — a selection of our work across coastal Karnataka."
       />
-      <PortfolioGrid />
+      <PortfolioGrid projects={projects} />
     </main>
   );
 }

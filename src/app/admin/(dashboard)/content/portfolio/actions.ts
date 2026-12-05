@@ -7,6 +7,7 @@ import type { ListParams, ListResult } from "@/hooks/useAdminList";
 import { projectSchema, type ProjectInput } from "./schema";
 import type { Prisma, Project } from "@prisma/client";
 import { safeOrderBy, safePaging } from "@/lib/list-params";
+import { revalidateProjects } from "@/lib/revalidate-content";
 
 export type ProjectRow = Project;
 
@@ -64,6 +65,7 @@ export async function createProject(input: ProjectInput) {
   });
 
   await logAudit({ action: "project.create", entity: "Project", entityId: project.id, newValue: project });
+  revalidateProjects();
   return project;
 }
 
@@ -81,6 +83,7 @@ export async function updateProject(id: string, input: ProjectInput) {
   });
 
   await logAudit({ action: "project.update", entity: "Project", entityId: id, oldValue: before, newValue: project });
+  revalidateProjects();
   return project;
 }
 
@@ -91,6 +94,7 @@ export async function softDeleteProject(id: string) {
     data: { deletedAt: new Date(), deletedById: session.user.id },
   });
   await logAudit({ action: "project.delete", entity: "Project", entityId: id });
+  revalidateProjects();
   return project;
 }
 
@@ -98,5 +102,6 @@ export async function restoreProject(id: string) {
   await requirePermission("portfolio", "edit");
   const project = await prisma.project.update({ where: { id }, data: { deletedAt: null, deletedById: null } });
   await logAudit({ action: "project.restore", entity: "Project", entityId: id });
+  revalidateProjects();
   return project;
 }

@@ -1,30 +1,30 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, RotateCcw, MapPin, Calendar } from "lucide-react";
-import { portfolioProjects } from "@/lib/demo-content";
+import { SafeImage } from "@/components/ui/SafeImage";
+import type { PortfolioProject } from "@/lib/projects";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
-const filters = ["All", "Villa", "Apartment", "Hotel", "Commercial"] as const;
-
-export function PortfolioGrid() {
-  const [active, setActive] = useState<(typeof filters)[number]>("All");
+export function PortfolioGrid({ projects }: { projects: PortfolioProject[] }) {
+  // Only the types that have a project, so no filter leads to an empty page.
+  const filters = ["All", ...new Set(projects.map((p) => p.type))];
+  const [active, setActive] = useState("All");
   const [search, setSearch] = useState("");
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return portfolioProjects.filter((p) => {
+    return projects.filter((p) => {
       if (active !== "All" && p.type !== active) return false;
       if (q) {
-        const haystack = `${p.title} ${p.type} ${p.location} ${p.description}`.toLowerCase();
+        const haystack = [p.title, p.type, p.location, p.description].filter(Boolean).join(" ").toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
     });
-  }, [active, search]);
+  }, [projects, active, search]);
 
   return (
     <section className="bg-surface pb-28">
@@ -94,8 +94,8 @@ export function PortfolioGrid() {
                 className="group flex flex-col h-full rounded-3xl border border-stone-200/80 bg-surface overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-gold/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
-                  <Image
-                    src={p.image}
+                  <SafeImage
+                    src={p.images[0]}
                     alt={p.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -114,22 +114,43 @@ export function PortfolioGrid() {
                       {p.title}
                     </h3>
                     <div className="flex items-center gap-4 text-xs font-medium text-white/80">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-gold" />
-                        {p.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-gold" />
-                        {p.year}
-                      </span>
+                      {p.location && (
+                        <span className="flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5 text-gold" />
+                          {p.location}
+                        </span>
+                      )}
+                      {p.year && (
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5 text-gold" />
+                          {p.year}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                {/* Project Description */}
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                  <p className="text-sm leading-relaxed text-stone-600">{p.description}</p>
-                </div>
+                {(p.description || p.images.length > 1 || p.video) && (
+                  <div className="p-6 sm:p-8 flex-1 space-y-4">
+                    {p.description && <p className="text-sm leading-relaxed text-stone-600">{p.description}</p>}
+                    {p.images.length > 1 && (
+                      <ul className="flex gap-2 overflow-x-auto">
+                        {p.images.slice(1).map((src, i) => (
+                          <li key={src} className="shrink-0">
+                            <a href={src} target="_blank" rel="noopener noreferrer" className="relative block h-16 w-20 overflow-hidden rounded-lg bg-stone-100">
+                              <SafeImage src={src} alt={`${p.title}, photo ${i + 2}`} fill sizes="80px" className="object-cover" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {p.video && (
+                      <a href={p.video} target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-semibold text-ink underline underline-offset-4">
+                        Watch the project video
+                      </a>
+                    )}
+                  </div>
+                )}
               </motion.article>
             ))}
           </AnimatePresence>
@@ -137,7 +158,7 @@ export function PortfolioGrid() {
 
         {visible.length === 0 && (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 bg-stone-50/50 py-20 text-center px-4">
-            <p className="text-xl font-semibold tracking-tight text-ink">No matching landmark projects found</p>
+            <p className="text-xl font-semibold tracking-tight text-ink">No matching projects</p>
             <p className="mt-2 text-xs text-stone-500 max-w-sm">
               Try search keywords like villa, apartment, or location.
             </p>

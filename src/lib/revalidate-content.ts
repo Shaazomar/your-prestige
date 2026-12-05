@@ -119,3 +119,9 @@ export function revalidateTestimonials() {
 export function revalidateHomepage() {
   safeRevalidate("/");
 }
+
+export function revalidateProjects() {
+  safeRevalidateTag("storefront");
+  safeRevalidate("/portfolio");
+  safeRevalidate("/projects");
+}
