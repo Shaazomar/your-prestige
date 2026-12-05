@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div data-site className="flex min-h-screen flex-col items-center justify-center bg-night px-6 py-20 text-center text-ivory">
-      <Logo size="lg" tone="light" stacked withTagline />
+      <Logo size="lg" tone="light" />
 
       <p className="serif-accent mt-14 text-7xl text-gold md:text-8xl">404</p>
       <h1 className="text-display-sm mt-4 max-w-xl">

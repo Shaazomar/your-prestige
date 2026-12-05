@@ -67,7 +67,7 @@ export function MobileNav({ user }: { user: { name: string; email: string; role:
           >
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/8 px-4">
               <Link href="/admin" className="flex items-center gap-2.5" aria-label="Prestige Admin">
-                <Logo size="xs" tone="light" />
+                <Logo size="xs" tone="light" tagline={false} />
                 <span className="border-l border-white/10 pl-2.5 text-[0.55rem] uppercase leading-tight tracking-[0.2em] text-white/30">
                   Command
                   <br />

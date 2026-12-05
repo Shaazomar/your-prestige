@@ -154,7 +154,7 @@ export function Header({ business, nav }: HeaderProps) {
         >
           <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
             <Link href="/" className="shrink-0" aria-label={`${business.name} — Home`}>
-              <Logo size="sm" tone="dark" hideSub withTagline />
+              <Logo size="sm" tone="dark" />
             </Link>
 
             <nav className="hidden h-full flex-1 items-stretch justify-center xl:flex" aria-label="Primary">

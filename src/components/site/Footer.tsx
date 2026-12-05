@@ -80,7 +80,7 @@ export async function Footer() {
         {/* 2 · Statement + newsletter */}
         <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-12 lg:items-end lg:py-20">
           <div className="lg:col-span-7">
-            <Logo size="md" tone="light" withTagline />
+            <Logo size="md" tone="light" />
             <p className="mt-8 max-w-2xl text-h2 text-white">
               Come and see it <span className="serif-accent text-gold">in person.</span>
             </p>
