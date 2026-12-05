@@ -48,7 +48,6 @@ export default async function CollectionsPage() {
         eyebrow="CURATED DESIGN FAMILIES"
         title={"Architectural\nCollections."}
         description="Explore the ranges we carry, grouped as the manufacturers design them — one material language, every format and finish in it."
-        heroImage={collections.find((c) => c.image)?.image ?? undefined}
       />
       <CollectionsGrid collections={collections} />
     </main>

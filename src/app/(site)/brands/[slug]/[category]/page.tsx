@@ -140,10 +140,8 @@ export default async function BrandCategoryPage({
             ? `${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} from ${brand.name}, available to view across our Mangalore (Mangaluru) showrooms.`
             : `${brand.name} ${cat.name.toLowerCase()} are being added to the catalogue. Visit a showroom or ask us on WhatsApp for what is available today.`)
         }
-        heroImage={cat.banner ?? cat.image ?? undefined}
         heroVideo={cat.video ?? undefined}
         heroPoster={cat.videoPoster ?? cat.banner ?? cat.image ?? undefined}
-        noHeroMedia={!cat.video && !cat.banner && !cat.image}
       />
 
       <SeoContent

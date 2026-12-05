@@ -21,7 +21,6 @@ export default async function GalleryPage() {
         eyebrow="THE GALLERY"
         title={"Every image,\na finished promise."}
         description="Real spaces, real projects — photographed as delivered across coastal Karnataka."
-        heroImage="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop"
       />
 
       {/* Full-width CMS-Connected Drift Wall Section on White Background */}

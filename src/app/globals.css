@@ -516,3 +516,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-rise { animation: none; }
 }
+
+/* Listing header tiles (TilePattern): a quarter turn, then a rest. */
+@keyframes tile-turn {
+  0%, 15% { transform: rotate(0deg); }
+  25%, 40% { transform: rotate(90deg); }
+  50%, 65% { transform: rotate(180deg); }
+  75%, 90% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-tile-turn {
+  animation: tile-turn 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-turn { animation: none; }
+}

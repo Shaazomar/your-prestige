@@ -36,10 +36,8 @@ export function CatalogBrowser({
   brandStrip,
   searchPlaceholder,
   showCategoryOnCards = false,
-  heroImage,
   heroVideo,
   heroPoster,
-  noHeroMedia,
   promo,
   compactTop,
 }: {
@@ -76,12 +74,8 @@ export function CatalogBrowser({
   searchPlaceholder?: string;
   /** Cards show a small category label when the category varies card-to-card (cross-category listings like `/products`, `/bathware`). */
   showCategoryOnCards?: boolean;
-  /** Overrides the hero's stock photo — e.g. a category's own CMS image on a brand+category page. */
-  heroImage?: string;
   heroVideo?: string;
   heroPoster?: string;
-  /** Text-only hero when no image/video exists (instead of the stock default). */
-  noHeroMedia?: boolean;
   /**
    * An editorial tile set into the first page of an unfiltered grid, two
    * columns wide — breaks the uniform rows without pushing products down.
@@ -140,10 +134,8 @@ export function CatalogBrowser({
           eyebrow={eyebrow}
           title={title}
           description={description}
-          heroImage={heroImage}
           heroVideo={heroVideo}
           heroPoster={heroPoster}
-          hideMedia={noHeroMedia}
           compactTop={compactTop}
         />
       )}

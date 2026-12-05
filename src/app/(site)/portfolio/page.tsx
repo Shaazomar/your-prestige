@@ -17,7 +17,6 @@ export default function PortfolioPage() {
         eyebrow="THE PORTFOLIO"
         title={"Landmarks we've had\nthe honour to finish."}
         description="Villas, apartments, hotels and commercial spaces — a selection from 2,400+ delivered projects across coastal Karnataka."
-        heroImage="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1600&auto=format&fit=crop"
       />
       <PortfolioGrid />
     </main>
