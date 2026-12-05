@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
@@ -34,6 +35,7 @@ export async function createVideo(input: VideoInput) {
     data: { ...data, description: data.description || null, thumbnail: data.thumbnail || null, category: data.category || null, createdById: session.user.id },
   });
   await logAudit({ action: "video.create", entity: "Video", entityId: video.id, newValue: video });
+  revalidatePath("/");
   return video;
 }
 
@@ -50,6 +52,7 @@ export async function updateVideo(id: string, input: VideoInput) {
     data: { ...data, description: data.description || null, thumbnail: data.thumbnail || null, category: data.category || null },
   });
   await logAudit({ action: "video.update", entity: "Video", entityId: id, oldValue: before, newValue: video });
+  revalidatePath("/");
   return video;
 }
 
@@ -57,6 +60,7 @@ export async function softDeleteVideo(id: string) {
   const session = await requirePermission("videos", "delete");
   const video = await prisma.video.update({ where: { id }, data: { deletedAt: new Date() } });
   await logAudit({ action: "video.delete", entity: "Video", entityId: id, meta: { by: session.user.id } });
+  revalidatePath("/");
   return video;
 }
 
@@ -64,5 +68,6 @@ export async function restoreVideo(id: string) {
   await requirePermission("videos", "edit");
   const video = await prisma.video.update({ where: { id }, data: { deletedAt: null } });
   await logAudit({ action: "video.restore", entity: "Video", entityId: id });
+  revalidatePath("/");
   return video;
 }
