@@ -493,3 +493,15 @@ body {
   }
 }
 
+
+/* Route entrance (PageTransition). `backwards` leaves no transform behind, which
+   would otherwise trap position:fixed children. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.animate-page-in {
+  animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-in { animation: none; }
+}
