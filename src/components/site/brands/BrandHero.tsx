@@ -19,7 +19,7 @@ export function BrandHero({ brand, topProducts = [] }: { brand: BrandView; topPr
     return (
       <section className="bg-canvas">
         <Container size="wide" className="max-sm:px-3">
-          <div className="relative isolate flex min-h-[28rem] items-end overflow-hidden rounded-[1.5rem] bg-[#141412] text-white sm:rounded-[2rem] lg:h-[min(72vh,44rem)]">
+          <div className="relative isolate flex min-h-[28rem] items-end overflow-hidden rounded-[1.5rem] bg-night text-white sm:rounded-[2rem] lg:h-[min(72vh,44rem)]">
             {brand.heroVideo ? (
               <video
                 key={brand.heroVideo}
@@ -73,7 +73,7 @@ function Intro({ brand, dark = false }: { brand: BrandView; dark?: boolean }) {
     <>
       {brand.logo && (
         <div className="relative mb-6 h-12 w-32">
-          <Image src={brand.logo} alt="" fill sizes="128px" className={`object-contain object-left ${dark ? "brightness-0 invert" : ""}`} />
+          <Image src={brand.logo} alt="" fill sizes="128px" className={`object-contain object-left ${dark ? "brightness-0 invert" : "dark:brightness-0 dark:invert"}`} />
         </div>
       )}
       <p className={`text-eyebrow mb-4 ${dark ? "text-gold" : "text-gold-ink"}`}>
@@ -87,7 +87,7 @@ function Intro({ brand, dark = false }: { brand: BrandView; dark?: boolean }) {
         <a
           href="#products"
           className={`mt-8 inline-flex h-12 items-center gap-2 rounded-full px-7 text-sm font-semibold transition-colors ${
-            dark ? "bg-gold text-text hover:bg-white" : "bg-text text-surface hover:bg-graphite"
+            dark ? "bg-gold text-on-gold hover:bg-white" : "bg-text text-surface hover:bg-graphite"
           }`}
         >
           Explore {brand.productCount.toLocaleString("en-IN")} products

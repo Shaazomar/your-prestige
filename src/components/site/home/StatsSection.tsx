@@ -14,14 +14,14 @@ const stats = [
 
 export function StatsSection() {
   return (
-    <section className="bg-white py-12">
+    <section className="bg-surface py-12">
       <Container size="wide">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-[2.25rem] bg-white text-ink p-8 sm:p-12 shadow-soft border border-stone-200/80 relative overflow-hidden"
+          className="rounded-[2.25rem] bg-surface text-ink p-8 sm:p-12 shadow-soft border border-stone-200/80 relative overflow-hidden"
         >
           <div className="relative z-10 grid grid-cols-2 md:grid-cols-5 gap-8 divide-y md:divide-y-0 md:divide-x divide-stone-200/40">
             {stats.map((stat, i) => (

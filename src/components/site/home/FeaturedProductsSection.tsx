@@ -29,7 +29,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
   };
 
   return (
-    <section className="bg-white py-20 lg:py-28 overflow-hidden">
+    <section className="bg-surface py-20 lg:py-28 overflow-hidden">
       <Container size="wide">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4">
@@ -92,7 +92,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
                 transition={{ delay: Math.min(i * 0.06, 0.3), duration: 0.6 }}
                 className="flex-none w-[260px] sm:w-[280px] lg:w-[calc(20%-19.2px)] min-w-[240px] snap-start"
               >
-                <div className="group relative overflow-hidden rounded-[1.5rem] border border-stone-200 bg-white p-3.5 shadow-soft hover:shadow-float hover:border-accent transition-all duration-500 h-full flex flex-col justify-between">
+                <div className="group relative overflow-hidden rounded-[1.5rem] border border-stone-200 bg-surface p-3.5 shadow-soft hover:shadow-float hover:border-accent transition-all duration-500 h-full flex flex-col justify-between">
                   <div>
                     {/* Image Stage */}
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-stone-100 mb-4">

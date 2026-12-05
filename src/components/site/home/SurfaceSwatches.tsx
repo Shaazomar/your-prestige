@@ -40,7 +40,7 @@ export function SurfaceSwatches({ products }: { products: CatalogProduct[] }) {
                     placeholderLabel={p.brand}
                     lightSkeleton
                   />
-                  <span className="absolute inset-x-1.5 bottom-1.5 translate-y-1 rounded-md bg-white/95 px-2 py-1 text-[0.6875rem] font-medium leading-tight text-text opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="absolute inset-x-1.5 bottom-1.5 translate-y-1 rounded-md bg-surface/95 px-2 py-1 text-[0.6875rem] font-medium leading-tight text-text opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     {p.brand}
                   </span>
                 </div>

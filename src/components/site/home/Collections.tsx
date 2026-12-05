@@ -8,7 +8,7 @@ import { RevealStagger, RevealItem } from "@/components/motion/Reveal";
 
 export function Collections() {
   return (
-    <section className="bg-ivory py-28 md:py-40">
+    <section className="bg-surface py-28 md:py-40">
       <Container size="wide">
         <div className="mb-16 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
           <SectionHeading
@@ -23,7 +23,7 @@ export function Collections() {
             <RevealItem key={c.title} className={i % 2 === 1 ? "lg:mt-16" : ""}>
               <Link
                 href={`/products/${c.slug}`}
-                className="group block overflow-hidden rounded-3xl bg-charcoal"
+                className="group block overflow-hidden rounded-3xl bg-night"
               >
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <Image
@@ -33,7 +33,7 @@ export function Collections() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent transition-opacity duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-700" />
 
                   {/* Count chip */}
                   <span className="glass-dark absolute right-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-medium text-ivory/90">

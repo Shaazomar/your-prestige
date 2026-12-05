@@ -23,7 +23,7 @@ export function CompareDrawer() {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 100, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-8 z-40 max-w-2xl bg-charcoal text-white rounded-2xl p-4 shadow-float border border-white/10"
+        className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-8 z-40 max-w-2xl bg-night text-white rounded-2xl p-4 shadow-float border border-white/10"
       >
         <div className="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-white/10">
           <div className="flex items-center gap-2">

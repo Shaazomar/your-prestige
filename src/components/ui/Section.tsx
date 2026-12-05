@@ -12,7 +12,7 @@ const TONES: Record<Tone, string> = {
   secondary: "bg-secondary text-text",
   surface: "bg-surface text-text",
   /* Near-black band for editorial breaks and the footer. */
-  inverse: "bg-[#141412] text-white",
+  inverse: "bg-night text-white",
   none: "",
 };
 

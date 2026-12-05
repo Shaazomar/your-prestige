@@ -40,7 +40,7 @@ export function GalleryPreview() {
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108"
                   />
-                  <div className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/25" />
+                  <div className="absolute inset-0 bg-black/0 transition-colors duration-700 group-hover:bg-black/25" />
                 </div>
               </div>
             </RevealItem>

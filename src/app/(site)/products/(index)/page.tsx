@@ -49,7 +49,7 @@ export default async function ProductsPage({
   const useServerBrowser = count > CATALOG_CLIENT_LIMIT || hasFilters;
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       {useServerBrowser ? (
         <CatalogBrowser
           result={await searchCatalog(parseFilters(sp))}

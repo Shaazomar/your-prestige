@@ -13,7 +13,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y hairline rounded-3xl border hairline bg-white shadow-soft">
+    <div className="divide-y hairline rounded-3xl border hairline bg-surface shadow-soft">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (

@@ -121,7 +121,7 @@ export function CatalogExplorer({
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* Editorial Catalogue Hero */}
       <CatalogueHero
         eyebrow={eyebrow}
@@ -131,7 +131,7 @@ export function CatalogExplorer({
 
       {/* Floating Filter & Search Control Panel */}
       <div className="relative z-20 mx-auto max-w-[110rem] px-4 sm:px-6 lg:px-10 -mt-2 mb-10">
-        <div className="rounded-3xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4">
+        <div className="rounded-3xl border border-stone-200/80 bg-surface p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4">
           {/* Search + Actions Bar */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Input */}
@@ -142,7 +142,7 @@ export function CatalogExplorer({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tiles, collections, finishes…"
                 aria-label="Search catalogue"
-                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-white"
+                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-surface"
               />
               {search && (
                 <button
@@ -160,14 +160,14 @@ export function CatalogExplorer({
               className={cn(
                 "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 shadow-xs",
                 activeCount > 0
-                  ? "border-ink bg-ink text-white"
-                  : "border-stone-200 bg-white text-stone-700 hover:border-gold hover:text-gold"
+                  ? "border-ink bg-text text-surface"
+                  : "border-stone-200 bg-surface text-stone-700 hover:border-gold hover:text-gold"
               )}
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-gold" />
               <span>Filters</span>
               {activeCount > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-ink">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-on-gold">
                   {activeCount}
                 </span>
               )}
@@ -177,7 +177,7 @@ export function CatalogExplorer({
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
+              className="rounded-full border border-stone-200 bg-surface px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
             >
               <option value="featured">Most Popular</option>
               <option value="newest">Newest</option>
@@ -223,8 +223,8 @@ export function CatalogExplorer({
                   className={cn(
                     "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 border",
                     active
-                      ? "bg-black text-white border-black shadow-sm"
-                      : "bg-white text-stone-600 border-stone-200 hover:border-gold hover:text-ink"
+                      ? "bg-text text-surface border-text shadow-sm"
+                      : "bg-surface text-stone-600 border-stone-200 hover:border-gold hover:text-ink"
                   )}
                 >
                   {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
@@ -237,7 +237,7 @@ export function CatalogExplorer({
       </div>
 
       {/* Results Section */}
-      <section className="bg-white pb-24">
+      <section className="bg-surface pb-24">
         <div className="mx-auto max-w-[110rem] px-4 sm:px-6 lg:px-10">
           {/* Result Header */}
           <div className="mb-6 flex items-center justify-between">
@@ -274,7 +274,7 @@ export function CatalogExplorer({
               </p>
               <button
                 onClick={clearAll}
-                className="mt-6 rounded-full bg-ink px-7 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-gold hover:text-ink transition-all shadow-md"
+                className="mt-6 rounded-full bg-text px-7 py-3 text-xs font-bold uppercase tracking-wider text-surface hover:bg-gold hover:text-on-gold transition-all shadow-md"
               >
                 Reset Catalogue Filters
               </button>
@@ -290,7 +290,7 @@ export function CatalogExplorer({
               {filtered.map((product) => (
                 <div
                   key={product.slug}
-                  className="flex flex-col md:flex-row items-center gap-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm hover:shadow-md hover:border-gold/40 transition-all"
+                  className="flex flex-col md:flex-row items-center gap-6 rounded-2xl border border-stone-200 bg-surface p-4 shadow-sm hover:shadow-md hover:border-gold/40 transition-all"
                 >
                   <div className="relative h-44 w-full md:w-60 shrink-0 overflow-hidden rounded-xl bg-stone-100">
                     <Image
@@ -320,7 +320,7 @@ export function CatalogExplorer({
                   <div className="shrink-0 flex gap-2 w-full md:w-auto">
                     <Link
                       href={`/products/${product.category}/${product.slug}`}
-                      className="flex-1 md:flex-initial rounded-full bg-ink px-6 py-3 text-xs font-bold text-white hover:bg-gold hover:text-ink transition-colors text-center"
+                      className="flex-1 md:flex-initial rounded-full bg-text px-6 py-3 text-xs font-bold text-surface hover:bg-gold hover:text-on-gold transition-colors text-center"
                     >
                       View Collection →
                     </Link>
@@ -348,7 +348,7 @@ export function CatalogExplorer({
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
+              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-surface shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-stone-200 p-6">
                 <div className="flex items-center gap-2">
@@ -372,7 +372,7 @@ export function CatalogExplorer({
                       onClick={() => setBrand(null)}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                        brand === null ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700"
+                        brand === null ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700"
                       )}
                     >
                       All Brands
@@ -383,7 +383,7 @@ export function CatalogExplorer({
                         onClick={() => setBrand(brand === b ? null : b)}
                         className={cn(
                           "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                          brand === b ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
+                          brand === b ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
                         )}
                       >
                         {b}
@@ -400,7 +400,7 @@ export function CatalogExplorer({
                       onClick={() => setFinish(null)}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                        finish === null ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700"
+                        finish === null ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700"
                       )}
                     >
                       All Finishes
@@ -411,7 +411,7 @@ export function CatalogExplorer({
                         onClick={() => setFinish(finish === f ? null : f)}
                         className={cn(
                           "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                          finish === f ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
+                          finish === f ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
                         )}
                       >
                         {f}
@@ -428,7 +428,7 @@ export function CatalogExplorer({
                       onClick={() => setAvailability(null)}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                        availability === null ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700"
+                        availability === null ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700"
                       )}
                     >
                       All Stock
@@ -437,7 +437,7 @@ export function CatalogExplorer({
                       onClick={() => setAvailability(availability === "In Stock" ? null : "In Stock")}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                        availability === "In Stock" ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
+                        availability === "In Stock" ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
                       )}
                     >
                       In Stock Slabs
@@ -446,7 +446,7 @@ export function CatalogExplorer({
                       onClick={() => setAvailability(availability === "Sample Available" ? null : "Sample Available")}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-xs font-medium border transition-colors",
-                        availability === "Sample Available" ? "bg-black text-white border-black" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
+                        availability === "Sample Available" ? "bg-text text-surface border-text" : "bg-stone-50 border-stone-200 text-stone-700 hover:border-gold"
                       )}
                     >
                       Sample Swatch Available
@@ -466,7 +466,7 @@ export function CatalogExplorer({
                 <button
                   onClick={handleApplyFilters}
                   disabled={applyingFilters}
-                  className="flex-1 rounded-full bg-gold py-3 text-xs font-bold text-ink hover:bg-accent-hover transition-colors shadow-md disabled:opacity-50"
+                  className="flex-1 rounded-full bg-gold py-3 text-xs font-bold text-on-gold hover:bg-accent-hover transition-colors shadow-md disabled:opacity-50"
                 >
                   {applyingFilters ? "Applying…" : "Apply Filters"}
                 </button>

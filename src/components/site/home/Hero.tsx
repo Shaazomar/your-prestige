@@ -58,7 +58,7 @@ export function Hero({
     <section className="relative bg-surface pb-16 pt-[5.5rem] lg:pb-20 lg:pt-[8.25rem]">
       <Container size="wide" className="max-sm:px-3">
         {/* Stage */}
-        <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[1.5rem] bg-[#141412] sm:rounded-[2rem] lg:h-[min(76vh,46rem)]">
+        <div className="relative isolate flex min-h-[34rem] overflow-hidden rounded-[1.5rem] bg-night sm:rounded-[2rem] lg:h-[min(76vh,46rem)]">
           <StageMedia posterImage={heroImage} videoSrc={data?.heroVideo} />
           {/* Legibility scrim: functional, not decorative — darkens only where the copy sits. */}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.28)_45%,transparent_75%)]" />
@@ -87,7 +87,7 @@ export function Hero({
               {primaryLabel && primaryHref && (
                 <Link
                   href={primaryHref}
-                  className="arrow-slide inline-flex h-12 items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-text transition-colors hover:bg-white"
+                  className="arrow-slide inline-flex h-12 items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-on-gold transition-colors hover:bg-white"
                 >
                   {primaryLabel}
                   <ArrowRight className="h-4 w-4" />
@@ -96,7 +96,7 @@ export function Hero({
               {secondaryLabel && secondaryHref && (
                 <Link
                   href={secondaryHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-text"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-on-gold"
                 >
                   {secondaryLabel}
                   <ArrowUpRight className="h-4 w-4" />
@@ -165,7 +165,7 @@ export function Hero({
                   href="/products"
                   className="group flex h-full w-44 flex-col justify-center rounded-xl bg-text px-4 py-3 text-surface transition-colors hover:bg-graphite lg:w-auto"
                 >
-                  <span className="text-[0.75rem] text-white/60">Browse all</span>
+                  <span className="text-[0.75rem] text-surface/60">Browse all</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-[0.9375rem] font-semibold">
                     {totalProducts > 0 ? `${nf.format(totalProducts)} products` : "All products"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

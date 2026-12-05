@@ -45,7 +45,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
   const displayProducts = matchingProducts.length > 0 ? matchingProducts : products.slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Architectural Application"
         title={app.title}

@@ -38,7 +38,7 @@ export function BrandStrip({ brands }: { brands: BrandStripItem[] }) {
         onClick={() => select(null)}
         className={cn(
           "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors duration-300",
-          !active ? "border-ink bg-ink text-ivory" : "border-ink/10 text-muted hover:border-gold/50"
+          !active ? "border-ink bg-text text-surface" : "border-ink/10 text-muted hover:border-gold/50"
         )}
       >
         All
@@ -50,7 +50,7 @@ export function BrandStrip({ brands }: { brands: BrandStripItem[] }) {
           onClick={() => select(b.name)}
           className={cn(
             "shrink-0 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors duration-300",
-            active === b.name ? "border-ink bg-ink text-ivory" : "border-ink/10 text-muted hover:border-gold/50"
+            active === b.name ? "border-ink bg-text text-surface" : "border-ink/10 text-muted hover:border-gold/50"
           )}
         >
           {b.name}

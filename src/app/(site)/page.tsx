@@ -91,7 +91,7 @@ export default async function HomePage() {
   // story → the trade case (one set of numbers) → showrooms → guides index →
   // voices → close.
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <Hero data={hero} shortcuts={shortcuts} totalProducts={storefront.totalProducts} />
       <CategoryMosaic data={storefront} />
       <ProductSpotlight products={featuredProducts} />

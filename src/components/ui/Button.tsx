@@ -26,7 +26,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-gold text-canvas hover:bg-gold-bright hover:shadow-gold",
+        primary: "bg-gold text-white dark:text-on-gold hover:bg-gold-bright hover:shadow-gold",
         outline:
           "border border-line-strong text-text hover:border-gold hover:text-gold",
         ghost: "text-muted hover:text-text hover:bg-surface",

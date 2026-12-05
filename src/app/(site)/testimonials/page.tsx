@@ -25,12 +25,12 @@ export default async function TestimonialsPage() {
         title="Our reputation, in their words."
         description="Homeowners, architects and builders — the people who trusted us with their most important spaces."
       />
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           <RevealStagger className="grid gap-6 md:grid-cols-2" stagger={0.1}>
             {testimonials.map((t) => (
               <RevealItem key={t.name}>
-                <figure className="flex h-full flex-col justify-between rounded-3xl border hairline bg-white p-10 shadow-soft">
+                <figure className="flex h-full flex-col justify-between rounded-3xl border hairline bg-surface p-10 shadow-soft">
                   <div>
                     <div className="mb-6 flex gap-1" aria-label={`${t.rating} star rating`}>
                       {Array.from({ length: t.rating }).map((_, s) => (
@@ -51,7 +51,7 @@ export default async function TestimonialsPage() {
           </RevealStagger>
 
           <Reveal delay={0.2}>
-            <div className="mt-16 flex flex-col items-center gap-6 rounded-3xl bg-ink p-12 text-center text-ivory md:p-16">
+            <div className="mt-16 flex flex-col items-center gap-6 rounded-3xl bg-night p-12 text-center text-ivory md:p-16">
               <p className="text-eyebrow text-gold">Join them</p>
               <h2 className="text-display-sm max-w-2xl">
                 Your project could be our next favourite story.

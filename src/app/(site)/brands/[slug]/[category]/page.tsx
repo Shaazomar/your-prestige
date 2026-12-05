@@ -93,7 +93,7 @@ export default async function BrandCategoryPage({
   const subcategories = categories.filter((c) => c.parentSlug === cat.slug);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <section className="relative z-10 pb-4 pt-24 lg:pt-[7.5rem]">
         <Container size="wide">
           <Breadcrumbs

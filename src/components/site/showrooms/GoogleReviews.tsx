@@ -79,7 +79,7 @@ export async function GoogleReviews({ showroom }: { showroom: ShowroomView }) {
                 href={showroom.googleWriteReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-ivory transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-text px-5 py-2.5 text-sm text-surface transition-opacity hover:opacity-90"
               >
                 <PenLine className="h-3.5 w-3.5" /> Write a review
               </a>
@@ -90,7 +90,7 @@ export async function GoogleReviews({ showroom }: { showroom: ShowroomView }) {
         {reviews.length > 0 && (
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
-              <figure key={r.id} className="rounded-3xl border hairline bg-white p-7">
+              <figure key={r.id} className="rounded-3xl border hairline bg-surface p-7">
                 <div className="flex items-center gap-0.5" aria-label={`${r.rating} out of 5`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function ApplicationsHubPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Architectural Scope"
         title="Application Environments"
@@ -30,7 +30,7 @@ export default function ApplicationsHubPage() {
             {applicationsData.map((app) => (
               <div
                 key={app.slug}
-                className="group relative rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-soft hover:shadow-float hover:border-accent transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-surface border border-stone-200 overflow-hidden shadow-soft hover:shadow-float hover:border-accent transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="relative h-64 w-full overflow-hidden bg-stone-100">
                   <Image
@@ -58,7 +58,7 @@ export default function ApplicationsHubPage() {
 
                   <Link
                     href={`/applications/${app.slug}`}
-                    className="inline-flex items-center justify-between w-full rounded-xl bg-offwhite px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent hover:text-ink transition-colors border border-stone-200"
+                    className="inline-flex items-center justify-between w-full rounded-xl bg-offwhite px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent hover:text-on-gold transition-colors border border-stone-200"
                   >
                     <span>Browse {app.title}</span>
                     <ArrowUpRight className="h-4 w-4" />

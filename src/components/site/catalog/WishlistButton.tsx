@@ -63,7 +63,7 @@ export function WishlistButton({
       aria-pressed={saved}
       className={cn(
         "grid h-9 w-9 place-items-center rounded-full backdrop-blur-sm transition-colors duration-300",
-        saved ? "bg-gold text-text" : "bg-canvas/85 text-muted hover:text-text",
+        saved ? "bg-gold text-on-gold" : "bg-canvas/85 text-muted hover:text-text",
         !wishlist.ready && "invisible",
         className
       )}

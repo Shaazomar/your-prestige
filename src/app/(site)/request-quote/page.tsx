@@ -50,14 +50,14 @@ export default async function RequestQuotePage({
         description="Share your project details and receive a tailored, transparent quotation — usually within one working day."
       />
 
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           <div className="grid gap-14 lg:grid-cols-5 lg:gap-20">
             <div className="lg:col-span-2">
               <RevealStagger className="space-y-6" stagger={0.12}>
                 {promises.map((p) => (
                   <RevealItem key={p.title}>
-                    <div className="flex gap-5 rounded-3xl border hairline bg-white p-7 shadow-soft">
+                    <div className="flex gap-5 rounded-3xl border hairline bg-surface p-7 shadow-soft">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/10">
                         <p.icon className="h-5 w-5 text-gold" />
                       </span>
@@ -74,7 +74,7 @@ export default async function RequestQuotePage({
             </div>
 
             <Reveal delay={0.2} className="lg:col-span-3">
-              <div className="rounded-3xl border hairline bg-white p-8 shadow-soft md:p-12">
+              <div className="rounded-3xl border hairline bg-surface p-8 shadow-soft md:p-12">
                 <h2 className="text-2xl font-semibold tracking-tight text-ink">
                   Request your quote
                 </h2>

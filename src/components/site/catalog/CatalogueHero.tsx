@@ -53,7 +53,7 @@ export function CatalogueHero({
       to a band rather than a full screen, so the toolbar and the first row
       of products are reachable immediately.
     */
-    <section className={`relative overflow-hidden bg-white pb-8 lg:pb-10 ${compactTop ? "pt-4 lg:pt-6" : "pt-24 lg:pt-28"}`}>
+    <section className={`relative overflow-hidden bg-surface pb-8 lg:pb-10 ${compactTop ? "pt-4 lg:pt-6" : "pt-24 lg:pt-28"}`}>
       {/* SVG Organic Clip Path Definition */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
@@ -179,7 +179,7 @@ export function CatalogueHero({
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="absolute bottom-6 left-6 sm:left-8 z-20 rounded-2xl border border-white/30 bg-white/70 p-4 sm:p-5 shadow-lg backdrop-blur-md max-w-xs"
+                className="absolute bottom-6 left-6 sm:left-8 z-20 rounded-2xl border border-white/30 bg-surface/70 p-4 sm:p-5 shadow-lg backdrop-blur-md max-w-xs"
               >
                 <p className="text-xs font-semibold tracking-tight text-ink leading-tight">Curated surfaces.</p>
                 <p className="text-xs font-semibold tracking-tight text-stone-600 leading-tight">Timeless spaces.</p>

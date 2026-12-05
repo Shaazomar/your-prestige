@@ -30,7 +30,7 @@ export function PeopleSection({
   if (activePeople.length === 0) return null;
 
   return (
-    <section className="bg-white py-24 md:py-36 border-b border-stone-200/70 relative overflow-hidden">
+    <section className="bg-surface py-24 md:py-36 border-b border-stone-200/70 relative overflow-hidden">
       <Container size="wide">
         <SectionHeading
           eyebrow={eyebrow}

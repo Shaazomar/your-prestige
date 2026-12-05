@@ -19,7 +19,7 @@ export function BrandCategoryCard({
     return (
       <Link
         href={`/brands/${brandSlug}/${category.slug}`}
-        className="group flex h-full min-h-28 flex-col justify-between rounded-2xl bg-white p-4 ring-1 ring-line transition-shadow hover:shadow-lift md:p-5"
+        className="group flex h-full min-h-28 flex-col justify-between rounded-2xl bg-surface p-4 ring-1 ring-line transition-shadow hover:shadow-lift md:p-5"
       >
         <span className="flex items-start justify-between gap-2">
           <h3 className="text-base font-semibold text-text">{category.name}</h3>
@@ -44,7 +44,7 @@ export function BrandCategoryCard({
         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
         className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
         <h3 className="text-base font-semibold text-ivory md:text-lg">{category.name}</h3>

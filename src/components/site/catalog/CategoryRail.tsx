@@ -25,7 +25,7 @@ export function CategoryRail({ sections }: { sections: StorefrontSection[] }) {
         {items.map((c) => (
           <li key={c.slug} className="shrink-0">
             <Link href={c.href} className="group flex w-[7.5rem] flex-col items-center text-center">
-              <span className="relative block h-[5.5rem] w-[5.5rem] overflow-hidden rounded-full bg-white ring-1 ring-line transition-all duration-300 group-hover:ring-2 group-hover:ring-text">
+              <span className="relative block h-[5.5rem] w-[5.5rem] overflow-hidden rounded-full bg-well ring-1 ring-line transition-all duration-300 group-hover:ring-2 group-hover:ring-text">
                 {c.image && (
                   <SafeImage
                     src={c.image}

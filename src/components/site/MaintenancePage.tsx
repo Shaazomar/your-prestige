@@ -28,7 +28,7 @@ export function MaintenancePage({ message, countdownUntil }: { message: string; 
   }, [countdownUntil]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-6 text-center text-ivory">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-night px-6 text-center text-ivory">
       <Logo size="xl" tone="light" stacked withTagline />
       <h1 className="text-display-sm mt-8 max-w-lg">{message}</h1>
       {timeLeft && (

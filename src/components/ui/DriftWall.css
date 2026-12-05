@@ -65,7 +65,7 @@
   display: block;
   border-radius: var(--dw-radius);
   overflow: hidden;
-  background: #f4f4f6;
+  background: var(--color-stone-100);
   opacity: var(--dw-dim);
   transform: translateZ(0);
   pointer-events: none;

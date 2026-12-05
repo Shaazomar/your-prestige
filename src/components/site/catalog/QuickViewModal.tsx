@@ -66,7 +66,7 @@ export function QuickViewModal({ slug, onClose }: { slug: string | null; onClose
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
           />
 
           <motion.div
@@ -76,12 +76,12 @@ export function QuickViewModal({ slug, onClose }: { slug: string | null; onClose
             role="dialog"
             aria-modal="true"
             aria-label={product ? `${product.name} quick view` : "Quick view"}
-            className="relative grid w-full max-w-2xl grid-cols-1 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl sm:grid-cols-2"
+            className="relative grid w-full max-w-2xl grid-cols-1 overflow-hidden rounded-2xl border border-stone-200 bg-surface shadow-2xl sm:grid-cols-2"
           >
             <button
               onClick={onClose}
               aria-label="Close quick view"
-              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/80 text-stone-500 backdrop-blur-sm transition-colors hover:text-ink"
+              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface/80 text-stone-500 backdrop-blur-sm transition-colors hover:text-ink"
             >
               <X className="h-4.5 w-4.5" />
             </button>
@@ -136,7 +136,7 @@ export function QuickViewModal({ slug, onClose }: { slug: string | null; onClose
                     <Link
                       href={href}
                       onClick={onClose}
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink/85"
+                      className="inline-flex items-center gap-2 rounded-full bg-text px-5 py-2.5 text-sm font-medium text-surface transition-colors hover:bg-graphite"
                     >
                       View Full Details
                       <ArrowUpRight className="h-3.5 w-3.5" />

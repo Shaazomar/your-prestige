@@ -504,7 +504,7 @@ export default async function ProductPage({
       {/* Large Full-Width Architectural Curved Media Section */}
       <section className="mb-24 md:mb-32">
         <Container size="wide">
-          <div className="relative aspect-[21/9] min-h-[320px] w-full overflow-hidden rounded-[32px] md:rounded-[48px] bg-stone-900 border border-line/40 shadow-lift">
+          <div className="relative aspect-[21/9] min-h-[320px] w-full overflow-hidden rounded-[32px] md:rounded-[48px] bg-night border border-line/40 shadow-lift">
             <SafeImage
               src={product.lifestyleImage}
               alt={`${product.name} full scale interior environment`}
@@ -562,7 +562,7 @@ export default async function ProductPage({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-text hover:bg-gold-bright transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-on-gold hover:bg-gold-bright transition-colors"
                 >
                   <span>Enquire via WhatsApp</span>
                 </a>

@@ -65,7 +65,7 @@ export default async function BlogPostPage({
 
       {/* Article hero */}
       <article>
-        <header className="bg-ink pb-16 pt-40 text-ivory md:pb-24 md:pt-52">
+        <header className="bg-night pb-16 pt-40 text-ivory md:pb-24 md:pt-52">
           <Container size="narrow">
             <Reveal direction="none">
               <p className="text-eyebrow mb-6 text-gold">
@@ -97,7 +97,7 @@ export default async function BlogPostPage({
         </Reveal>
 
         {/* Body with table of contents */}
-        <div className="bg-ivory pb-24 pt-36 md:pb-32">
+        <div className="bg-surface pb-24 pt-36 md:pb-32">
           <Container>
             <div className="grid gap-14 lg:grid-cols-[220px_1fr]">
               <aside className="hidden lg:block">
@@ -136,7 +136,7 @@ export default async function BlogPostPage({
                 ))}
 
                 <Reveal>
-                  <div className="mt-16 rounded-3xl bg-ink p-10 text-ivory">
+                  <div className="mt-16 rounded-3xl bg-night p-10 text-ivory">
                     <p className="text-eyebrow mb-3 text-gold">Put this into practice</p>
                     <p className="text-xl font-medium leading-relaxed">
                       See every surface from this article, full-scale, in our Mangaluru

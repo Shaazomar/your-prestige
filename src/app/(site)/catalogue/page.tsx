@@ -49,7 +49,7 @@ export default function CataloguePage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Digital Resource Library"
         title="Download Product Catalogues"
@@ -62,7 +62,7 @@ export default function CataloguePage() {
             {catalogues.map((cat) => (
               <div
                 key={cat.id}
-                className="group rounded-2xl bg-white border border-stone-200 overflow-hidden shadow-soft hover:shadow-float hover:border-accent transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-surface border border-stone-200 overflow-hidden shadow-soft hover:shadow-float hover:border-accent transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="relative h-72 w-full overflow-hidden bg-stone-100">
                   <Image
@@ -75,7 +75,7 @@ export default function CataloguePage() {
                     <span className="rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-accent backdrop-blur-md border border-white/10">
                       {cat.pages}
                     </span>
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-ink backdrop-blur-md">
+                    <span className="rounded-full bg-surface/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-ink backdrop-blur-md">
                       {cat.size}
                     </span>
                   </div>
@@ -92,7 +92,7 @@ export default function CataloguePage() {
                   <button
                     onClick={() => handleDownload(cat.title, cat.id)}
                     disabled={downloading === cat.id}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink transition-colors shadow-soft disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-surface hover:bg-accent hover:text-on-gold transition-colors shadow-soft disabled:opacity-50"
                   >
                     {downloading === cat.id ? "Preparing PDF..." : "Download High-Res PDF"}{" "}
                     <Download className="h-4 w-4 text-accent group-hover:text-ink" />

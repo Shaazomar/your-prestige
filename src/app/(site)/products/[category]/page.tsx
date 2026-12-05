@@ -65,7 +65,7 @@ export default async function CategoryPage({
   if (useServerBrowser) {
     const result = await searchCatalog({ ...parseFilters(sp), category });
     return (
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen bg-surface">
         <CatalogBrowser
           result={result}
           lockedCategory={category}
@@ -80,7 +80,7 @@ export default async function CategoryPage({
   const products = await getCatalogProducts();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <CatalogExplorer
         products={products}
         lockedCategory={category as CatalogProduct["category"]}

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <CatalogueHero
         eyebrow="THE PORTFOLIO"
         title={"Landmarks we've had\nthe honour to finish."}

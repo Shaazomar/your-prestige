@@ -53,7 +53,7 @@ export function ClientsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="rounded-2xl bg-white border border-stone-200 p-6 shadow-soft hover:border-accent transition-all duration-300"
+                className="rounded-2xl bg-surface border border-stone-200 p-6 shadow-soft hover:border-accent transition-all duration-300"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-ink">

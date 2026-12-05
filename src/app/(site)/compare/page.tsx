@@ -16,7 +16,7 @@ export default function ProductComparisonPage() {
     .filter(Boolean) as CatalogProduct[];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Architectural Matrix"
         title="Side-by-Side Tile Comparison"
@@ -37,7 +37,7 @@ export default function ProductComparisonPage() {
 
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink transition-colors shadow-soft"
+                className="inline-flex items-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-surface hover:bg-accent hover:text-on-gold transition-colors shadow-soft"
               >
                 Browse Catalog <ArrowRight className="h-4 w-4" />
               </Link>

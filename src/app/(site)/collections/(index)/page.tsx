@@ -41,7 +41,7 @@ export default async function CollectionsPage() {
   const collections = await getCollections();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <CatalogueHero
         eyebrow="CURATED DESIGN FAMILIES"
         title={"Architectural\nCollections."}

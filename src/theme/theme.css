@@ -1,0 +1,110 @@
+/*
+ * Every colour on the public site, for both modes. Edit here only.
+ * `@theme` holds the light values; the block below overrides them for dark.
+ */
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #fafaf8;
+  --color-secondary: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-canvas-inverse: #141412;
+  --color-line: rgb(24 24 24 / 0.08);
+  --color-line-strong: rgb(24 24 24 / 0.16);
+
+  /* Text */
+  --color-text: #181818;
+  --color-muted: #6e6a63;
+  --color-faint: #9a958c;
+
+  /* Gold. `gold` fills large areas; `gold-ink` is for thin gold on the page ground (contrast). */
+  --color-gold: #eab308;
+  --color-gold-bright: #fde047;
+  --color-gold-deep: #ca8a04;
+  --color-gold-ink: #9c7c38;
+
+  /* Fixed in both modes */
+  --color-night: #141412; /* full-bleed dark bands and the footer */
+  --color-on-gold: #181818; /* type on gold or white buttons */
+  --color-well: #ffffff; /* behind product cut-outs shot on white */
+
+  /* Status (admin) */
+  --color-success: #4ade80;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+
+  /* Older names still used across pages */
+  --color-ink: #181818;
+  --color-charcoal: #141412;
+  --color-graphite: #2a2924;
+  --color-slate-warm: #6e6a63;
+  --color-stone-900: #1c1b18;
+  --color-stone-700: #44413a;
+  --color-stone-600: #57534b;
+  --color-stone-500: #6e6a63;
+  --color-stone-400: #9a958c;
+  --color-stone-300: #d6d3ca;
+  --color-stone-200: #e7e4dc;
+  --color-stone-100: #f2f0ea;
+  --color-stone-50: #f7f6f2;
+  --color-ivory: #ffffff;
+  --color-porcelain: #f7f6f2;
+  --color-offwhite: #fafaf8;
+  --color-primary-bg: #fafaf8;
+  --color-secondary-bg: #f7f6f2;
+  --color-accent: #eab308;
+  --color-accent-hover: #ca8a04;
+  --color-gold-light: #fde047;
+  --color-brand: #eab308;
+  --color-brand-deep: #ca8a04;
+}
+
+/* Dark mode: only on pages that contain the public site, so the admin never changes. */
+:root[data-theme="dark"]:has([data-site]) {
+  color-scheme: dark;
+
+  --color-canvas: #121210;
+  --color-secondary: #181815;
+  --color-surface: #1e1e1a;
+  --color-surface-raised: #25251f;
+  --color-canvas-inverse: #0c0c0b;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.2);
+
+  --color-text: #f2f0ea;
+  --color-muted: #b3afa5;
+  --color-faint: #8d897f;
+
+  --color-gold-ink: #d9b96a;
+  --color-night: #0b0b0a;
+
+  --color-ink: #f2f0ea;
+  --color-graphite: #d9d6cd; /* hover state of the inverted (`bg-text`) buttons */
+  --color-slate-warm: #b3afa5;
+  --color-stone-900: #f2f0ea;
+  --color-stone-700: #d6d3ca;
+  --color-stone-600: #c2beb4;
+  --color-stone-500: #a8a49a;
+  --color-stone-400: #8d897f;
+  --color-stone-300: #4a4941;
+  --color-stone-200: #33322c;
+  --color-stone-100: #272721;
+  --color-stone-50: #181815;
+  --color-porcelain: #181815;
+  --color-offwhite: #121210;
+  --color-primary-bg: #121210;
+  --color-secondary-bg: #181815;
+
+  --shadow-depth: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.4), 0 18px 48px rgb(0 0 0 / 0.55);
+  --shadow-soft: var(--shadow-depth);
+  --shadow-float: var(--shadow-lift);
+}
+
+:root[data-theme="light"]:has([data-site]) {
+  color-scheme: light;
+}
+
+/* `dark:` utilities, for the rare case a token cannot express. */
+@custom-variant dark (&:where([data-theme="dark"] [data-site] *));

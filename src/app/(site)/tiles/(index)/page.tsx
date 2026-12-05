@@ -51,7 +51,7 @@ export default async function TilesPage({
   ]);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <DepartmentHero
         section={storefront.sections.find((x) => x.slug === "tiles")}
         brands={storefront.brands.filter((b) => b.section === "tiles")}

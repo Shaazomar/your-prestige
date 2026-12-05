@@ -90,7 +90,7 @@ export function Logo({
                 s.sub,
                 "mt-1 font-semibold uppercase tracking-[0.3em]",
                 // Brand yellow sings on dark; on ivory it needs darkening to stay legible.
-                isLight ? "text-[#FFD900]" : "text-[#a88a00]"
+                isLight ? "text-[#FFD900]" : "text-[#a88a00] dark:text-[#FFD900]"
               )}
             >
               {BRAND.wordmarkSub}

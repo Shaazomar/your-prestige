@@ -126,7 +126,7 @@ export function WishlistClient() {
             {products.map((p) => (
               <li
                 key={p.slug}
-                className="flex gap-4 rounded-2xl border border-ink/8 bg-white/60 p-4"
+                className="flex gap-4 rounded-2xl border border-ink/8 bg-surface/60 p-4"
               >
                 <Link
                   href={`/products/${p.category}/${p.slug}`}
@@ -160,7 +160,7 @@ export function WishlistClient() {
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <form onSubmit={handleSubmit} className="rounded-3xl border border-ink/8 bg-white/70 p-6">
+          <form onSubmit={handleSubmit} className="rounded-3xl border border-ink/8 bg-surface/70 p-6">
             <p className="text-eyebrow mb-2 text-gold">Next step</p>
             <h2 className="text-xl font-semibold tracking-tight">Order via WhatsApp</h2>
             <p className="mt-2 text-sm text-ink/45">
@@ -172,26 +172,26 @@ export function WishlistClient() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name"
-                className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm outline-none focus:border-gold/50"
+                className="w-full rounded-xl border border-ink/10 bg-surface px-4 py-3 text-sm outline-none focus:border-gold/50"
               />
               <input
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="Phone number"
                 inputMode="tel"
-                className="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm outline-none focus:border-gold/50"
+                className="w-full rounded-xl border border-ink/10 bg-surface px-4 py-3 text-sm outline-none focus:border-gold/50"
               />
               <textarea
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Anything we should know? (area, timeline, budget)"
                 rows={3}
-                className="w-full resize-none rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm outline-none focus:border-gold/50"
+                className="w-full resize-none rounded-xl border border-ink/10 bg-surface px-4 py-3 text-sm outline-none focus:border-gold/50"
               />
               <button
                 type="submit"
                 disabled={sending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-ivory transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-text px-6 py-3.5 text-sm font-medium text-surface transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 {sending && <Loader2 className="h-4 w-4 animate-spin" />}
                 {sending ? "Sending…" : `Order all on WhatsApp`}

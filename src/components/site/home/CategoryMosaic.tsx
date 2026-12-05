@@ -46,7 +46,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
           {/* Bathware — the anchor, tall */}
           {bath && (
             <Reveal className="col-span-2 lg:col-span-5 lg:row-span-3">
-              <Link href={bath.href} className="hover-zoom group relative block h-[26rem] overflow-hidden rounded-[1.5rem] bg-[#141412] lg:h-full">
+              <Link href={bath.href} className="hover-zoom group relative block h-[26rem] overflow-hidden rounded-[1.5rem] bg-night lg:h-full">
                 <SafeImage src="/bathrooms.webp" alt="Bathware" fill sizes="(max-width:1024px) 100vw, 42vw" className="object-cover opacity-90" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
@@ -135,10 +135,10 @@ function ProductCategoryTile({ cat, className, delay }: { cat: StorefrontCategor
           />
         )}
         <div className="relative">
-          <h3 className="text-h4 text-text">{cat.name}</h3>
-          <p className="tabular mt-1 text-sm text-faint">{nf.format(cat.count)} products</p>
+          <h3 className="text-h4 text-on-gold">{cat.name}</h3>
+          <p className="tabular mt-1 text-sm text-on-gold/55">{nf.format(cat.count)} products</p>
         </div>
-        <span className="relative inline-flex items-center gap-1 text-sm font-medium text-text">
+        <span className="relative inline-flex items-center gap-1 text-sm font-medium text-on-gold">
           Shop <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
       </Link>
@@ -148,7 +148,7 @@ function ProductCategoryTile({ cat, className, delay }: { cat: StorefrontCategor
 
 function Arrow() {
   return (
-    <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-text transition-transform duration-500 group-hover:rotate-45">
+    <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-surface/90 text-text transition-transform duration-500 group-hover:rotate-45">
       <ArrowUpRight className="h-4 w-4" />
     </span>
   );

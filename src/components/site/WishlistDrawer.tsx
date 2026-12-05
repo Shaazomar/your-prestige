@@ -34,7 +34,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs"
         />
 
         {/* Drawer panel */}
@@ -43,7 +43,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+          className="relative flex h-full w-full max-w-md flex-col bg-surface shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-stone-200 px-6 py-5">
@@ -74,7 +74,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                 <Link
                   href="/products"
                   onClick={onClose}
-                  className="rounded-xl bg-ink px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink transition-colors"
+                  className="rounded-xl bg-text px-6 py-3 text-xs font-bold uppercase tracking-wider text-surface hover:bg-accent hover:text-on-gold transition-colors"
                 >
                   Explore Catalog
                 </Link>

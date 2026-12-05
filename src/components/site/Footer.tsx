@@ -50,7 +50,7 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="bg-[#141412] text-white">
+    <footer className="bg-night text-white">
       {/* 1 · Service strip */}
       <div className="border-b border-white/10">
         <ul className="mx-auto grid w-full max-w-[110rem] grid-cols-1 px-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-14">
@@ -61,7 +61,7 @@ export async function Footer() {
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={`group flex items-center gap-4 py-6 ${i > 0 ? "lg:pl-8" : ""} ${i % 2 === 1 ? "sm:pl-8 lg:pl-8" : ""}`}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-text">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-on-gold">
                   <Icon className="h-5 w-5" strokeWidth={1.5} />
                 </span>
                 <span className="min-w-0">
@@ -157,7 +157,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/60 transition-colors hover:bg-gold hover:text-text"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/60 transition-colors hover:bg-gold hover:text-on-gold"
                   >
                     <Icon className="h-4 w-4" />
                   </a>

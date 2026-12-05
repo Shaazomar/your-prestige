@@ -43,7 +43,7 @@ export default async function BathwarePage({
   ]);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <DepartmentHero
         section={storefront.sections.find((x) => x.slug === "bathware")}
         brands={storefront.brands.filter((b) => b.section === "bathware")}

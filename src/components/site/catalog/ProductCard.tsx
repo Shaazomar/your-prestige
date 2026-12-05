@@ -125,7 +125,7 @@ export function ProductCard({ product, className, priority = false, showCategory
             className={cn(
               "grid h-9 w-9 place-items-center rounded-full backdrop-blur-sm transition-colors duration-200",
               compared
-                ? "bg-gold text-text"
+                ? "bg-gold text-on-gold"
                 : "bg-canvas/85 text-muted hover:text-text"
             )}
           >

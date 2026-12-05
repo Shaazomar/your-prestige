@@ -67,7 +67,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-ink/70 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs"
         />
 
         {/* Modal */}
@@ -75,7 +75,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white p-6 md:p-8 shadow-2xl border border-stone-200"
+          className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-surface p-6 md:p-8 shadow-2xl border border-stone-200"
         >
           <button
             onClick={onClose}
@@ -100,7 +100,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                   setSubmitted(false);
                   onClose();
                 }}
-                className="mt-4 rounded-xl bg-ink px-8 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink transition-colors"
+                className="mt-4 rounded-xl bg-text px-8 py-3 text-xs font-bold uppercase tracking-wider text-surface hover:bg-accent hover:text-on-gold transition-colors"
               >
                 Close Window
               </button>
@@ -128,7 +128,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Ar. Vikram Hegde"
-                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
 
@@ -143,7 +143,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+91 98765 43210"
-                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                     />
                   </div>
                   <div>
@@ -153,7 +153,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       placeholder="e.g. Mangaluru / Bengaluru"
-                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                     />
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                   <select
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                   >
                     <option value="Residential Villa">Residential Villa / Apartment</option>
                     <option value="Commercial Space">Commercial Complex / Office</option>
@@ -181,7 +181,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
                     value={formData.requirement}
                     onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
                     placeholder="Specify estimated area (sq.ft), desired delivery timeline, or sample requests..."
-                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-2.5 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                   />
                 </div>
 

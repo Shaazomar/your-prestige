@@ -15,7 +15,7 @@ export default async function GalleryPage() {
   const items = await getGalleryItems();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       {/* Hero */}
       <CatalogueHero
         eyebrow="THE GALLERY"
@@ -25,7 +25,7 @@ export default async function GalleryPage() {
       />
 
       {/* Full-width CMS-Connected Drift Wall Section on White Background */}
-      <section className="relative w-full h-[700px] md:h-[820px] bg-white overflow-hidden py-4">
+      <section className="relative w-full h-[700px] md:h-[820px] bg-surface overflow-hidden py-4">
         <DriftWall
           items={items}
           columns={5}

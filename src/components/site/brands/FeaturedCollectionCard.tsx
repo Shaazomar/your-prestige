@@ -25,7 +25,7 @@ export function FeaturedCollectionCard({ brandSlug, collection }: { brandSlug: s
         placeholderLabel={collection.name}
         className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 p-5">
         <h3 className="text-lg font-semibold text-ivory">{collection.name}</h3>

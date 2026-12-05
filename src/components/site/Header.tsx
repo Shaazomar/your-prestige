@@ -17,6 +17,7 @@ import { QuoteModal } from "./QuoteModal";
 import { EnquiryListDrawer } from "./EnquiryListDrawer";
 import { MegaPanel, NAV_ITEMS, type NavKey } from "./nav/MegaPanels";
 import { MobileNav } from "./nav/MobileNav";
+import { ThemeToggle } from "@/theme/ThemeToggle";
 
 export interface HeaderBusiness {
   name: string;
@@ -227,6 +228,7 @@ export function Header({ business, nav }: HeaderProps) {
               <IconButton label="Search" onClick={() => setSearchOpen(true)} className="xl:hidden">
                 <Search className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
+              <ThemeToggle />
               <IconButton label="Saved items" onClick={() => setWishlistOpen(true)} className="hidden sm:grid">
                 <Heart className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
@@ -293,7 +295,7 @@ export function Header({ business, nav }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 hidden bg-[#141412]/25 lg:block"
+            className="fixed inset-0 z-40 hidden bg-black/25 lg:block"
             onClick={() => setActive(null)}
             aria-hidden="true"
           />

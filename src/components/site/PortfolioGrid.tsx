@@ -27,10 +27,10 @@ export function PortfolioGrid() {
   }, [active, search]);
 
   return (
-    <section className="bg-white pb-28">
+    <section className="bg-surface pb-28">
       {/* Floating Filter & Search Control Panel */}
       <div className="relative z-20 mx-auto max-w-[110rem] px-4 sm:px-6 lg:px-10 -mt-2 mb-12">
-        <div className="rounded-3xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4">
+        <div className="rounded-3xl border border-stone-200/80 bg-surface p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative min-w-[220px] flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
@@ -38,7 +38,7 @@ export function PortfolioGrid() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search projects by name, location, type…"
-                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-white"
+                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-surface"
               />
             </div>
             {(search || active !== "All") && (
@@ -66,8 +66,8 @@ export function PortfolioGrid() {
                   className={cn(
                     "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 border",
                     isActive
-                      ? "bg-black text-white border-black shadow-sm"
-                      : "bg-white text-stone-600 border-stone-200 hover:border-gold hover:text-ink"
+                      ? "bg-text text-surface border-text shadow-sm"
+                      : "bg-surface text-stone-600 border-stone-200 hover:border-gold hover:text-ink"
                   )}
                 >
                   {isActive && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
@@ -91,7 +91,7 @@ export function PortfolioGrid() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col h-full rounded-3xl border border-stone-200/80 bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-gold/40"
+                className="group flex flex-col h-full rounded-3xl border border-stone-200/80 bg-surface overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-gold/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
                   <Image

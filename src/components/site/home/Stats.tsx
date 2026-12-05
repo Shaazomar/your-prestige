@@ -12,7 +12,7 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="bg-ink py-24 text-ivory md:py-32">
+    <section className="bg-night py-24 text-ivory md:py-32">
       <Container size="wide">
         <Reveal direction="none">
           <p className="text-eyebrow mb-16 text-center text-gold">Why Prestige</p>

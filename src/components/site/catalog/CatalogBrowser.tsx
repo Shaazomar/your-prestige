@@ -133,7 +133,7 @@ export function CatalogBrowser({
   ].filter((g) => g.options.length > 1);
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-surface pb-24">
       {showHero && (
         <CatalogueHero
           eyebrow={eyebrow}
@@ -151,7 +151,7 @@ export function CatalogBrowser({
         {brandStrip && <div className="relative z-20 mb-6">{brandStrip}</div>}
 
         {/* Search + filter toggle in floating container */}
-        <div className="relative z-20 -mt-2 mb-10 rounded-3xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+        <div className="relative z-20 -mt-2 mb-10 rounded-3xl border border-stone-200/80 bg-surface p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
           <div className="flex flex-wrap items-center gap-3">
             <form
               onSubmit={(e) => {
@@ -165,19 +165,19 @@ export function CatalogBrowser({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={searchPlaceholder ?? "Search tiles, collections, finishes…"}
-                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-white"
+                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-surface"
               />
             </form>
 
             <button
               type="button"
               onClick={() => setShowFilters((s) => !s)}
-              className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:border-gold hover:text-gold"
+              className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-surface px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:border-gold hover:text-gold"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-gold" />
               Filters
               {activeFilters.length > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-ink">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-on-gold">
                   {activeFilters.length}
                 </span>
               )}
@@ -186,7 +186,7 @@ export function CatalogBrowser({
             <select
               value={searchParams.get("sort") ?? "featured"}
               onChange={(e) => apply((p) => (e.target.value === "featured" ? p.delete("sort") : p.set("sort", e.target.value)))}
-              className="rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
+              className="rounded-full border border-stone-200 bg-surface px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
             >
               <option value="featured">Most Popular</option>
               <option value="newest">Newest</option>
@@ -201,7 +201,7 @@ export function CatalogBrowser({
                 <button
                   key={f.key}
                   onClick={() => apply((p) => p.delete(f.key))}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-1 text-xs text-white transition-opacity hover:opacity-80"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-text px-3 py-1 text-xs text-surface transition-opacity hover:opacity-80"
                 >
                   {f.value}
                   <X className="h-3 w-3" />
@@ -227,7 +227,7 @@ export function CatalogBrowser({
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mb-10 overflow-hidden"
             >
-              <div className="space-y-6 rounded-3xl border border-ink/8 bg-white/60 p-6">
+              <div className="space-y-6 rounded-3xl border border-ink/8 bg-surface/60 p-6">
                 {groups.map((group) => (
                   <div key={group.key}>
                     <p className="text-eyebrow mb-3 text-ink/40">{group.label}</p>
@@ -325,7 +325,7 @@ export function CatalogBrowser({
                   onClick={() => goToPage(n)}
                   aria-current={n === page ? "page" : undefined}
                   className={`h-10 min-w-10 rounded-full px-3 text-sm transition-colors ${
-                    n === page ? "bg-ink text-ivory" : "border border-ink/10 hover:border-gold/50"
+                    n === page ? "bg-text text-surface" : "border border-ink/10 hover:border-gold/50"
                   }`}
                 >
                   {n}

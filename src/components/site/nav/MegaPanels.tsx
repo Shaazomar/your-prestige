@@ -199,7 +199,7 @@ function SectionPanel({ nav, sectionSlug }: { nav: StorefrontData; sectionSlug: 
         <div className="col-span-2 flex flex-col gap-4">
           <Link
             href="/book-visit"
-            className="group flex flex-1 flex-col justify-between rounded-2xl bg-[#141412] p-5 text-white transition-colors hover:bg-graphite"
+            className="group flex flex-1 flex-col justify-between rounded-2xl bg-night p-5 text-white transition-colors hover:bg-graphite"
           >
             <CalendarCheck className="h-5 w-5 text-gold" aria-hidden="true" />
             <div>

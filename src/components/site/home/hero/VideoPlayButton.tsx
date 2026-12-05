@@ -18,7 +18,7 @@ export function VideoPlayButton({ onClick }: VideoPlayButtonProps) {
       className="group relative z-20 flex h-24 w-24 items-center justify-center rounded-full p-0 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
     >
       {/* Backdrop blur glass background */}
-      <div className="absolute inset-0 rounded-full bg-ink/75 backdrop-blur-md border border-white/10 transition-all duration-300 group-hover:bg-ink/90 group-hover:border-[#F6C600]/30 shadow-[0_12px_40px_rgba(0,0,0,0.3)]" />
+      <div className="absolute inset-0 rounded-full bg-black/75 backdrop-blur-md border border-white/10 transition-all duration-300 group-hover:bg-black/90 group-hover:border-[#F6C600]/30 shadow-[0_12px_40px_rgba(0,0,0,0.3)]" />
 
       {/* Rotating Text Circle */}
       <div className="absolute inset-2 select-none pointer-events-none animate-[spin_20s_linear_infinite] opacity-80 group-hover:opacity-100 transition-opacity">

@@ -134,7 +134,7 @@ export function MobileNav({ open, onClose, nav, business, onOpenSearch, onOpenQu
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#141412]/40 lg:hidden"
+            className="fixed inset-0 z-[60] bg-black/40 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

@@ -17,9 +17,9 @@ function TiltedCardFallback({ label }: { label?: string }) {
     <div
       role="img"
       aria-label={label ? `${label} — image unavailable` : "Image unavailable"}
-      className="tilted-card-image flex h-full w-full items-center justify-center bg-gradient-to-br from-[#f4f2ec] to-[#e9e6dd]"
+      className="tilted-card-image flex h-full w-full items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200"
     >
-      <svg viewBox="0 0 48 48" className="h-8 w-8 text-[#181818]/12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-8 w-8 text-text/12" fill="none" aria-hidden="true">
         <path d="M8 40V8h16a10 10 0 0 1 0 20H16" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
       </svg>
     </div>
