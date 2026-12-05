@@ -86,7 +86,7 @@ export function ProductCard({ product, className, priority = false, showCategory
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <SafeImage
               src={product.lifestyleImage}
-              alt={product.name}
+              alt={`${product.name} by ${product.brand}`}
               fill
               priority={priority}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

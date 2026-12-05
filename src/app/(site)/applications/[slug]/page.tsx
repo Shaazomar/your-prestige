@@ -1,3 +1,5 @@
+import { buildCategoryMetadata } from "@/lib/seo-metadata";
+import { applySeo, getSeoForPath } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -21,10 +23,9 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const app = applicationsData.find((a) => a.slug === slug);
   if (!app) return {};
-  return {
-    title: `${app.title} Surfaces & Slabs | Prestige Tiles`,
-    description: app.description,
-  };
+  const path = `/applications/${slug}`;
+  const base = buildCategoryMetadata({ name: app.title, path, description: app.description });
+  return applySeo(base, await getSeoForPath(path), path);
 }
 
 export default async function ApplicationDetailPage({ params }: PageProps) {

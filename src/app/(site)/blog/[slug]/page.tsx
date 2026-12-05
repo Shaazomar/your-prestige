@@ -1,3 +1,4 @@
+import { applySeo, getSeoForPath } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,11 +27,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return {};
-  return {
+  const path = `/blog/${post.slug}`;
+  const base = {
     title: post.title,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, images: [post.cover] },
+    alternates: { canonical: `${siteUrl}${path}` },
+    openGraph: { type: "article" as const, url: `${siteUrl}${path}`, title: post.title, description: post.excerpt, images: [post.cover] },
+    twitter: { card: "summary_large_image" as const, title: post.title, description: post.excerpt, images: [post.cover] },
   };
+  return applySeo(base, await getSeoForPath(path), path);
 }
 
 export default async function BlogPostPage({
