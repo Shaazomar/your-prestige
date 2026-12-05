@@ -39,11 +39,6 @@ export default function ApplicationsHubPage() {
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className="rounded-full bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-accent backdrop-blur-md border border-white/10">
-                      {app.count}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
