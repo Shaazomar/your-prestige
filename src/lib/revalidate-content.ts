@@ -74,6 +74,12 @@ export function revalidateProduct(product: ProductRevalidationTarget) {
 }
 
 export function revalidateBrand(slug: string) {
+  // The navigation's brand list is cached under its own tag.
+  try {
+    revalidateTag("brands");
+  } catch (err) {
+    console.error('revalidateTag("brands") failed:', err);
+  }
   safeRevalidate(`/brands/${slug}`);
   safeRevalidate("/brands");
   // The mega-menu and footer read the brand list, and both are rendered in the

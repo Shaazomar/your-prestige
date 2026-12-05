@@ -236,13 +236,16 @@ function BrandsPanel({ nav }: { nav: StorefrontData }) {
             <li key={b.slug}>
               <Link
                 href={b.href}
-                className="group flex items-center gap-4 rounded-2xl border border-line p-3 transition-all duration-300 hover:border-line-strong hover:shadow-depth"
+                className="group flex min-h-[5.5rem] items-center gap-4 rounded-2xl border border-line p-3 transition-all duration-300 hover:border-line-strong hover:shadow-depth"
               >
-                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-stone-100">
-                  {b.images[0] && (
-                    <SafeImage src={b.images[0]} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 group-hover:scale-105" lightSkeleton />
-                  )}
-                </span>
+                {/* The brand's own logo or nothing: never a product photo standing in for it. */}
+                {b.logo && (
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-well ring-1 ring-line">
+                    <span className="absolute inset-2">
+                      <SafeImage src={b.logo} alt="" fill sizes="64px" className="object-contain" lightSkeleton />
+                    </span>
+                  </span>
+                )}
                 <span className="min-w-0">
                   <span className="block text-[1rem] font-semibold tracking-tight text-text">{b.name}</span>
                   <span className="mt-0.5 block truncate text-[0.75rem] text-faint">
