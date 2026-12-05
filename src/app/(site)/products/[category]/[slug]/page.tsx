@@ -400,7 +400,7 @@ export default async function ProductPage({
 
               <Link
                 href="/catalogue"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-gold hover:text-black transition-colors shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-surface hover:bg-gold hover:text-black transition-colors shrink-0 shadow-sm"
               >
                 <Download className="h-4 w-4" />
                 <span>PDF Tech Sheet</span>

@@ -159,7 +159,7 @@ export default async function ShowroomDetailPage({
               <a
                 href={telHref(s.phone)}
                 aria-label={`Call ${s.name}`}
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-all duration-500 hover:bg-ivory hover:text-ink"
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-all duration-500 hover:bg-ivory hover:text-on-gold"
               >
                 <Phone className="h-5 w-5" />
               </a>
@@ -289,7 +289,7 @@ export default async function ShowroomDetailPage({
                   href={directionsHref(s)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-night py-4 text-sm font-medium text-ivory transition-colors hover:bg-graphite"
+                  className="flex items-center justify-center gap-2 bg-night py-4 text-sm font-medium text-ivory transition-colors hover:bg-night/85"
                 >
                   <Navigation className="h-4 w-4 text-gold" />
                   Open in Google Maps
