@@ -1,38 +1,55 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { Container } from "@/components/ui/Container";
 import { useCompare } from "@/hooks/useCompare";
-import { products, CatalogProduct } from "@/lib/catalog";
+import type { CatalogProduct } from "@/lib/catalog";
+import { useProductsBySlug } from "@/hooks/useProductsBySlug";
 import { X, Trash2, ArrowRight, Plus } from "lucide-react";
+
+const known = (v?: string) => (v && v !== "Standard" && v !== "—" && v !== "-" ? v : "");
+
+const SPECS: { label: string; value: (p: CatalogProduct) => string }[] = [
+  { label: "Category", value: (p) => (p.category === "tiles" ? "Tiles" : "Bathware") },
+  { label: "Collection", value: (p) => known(p.collection) },
+  { label: "Surface finish", value: (p) => known(p.finish) },
+  { label: "Thickness", value: (p) => known(p.thickness) },
+  { label: "Sizes", value: (p) => p.sizes.map(known).filter(Boolean).join(", ") },
+  { label: "Colour", value: (p) => known(p.color) },
+  { label: "Texture", value: (p) => known(p.texture) },
+  { label: "Suited to", value: (p) => p.applications.join(", ") },
+  { label: "Code", value: (p) => known(p.sku) },
+];
 
 export default function ProductComparisonPage() {
   const { items, remove, clear } = useCompare();
 
-  const selectedProducts = items
-    .map((slug) => products.find((p) => p.slug === slug))
-    .filter(Boolean) as CatalogProduct[];
+  const { products: selectedProducts, loading } = useProductsBySlug(items);
+  // Only rows at least one of these products actually has a value for.
+  const rows = SPECS.filter((spec) => selectedProducts.some((p) => spec.value(p)));
 
   return (
     <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Architectural Matrix"
-        title="Side-by-Side Tile Comparison"
-        description="Compare specifications, slab thickness, water absorption, surface texture, and application suitability across your shortlisted tiles."
+        title="Side-by-side comparison"
+        description="See your shortlisted products next to each other, then visit us to compare them in person."
       />
 
       <section className="py-16 md:py-24">
         <Container size="wide">
-          {selectedProducts.length === 0 ? (
+          {loading && selectedProducts.length === 0 ? (
+            <p className="py-20 text-center text-slate-warm" role="status">Loading your selection…</p>
+          ) : selectedProducts.length === 0 ? (
             <div className="py-20 text-center space-y-4">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-offwhite text-stone-300">
                 <Plus className="h-8 w-8" />
               </div>
               <h3 className="text-2xl font-bold text-ink">No items selected for comparison</h3>
               <p className="text-sm text-slate-warm max-w-sm mx-auto">
-                Browse our catalogue and click the &quot;Compare&quot; checkbox on any tile card to compare up to 4 products side-by-side.
+                Browse our catalogue and use the compare button on any product card to compare up to 4 products side-by-side.
               </p>
 
               <Link
@@ -74,7 +91,7 @@ export default function ProductComparisonPage() {
                             <X className="h-4 w-4" />
                           </button>
                           <div className="relative h-40 w-full rounded-xl overflow-hidden mb-3 bg-stone-100">
-                            <Image src={p.lifestyleImage} alt={p.name} fill className="object-cover" />
+                            <SafeImage src={p.lifestyleImage} alt={p.name} fill sizes="240px" className={p.category === "tiles" ? "object-cover" : "object-contain p-3"} lightSkeleton />
                           </div>
                           <span className="text-[10px] font-bold text-accent uppercase tracking-wider">
                             {p.brand}
@@ -86,75 +103,16 @@ export default function ProductComparisonPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-200 text-sm">
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Category</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 uppercase font-semibold text-slate-warm">
-                          {p.category}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Surface Finish</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 font-medium text-ink">
-                          {p.finish}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Slab Thickness</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 font-semibold text-accent">
-                          {p.thickness}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Available Sizes</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 text-xs">
-                          {p.sizes.map((s) => (
-                            <span key={s} className="block font-medium text-ink">
-                              {s}
-                            </span>
-                          ))}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Base Color / Tone</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 font-medium text-slate-warm">
-                          {p.color}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Texture Pattern</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 text-xs text-slate-warm">
-                          {p.texture}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <td className="p-4 font-bold text-ink bg-offwhite/50">Applications</td>
-                      {selectedProducts.map((p) => (
-                        <td key={p.slug} className="p-4 text-xs">
-                          <div className="flex flex-wrap gap-1">
-                            {p.applications.map((app) => (
-                              <span
-                                key={app}
-                                className="rounded bg-offwhite px-2 py-0.5 text-[10px] font-semibold text-ink border border-stone-200"
-                              >
-                                {app}
-                              </span>
-                            ))}
-                          </div>
-                        </td>
-                      ))}
-                    </tr>
+                    {rows.map((spec) => (
+                      <tr key={spec.label}>
+                        <td className="p-4 font-bold text-ink bg-offwhite/50">{spec.label}</td>
+                        {selectedProducts.map((p) => (
+                          <td key={p.slug} className="p-4 font-medium text-ink">
+                            {spec.value(p) || "—"}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
                     <tr>
                       <td className="p-4 font-bold text-ink bg-offwhite/50">Actions</td>
                       {selectedProducts.map((p) => (
