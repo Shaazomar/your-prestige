@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useState, useTransition, type ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
+import { ArrowRight, Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "./ProductCard";
 import { FilterChip } from "./FilterChip";
@@ -164,9 +165,29 @@ export function CatalogBrowser({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={searchPlaceholder ?? "Search tiles, collections, finishes…"}
-                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-surface"
+                placeholder={searchPlaceholder ?? "Search by name, finish or collection…"}
+                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-3 pl-11 pr-28 text-sm font-medium outline-none transition-all focus:border-gold focus:bg-surface"
+                aria-label="Search this catalogue"
+                enterKeyHint="search"
               />
+              <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQuery("");
+                      if (searchParams.get("q")) apply((p) => p.delete("q"));
+                    }}
+                    className="grid h-8 w-8 place-items-center rounded-full text-faint hover:text-text"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+                <button type="submit" className="h-8 rounded-full bg-text px-4 text-xs font-semibold text-surface">
+                  Search
+                </button>
+              </div>
             </form>
 
             <button
@@ -300,17 +321,29 @@ export function CatalogBrowser({
             )}
           </div>
         ) : (
-          <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5 ${isPending ? "opacity-60" : ""} transition-opacity`}>
+          <div className={`grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 ${isPending ? "opacity-60" : ""} transition-opacity`}>
             {products.map((product, i) => (
               <Fragment key={product.slug}>
                 {promo && i === 7 && page === 1 && activeFilters.length === 0 && (
                   <div className="col-span-2 row-span-1">{promo}</div>
                 )}
-                <ProductCard product={product} showCategory={showCategoryOnCards} />
+                <div className="animate-rise" style={{ animationDelay: `${(i % 4) * 70}ms` }}>
+                  <ProductCard product={product} className="h-full" showCategory={showCategoryOnCards} />
+                </div>
               </Fragment>
             ))}
           </div>
         )}
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl bg-night p-7 text-white sm:flex-row sm:items-center md:p-10">
+          <div>
+            <p className="text-h3">Feel it before you choose it.</p>
+            <p className="mt-2 text-sm text-white/65">See finishes at full scale, touch the surfaces and compare them side by side in our showroom.</p>
+          </div>
+          <Link href="/book-visit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-6 text-sm font-semibold text-on-gold transition-colors hover:bg-white">
+            Book a showroom visit <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
         {/* Pagination — real links so crawlers can reach the whole catalogue */}
         {pageCount > 1 && (

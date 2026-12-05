@@ -23,6 +23,8 @@ interface Hit {
   label: string;
   meta?: string;
   image?: string;
+  /** Surface photography fills its frame; cut-outs are contained. */
+  cover?: boolean;
   group: string;
 }
 
@@ -52,6 +54,8 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   const [recents, setRecents] = useState<string[]>([]);
   const [cursor, setCursor] = useState(0);
   const [response, setResponse] = useState<SuggestResponse>(EMPTY_RESPONSE);
+  // Which query `response` answers, so "nothing matches" never flashes while loading.
+  const [answered, setAnswered] = useState<string | null>(null);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -75,10 +79,14 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
     const t = window.setTimeout(() => {
       fetch(`/api/search/suggest?q=${encodeURIComponent(query.trim())}`, { signal: controller.signal })
         .then((r) => r.json())
-        .then((data: SuggestResponse) => setResponse(data))
+        .then((data: SuggestResponse) => {
+          setResponse(data);
+          setAnswered(query.trim());
+        })
         .catch((err: unknown) => {
           if (err instanceof DOMException && err.name === "AbortError") return;
           setResponse(EMPTY_RESPONSE);
+          setAnswered(query.trim());
         });
     }, 250);
     return () => {
@@ -126,8 +134,9 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
         id: `prod:${p.slug}`,
         href: `/products/${p.category}/${p.slug}`,
         label: p.name,
-        meta: `${p.brand} · ${p.finish}`,
+        meta: [p.brand, p.finish !== "Standard" && p.finish].filter(Boolean).join(" · "),
         image: p.lifestyleImage,
+        cover: p.category === "tiles",
         group: productGroup,
       })),
       ...response.categories.map((c) => ({
@@ -177,7 +186,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setCursor((c) => (hits.length ? (c - 1 + hits.length) % hits.length : 0));
-      } else if (e.key === "Enter" && hits[cursor]) {
+      } else if (e.key === "Enter" && e.target === inputRef.current && hits[cursor]) {
         e.preventDefault();
         commit(hits[cursor]);
       }
@@ -193,8 +202,13 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
       ?.scrollIntoView({ block: "nearest" });
   }, [cursor]);
 
-  // Render group headings by tracking where the group label changes.
-  let lastGroup = "";
+  // Hits are contiguous by group, so each keeps its place in the one flat list.
+  const groups: { name: string; items: { hit: Hit; index: number }[] }[] = [];
+  hits.forEach((hit, index) => {
+    if (groups.at(-1)?.name !== hit.group) groups.push({ name: hit.group, items: [] });
+    groups.at(-1)!.items.push({ hit, index });
+  });
+  const loading = answered !== trimmed;
 
   return (
     <AnimatePresence>
@@ -218,7 +232,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by tile name, size, brand or collection…"
+                placeholder="Search products, brands or codes…"
                 aria-label="Search"
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent text-lg text-text placeholder:text-faint focus:outline-none md:text-xl"
@@ -259,81 +273,71 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
               </div>
             )}
 
-            {/* Results */}
-            <div ref={listRef} className="-mx-2 flex-1 overflow-y-auto px-2 pt-6">
+            {/* Results. data-lenis-prevent lets this panel scroll by itself. */}
+            <div ref={listRef} data-lenis-prevent className="-mx-2 flex-1 overflow-y-auto overscroll-contain px-2 pt-6" aria-busy={loading}>
               {hits.length === 0 ? (
-                <p className="py-16 text-center text-muted">
-                  Nothing matches “{query.trim()}”.
+                <p className="py-16 text-center text-muted" role="status">
+                  {loading ? "Searching…" : `Nothing matches “${trimmed}”.`}
                 </p>
               ) : (
-                <ul className="space-y-1">
-                  {hits.map((hit, i) => {
-                    const heading = hit.group !== lastGroup ? hit.group : null;
-                    lastGroup = hit.group;
-                    const active = i === cursor;
-
-                    return (
-                      <li key={hit.id}>
-                        {heading && (
-                          <h2 className="text-eyebrow px-3 pb-2 pt-5 text-faint first:pt-0">
-                            {heading}
-                          </h2>
-                        )}
-                        <button
-                          type="button"
-                          data-active={active}
-                          onMouseEnter={() => setCursor(i)}
-                          onClick={() => commit(hit)}
-                          className={cn(
-                            "group flex w-full items-center gap-4 rounded-2xl px-3 py-2.5 text-left",
-                            "transition-colors duration-300",
-                            active ? "bg-stone-100" : "hover:bg-stone-100/60"
-                          )}
-                        >
-                          {hit.image ? (
-                            <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-stone-100">
-                              <Image
-                                src={hit.image}
-                                alt=""
-                                fill
-                                sizes="48px"
-                                className="object-cover"
-                              />
-                            </span>
-                          ) : (
-                            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-stone-100">
-                              <Search className="h-4 w-4 text-faint" aria-hidden="true" />
-                            </span>
-                          )}
-
-                          <span className="min-w-0 flex-1">
-                            <span
-                              className={cn(
-                                "block truncate text-[0.9375rem] transition-colors",
-                                active ? "text-gold" : "text-text"
-                              )}
-                            >
-                              {hit.label}
-                            </span>
-                            {hit.meta && (
-                              <span className="block truncate text-sm text-faint">
-                                {hit.meta}
-                              </span>
-                            )}
-                          </span>
-
-                          <ArrowUpRight
-                            className={cn(
-                              "h-4 w-4 shrink-0 transition-opacity",
-                              active ? "text-gold opacity-100" : "opacity-0"
-                            )}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                groups.map((group) => {
+                  const pictures = group.items.some(({ hit }) => hit.image);
+                  return (
+                    <section key={group.name} className="pb-6">
+                      <h2 className="text-eyebrow pb-3 text-faint">{group.name}</h2>
+                      <ul className={pictures ? "grid grid-cols-2 gap-3 sm:grid-cols-3" : "flex flex-wrap gap-2"}>
+                        {group.items.map(({ hit, index }) => {
+                          const active = index === cursor;
+                          return (
+                            <li key={hit.id} className={pictures ? "animate-rise" : undefined}>
+                              <button
+                                type="button"
+                                data-active={active}
+                                onMouseEnter={() => setCursor(index)}
+                                onClick={() => commit(hit)}
+                                className={cn(
+                                  "group w-full text-left ring-1 transition-all duration-300",
+                                  active ? "ring-gold" : "ring-line",
+                                  pictures ? "block overflow-hidden rounded-2xl" : "rounded-full px-4 py-2"
+                                )}
+                              >
+                                {pictures && (
+                                  <span className={cn("relative block aspect-[4/3] overflow-hidden", hit.cover ? "bg-stone-100" : "bg-well")}>
+                                    {hit.image && (
+                                      <Image
+                                        src={hit.image}
+                                        alt=""
+                                        fill
+                                        sizes="(max-width: 640px) 50vw, 280px"
+                                        className={cn(
+                                          "transition-transform duration-700 group-hover:scale-105",
+                                          hit.cover ? "object-cover" : "object-contain p-3"
+                                        )}
+                                      />
+                                    )}
+                                  </span>
+                                )}
+                                <span className={cn("block", pictures && "p-3")}>
+                                  <span className={cn("block text-sm font-medium text-text", pictures && "line-clamp-2")}>{hit.label}</span>
+                                  {hit.meta && <span className="mt-0.5 block truncate text-xs text-faint">{hit.meta}</span>}
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  );
+                })
+              )}
+              {trimmed && response.products.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => commit({ id: "all", href: `/products?q=${encodeURIComponent(trimmed)}`, label: trimmed, group: "" })}
+                  className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-text"
+                >
+                  See all results for “{trimmed}” <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               )}
             </div>
 

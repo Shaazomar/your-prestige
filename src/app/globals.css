@@ -505,3 +505,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-page-in { animation: none; }
 }
+
+/* Cards rise into place as a listing loads or its filters change. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+}

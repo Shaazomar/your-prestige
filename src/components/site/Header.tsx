@@ -220,13 +220,13 @@ export function Header({ business, nav }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden h-10 items-center gap-2 rounded-full border border-line bg-secondary pl-3.5 pr-2 text-[0.8125rem] text-faint transition-colors duration-300 hover:border-line-strong hover:text-muted xl:inline-flex"
+                className="hidden h-10 items-center gap-2 rounded-full border border-line bg-secondary pl-3.5 pr-2 text-[0.8125rem] text-faint transition-colors duration-300 hover:border-line-strong hover:text-muted 2xl:inline-flex"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <span className="w-36 text-left">Search products, codes</span>
                 <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[0.625rem] text-faint">⌘K</kbd>
               </button>
-              <IconButton label="Search" onClick={() => setSearchOpen(true)} className="xl:hidden">
+              <IconButton label="Search" onClick={() => setSearchOpen(true)} className="2xl:hidden">
                 <Search className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
               <ThemeToggle className="max-[359px]:w-9" />
