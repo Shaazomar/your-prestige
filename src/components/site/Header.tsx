@@ -151,7 +151,7 @@ export function Header({ business, nav }: HeaderProps) {
             active || scrolled ? "border-line shadow-[0_1px_0_rgb(24_24_18/0.04),0_8px_24px_rgb(24_24_18/0.05)]" : "border-line"
           )}
         >
-          <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
+          <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
             <Link href="/" className="shrink-0" aria-label={`${business.name} — Home`}>
               <Logo size="sm" tone="dark" hideSub />
             </Link>
@@ -228,7 +228,7 @@ export function Header({ business, nav }: HeaderProps) {
               <IconButton label="Search" onClick={() => setSearchOpen(true)} className="xl:hidden">
                 <Search className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
-              <ThemeToggle />
+              <ThemeToggle className="max-[359px]:w-9" />
               <IconButton label="Saved items" onClick={() => setWishlistOpen(true)} className="hidden sm:grid">
                 <Heart className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
@@ -358,7 +358,7 @@ function IconButton({
       aria-label={label}
       aria-expanded={expanded}
       className={cn(
-        "relative grid h-10 w-10 place-items-center rounded-full text-text transition-colors duration-300 hover:bg-secondary",
+        "relative grid h-10 w-10 place-items-center rounded-full text-text max-[359px]:w-9 transition-colors duration-300 hover:bg-secondary",
         className
       )}
     >

@@ -314,7 +314,7 @@ export function CatalogBrowser({
 
         {/* Pagination — real links so crawlers can reach the whole catalogue */}
         {pageCount > 1 && (
-          <nav className="mt-16 flex items-center justify-center gap-2" aria-label="Catalogue pages">
+          <nav className="mt-16 flex flex-wrap items-center justify-center gap-2" aria-label="Catalogue pages">
             <PageLink disabled={page <= 1} onClick={() => goToPage(page - 1)} label="Previous" />
             {pageWindow(page, pageCount).map((n, i) =>
               n === null ? (

@@ -152,7 +152,7 @@ export default async function ShowroomDetailPage({
                 <Navigation className="h-4.5 w-4.5" />
                 Get Directions
               </ButtonLink>
-              <ButtonLink href={`/book-visit?showroom=${s.slug}`} variant="outline" size="lg">
+              <ButtonLink href={`/book-visit?showroom=${s.slug}`} variant="outline" size="lg" className="border-ivory/30 text-ivory">
                 <CalendarCheck2 className="h-4.5 w-4.5" />
                 Book a Visit
               </ButtonLink>

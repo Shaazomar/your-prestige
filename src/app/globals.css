@@ -482,3 +482,14 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* iOS zooms the page when a focused field is under 16px. Public site, phones only. */
+@media (max-width: 767px) {
+  [data-site] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    font-size: 1rem;
+  }
+  /* Bare fields (newsletter, quantity) still need a finger-sized target. */
+  [data-site] :is(input[type="email"], input[type="number"]) {
+    min-height: 2.5rem;
+  }
+}
+
