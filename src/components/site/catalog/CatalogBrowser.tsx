@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useState, useTransition, type ReactNode } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { ProductCard } from "./ProductCard";
+import { InfiniteProductGrid } from "./InfiniteProductGrid";
 import { FilterChip } from "./FilterChip";
 import type { CatalogSearchResult } from "@/lib/catalog-search";
 
@@ -91,7 +91,7 @@ export function CatalogBrowser({
   const [showFilters, setShowFilters] = useState(false);
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
 
-  const { products, total, page, pageCount, facets } = result;
+  const { products, total, page, facets } = result;
 
   function apply(mutate: (p: URLSearchParams) => void) {
     const params = new URLSearchParams(searchParams.toString());
@@ -103,14 +103,6 @@ export function CatalogBrowser({
 
   const toggle = (key: string, value: string) =>
     apply((p) => (p.get(key) === value ? p.delete(key) : p.set(key, value)));
-
-  const goToPage = (n: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (n <= 1) params.delete("page");
-    else params.set("page", String(n));
-    const qs = params.toString();
-    startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname));
-  };
 
   const activeFilters = ["brand", "collection", "finish", "material", "colour", "size", "surface", "room", "q"]
     .map((k) => ({ key: k, value: searchParams.get(k) }))
@@ -313,18 +305,13 @@ export function CatalogBrowser({
             )}
           </div>
         ) : (
-          <div className={`grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 ${isPending ? "opacity-60" : ""} transition-opacity`}>
-            {products.map((product, i) => (
-              <Fragment key={product.slug}>
-                {promo && i === 7 && page === 1 && activeFilters.length === 0 && (
-                  <div className="col-span-2 row-span-1">{promo}</div>
-                )}
-                <div className="animate-rise" style={{ animationDelay: `${(i % 4) * 70}ms` }}>
-                  <ProductCard product={product} className="h-full" showCategory={showCategoryOnCards} />
-                </div>
-              </Fragment>
-            ))}
-          </div>
+          <InfiniteProductGrid
+            key={JSON.stringify(result.filters)}
+            result={result}
+            promo={page === 1 && activeFilters.length === 0 ? promo : undefined}
+            showCategory={showCategoryOnCards}
+            pending={isPending}
+          />
         )}
 
         <div className="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl bg-night p-7 text-white sm:flex-row sm:items-center md:p-10">
@@ -336,58 +323,7 @@ export function CatalogBrowser({
             Book a showroom visit <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-
-        {/* Pagination — real links so crawlers can reach the whole catalogue */}
-        {pageCount > 1 && (
-          <nav className="mt-16 flex flex-wrap items-center justify-center gap-2" aria-label="Catalogue pages">
-            <PageLink disabled={page <= 1} onClick={() => goToPage(page - 1)} label="Previous" />
-            {pageWindow(page, pageCount).map((n, i) =>
-              n === null ? (
-                <span key={`gap-${i}`} className="px-2 text-ink/30">…</span>
-              ) : (
-                <button
-                  key={n}
-                  onClick={() => goToPage(n)}
-                  aria-current={n === page ? "page" : undefined}
-                  className={`h-10 min-w-10 rounded-full px-3 text-sm transition-colors ${
-                    n === page ? "bg-text text-surface" : "border border-ink/10 hover:border-gold/50"
-                  }`}
-                >
-                  {n}
-                </button>
-              )
-            )}
-            <PageLink disabled={page >= pageCount} onClick={() => goToPage(page + 1)} label="Next" />
-          </nav>
-        )}
       </Container>
     </div>
   );
-}
-
-function PageLink({ disabled, onClick, label }: { disabled: boolean; onClick: () => void; label: string }) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-full border border-ink/10 px-4 py-2 text-sm transition-colors hover:border-gold/50 disabled:cursor-not-allowed disabled:opacity-30"
-    >
-      {label}
-    </button>
-  );
-}
-
-/** 1 … 4 5 [6] 7 8 … 20 */
-function pageWindow(current: number, count: number): (number | null)[] {
-  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
-  const pages = new Set([1, count, current, current - 1, current + 1]);
-  const sorted = [...pages].filter((n) => n >= 1 && n <= count).sort((a, b) => a - b);
-  const out: (number | null)[] = [];
-  let prev = 0;
-  for (const n of sorted) {
-    if (prev && n - prev > 1) out.push(null);
-    out.push(n);
-    prev = n;
-  }
-  return out;
 }

@@ -55,6 +55,8 @@ export interface CatalogSearchResult {
   page: number;
   perPage: number;
   pageCount: number;
+  /** What was searched for, so the browser can ask for the next page of it. */
+  filters: CatalogFilters;
   facets: {
     brands: Facet[];
     collections: Facet[];
@@ -163,12 +165,12 @@ function buildWhere(f: CatalogFilters, categoryIds?: string[], includeVariants =
 }
 
 function buildOrder(sort: CatalogFilters["sort"]): Prisma.ProductOrderByWithRelationInput[] {
-  if (sort === "newest") return [{ createdAt: "desc" }];
-  if (sort === "name") return [{ name: "asc" }];
-  return [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }];
+  if (sort === "newest") return [{ createdAt: "desc" }, { id: "asc" }];
+  if (sort === "name") return [{ name: "asc" }, { id: "asc" }];
+  return [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }, { id: "asc" }];
 }
 
-async function runSearch(filters: CatalogFilters): Promise<CatalogSearchResult> {
+async function runSearch(filters: CatalogFilters): Promise<Omit<CatalogSearchResult, "filters">> {
   const perPage = filters.perPage ?? DEFAULT_PER_PAGE;
   const page = filters.page ?? 1;
 
@@ -217,7 +219,8 @@ export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSea
 
   try {
     // Free-text searches are too varied to be worth storing.
-    return await (filters.q ? runSearch(filters) : cachedSearch(filters));
+    const found = await (filters.q ? runSearch(filters) : cachedSearch(filters));
+    return { ...found, filters };
   } catch (err) {
     // Never hide this: an empty page with no log looks exactly like "no matching
     // products", which is how a missing table once blanked all text search.
@@ -228,6 +231,7 @@ export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSea
       page: 1,
       perPage,
       pageCount: 1,
+      filters,
       facets: { brands: [], collections: [], finishes: [], materials: [], colors: [], sizes: [], surfaces: [], applications: [] },
     };
   }
