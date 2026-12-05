@@ -71,7 +71,8 @@ export function BrandHero({ brand, topProducts = [] }: { brand: BrandView; topPr
 function Intro({ brand, dark = false }: { brand: BrandView; dark?: boolean }) {
   return (
     <>
-      {brand.logo && (
+      {/* No logo over the brand video, for now. */}
+      {brand.logo && !brand.heroVideo && (
         <div className="relative mb-6 h-12 w-32">
           <Image src={brand.logo} alt="" fill sizes="128px" className={`object-contain object-left ${dark ? "brightness-0 invert" : "dark:brightness-0 dark:invert"}`} />
         </div>
