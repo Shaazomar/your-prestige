@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { CatalogueHero } from "@/components/site/catalog/CatalogueHero";
 import { CollectionsGrid } from "@/components/site/catalog/CollectionsGrid";
 import { getCollections } from "@/lib/collections";
@@ -39,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CollectionsPage() {
   const collections = await getCollections();
+  if (collections.length === 0) notFound();
 
   return (
     <main className="min-h-screen bg-surface">

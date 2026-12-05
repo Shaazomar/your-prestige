@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { ArrowUpRight, CalendarCheck, Download, Mail, MapPin, MessageCircle, Phone, Ruler } from "lucide-react";
 import { InstagramIcon, FacebookIcon, ThreadsIcon } from "@/components/ui/BrandIcons";
 import { footerNav, type NavLink } from "@/lib/site-config";
@@ -25,14 +26,14 @@ export async function Footer() {
   const shopLinks: NavLink[] = [
     ...(bath?.categories.slice(0, 6).map((c) => ({ label: c.name, href: c.href })) ?? []),
     { label: "Tiles", href: "/tiles" },
-    ...footerNav.explore,
+    ...footerNav.explore.filter((l) => isLinkVisible(l.href, storefront)),
   ];
   const brandLinks: NavLink[] = [
     ...storefront.brands.map((b) => ({ label: b.name, href: b.href })),
     { label: "All brands", href: "/brands" },
   ];
   const spaceLinks: NavLink[] = SPACES.map((s) => ({ label: s.title, href: `/applications/${s.slug}` }));
-  const companyLinks: NavLink[] = [...footerNav.company, { label: "Testimonials", href: "/testimonials" }, { label: "Journal", href: "/blog" }];
+  const companyLinks: NavLink[] = [...footerNav.company, { label: "Testimonials", href: "/testimonials" }, { label: "Journal", href: "/blog" }].filter((l) => isLinkVisible(l.href, storefront));
 
   const socials = [
     { Icon: InstagramIcon, href: business.instagram, label: "Instagram" },

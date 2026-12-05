@@ -1,5 +1,6 @@
 "use client";
 
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -92,7 +93,7 @@ export function MobileNav({ open, onClose, nav, business, onOpenSearch, onOpenQu
         { label: "Inspiration", to: "inspiration" },
         { label: "Offers", href: "/offers" },
         { label: "Showrooms", href: "/showrooms" },
-      ],
+      ].filter((r) => isLinkVisible("href" in r ? r.href : undefined, nav)) as Row[],
     },
     bathware: {
       title: "Bathware",
@@ -123,7 +124,7 @@ export function MobileNav({ open, onClose, nav, business, onOpenSearch, onOpenQu
     },
     inspiration: {
       title: "Inspiration",
-      rows: INSPIRATION_LINKS.map((l) => ({ label: l.label, href: l.href })),
+      rows: INSPIRATION_LINKS.filter((l) => isLinkVisible(l.href, nav)).map((l) => ({ label: l.label, href: l.href })),
     },
   };
 

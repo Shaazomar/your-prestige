@@ -36,7 +36,7 @@ export async function Testimonials() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-          <Reveal className="lg:col-span-6">
+          <Reveal className={rest.length ? "lg:col-span-6" : "lg:col-span-12"}>
             <figure className="relative flex h-full min-h-[26rem] flex-col overflow-hidden rounded-[1.75rem] bg-night p-8 text-white md:p-12">
               <span aria-hidden className="pointer-events-none absolute right-8 top-6 select-none font-serif text-[12rem] leading-[0.75] text-white/[0.06]">
                 &rdquo;
@@ -49,9 +49,9 @@ export async function Testimonials() {
             </figure>
           </Reveal>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:gap-6">
+          <div className={rest.length ? "grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:gap-6" : "hidden"}>
             {rest.slice(0, 4).map((t, i) => (
-              <Reveal key={t.name} delay={0.06 * i} className={i % 2 === 1 ? "sm:mt-10" : ""}>
+              <Reveal key={t.id} delay={0.06 * i} className={i % 2 === 1 ? "sm:mt-10" : ""}>
                 <figure className="flex h-full flex-col justify-between rounded-[1.5rem] bg-surface p-6 ring-1 ring-line transition-shadow duration-500 hover:shadow-lift">
                   <div>
                     <Rating value={t.rating} />

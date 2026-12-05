@@ -1,4 +1,6 @@
+import { getStorefront } from "@/lib/storefront";
 import { absoluteUrl } from "@/lib/seo-config";
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { sitemapResponse } from "@/lib/sitemap-xml";
 import { getLandingPageSitemapRows } from "@/lib/sitemap-data";
 
@@ -36,10 +38,10 @@ const PAGES: [path: string, priority: number][] = [
 
 export async function GET() {
   const now = new Date();
-  const landingRows = await getLandingPageSitemapRows();
+  const [landingRows, flags] = await Promise.all([getLandingPageSitemapRows(), getStorefront()]);
   return sitemapResponse(
     [
-      ...PAGES.map(([path, priority]) => ({
+      ...PAGES.filter(([path]) => isLinkVisible(path, flags)).map(([path, priority]) => ({
         url: absoluteUrl(path || "/"),
         lastModified: now,
         changeFrequency: "weekly" as const,

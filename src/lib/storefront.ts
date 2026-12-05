@@ -65,6 +65,8 @@ export interface StorefrontBrand {
 }
 
 export interface StorefrontData {
+  hasCollections: boolean;
+  hasTestimonials: boolean;
   sections: StorefrontSection[];
   /** Brands with published products, largest range first. */
   brands: StorefrontBrand[];
@@ -207,12 +209,27 @@ async function loadStorefront(): Promise<StorefrontData> {
 
   const totalProducts = await prisma.product.count({ where: PUBLIC_PRODUCT_WHERE });
 
-  return { sections, brands, otherBrands, totalProducts };
+  const [collectionCount, testimonialCount] = await Promise.all([
+    // Same rule as the collections page: a range with no products is not shown.
+    prisma.collection.count({
+      where: { published: true, deletedAt: null, products: { some: { published: true, deletedAt: null } } },
+    }),
+    prisma.testimonial.count({ where: { published: true, deletedAt: null } }),
+  ]);
+
+  return {
+    sections,
+    brands,
+    otherBrands,
+    totalProducts,
+    hasCollections: collectionCount > 0,
+    hasTestimonials: testimonialCount > 0,
+  };
 }
 
-const EMPTY: StorefrontData = { sections: [], brands: [], otherBrands: [], totalProducts: 0 };
+const EMPTY: StorefrontData = { sections: [], brands: [], otherBrands: [], totalProducts: 0, hasCollections: false, hasTestimonials: false };
 
-const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v2"], {
+const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v3"], {
   revalidate: 600,
   tags: ["storefront", "products", "brands", "categories"],
 });

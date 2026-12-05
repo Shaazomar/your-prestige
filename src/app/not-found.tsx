@@ -46,7 +46,6 @@ export default function NotFound() {
             { label: "Brands", href: "/brands" },
             { label: "Tiles", href: "/tiles" },
             { label: "Bathware", href: "/bathware" },
-            { label: "Collections", href: "/collections" },
             { label: "All products", href: "/products" },
             { label: "Designer Picks", href: "/products/designer-picks" },
             { label: "Showrooms", href: "/showrooms" },

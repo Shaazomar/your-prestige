@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -15,8 +16,11 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/testimonials` },
 };
 
+export const revalidate = 300;
+
 export default async function TestimonialsPage() {
   const testimonials = await getPublishedTestimonials();
+  if (testimonials.length === 0) notFound();
 
   return (
     <>
@@ -29,7 +33,7 @@ export default async function TestimonialsPage() {
         <Container size="wide">
           <RevealStagger className="grid gap-6 md:grid-cols-2" stagger={0.1}>
             {testimonials.map((t) => (
-              <RevealItem key={t.name}>
+              <RevealItem key={t.id}>
                 <figure className="flex h-full flex-col justify-between rounded-3xl border hairline bg-surface p-10 shadow-soft">
                   <div>
                     <div className="mb-6 flex gap-1" aria-label={`${t.rating} star rating`}>

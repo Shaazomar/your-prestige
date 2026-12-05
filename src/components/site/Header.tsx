@@ -1,5 +1,6 @@
 "use client";
 
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -158,7 +159,7 @@ export function Header({ business, nav }: HeaderProps) {
 
             <nav className="hidden h-full flex-1 items-stretch justify-center lg:flex" aria-label="Primary">
               <ul className="flex h-full items-stretch gap-1 xl:gap-2">
-                {NAV_ITEMS.map((item) => {
+                {NAV_ITEMS.filter((item) => isLinkVisible(item.href, nav)).map((item) => {
                   const open = active === item.key;
                   const current = isActiveRoute(item.href);
                   const common = cn(

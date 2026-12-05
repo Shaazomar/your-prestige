@@ -1,5 +1,6 @@
 "use client";
 
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarCheck, Download } from "lucide-react";
@@ -49,7 +50,7 @@ export function MegaPanel({ which, nav, onNavigate, onQuote }: PanelProps) {
       {which === "tiles" && <SectionPanel nav={nav} sectionSlug="tiles" />}
       {which === "brands" && <BrandsPanel nav={nav} />}
       {which === "spaces" && <SpacesPanel />}
-      {which === "inspiration" && <InspirationPanel onQuote={onQuote} />}
+      {which === "inspiration" && <InspirationPanel nav={nav} onQuote={onQuote} />}
     </div>
   );
 }
@@ -312,13 +313,13 @@ function SpacesPanel() {
 
 /* ——————————————————— Inspiration ——————————————————— */
 
-function InspirationPanel({ onQuote }: { onQuote: () => void }) {
+function InspirationPanel({ nav, onQuote }: { nav: StorefrontData; onQuote: () => void }) {
   return (
     <div className="grid grid-cols-12 gap-10">
       <div className="col-span-4">
         <ColumnTitle>Get inspired</ColumnTitle>
         <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
-          {INSPIRATION_LINKS.map((l) => (
+          {INSPIRATION_LINKS.filter((l) => isLinkVisible(l.href, nav)).map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="group block">
                 <span className="block text-[0.9375rem] font-medium tracking-tight text-text group-hover:underline group-hover:underline-offset-4">

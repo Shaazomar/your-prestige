@@ -29,6 +29,15 @@ function safeRevalidate(path: string) {
   }
 }
 
+/** The navigation (brand list, which links exist) is cached under its own tags. */
+function safeRevalidateTag(tag: string) {
+  try {
+    revalidateTag(tag);
+  } catch (err) {
+    console.error(`revalidateTag("${tag}") failed:`, err);
+  }
+}
+
 export interface ProductRevalidationTarget {
   slug: string;
   designerPick?: boolean | null;
@@ -74,12 +83,7 @@ export function revalidateProduct(product: ProductRevalidationTarget) {
 }
 
 export function revalidateBrand(slug: string) {
-  // The navigation's brand list is cached under its own tag.
-  try {
-    revalidateTag("brands");
-  } catch (err) {
-    console.error('revalidateTag("brands") failed:', err);
-  }
+  safeRevalidateTag("brands");
   safeRevalidate(`/brands/${slug}`);
   safeRevalidate("/brands");
   // The mega-menu and footer read the brand list, and both are rendered in the
@@ -103,6 +107,13 @@ export function revalidateCategory(slug: string, sectionSlug?: string | null) {
 export function revalidateCollection(slug: string) {
   safeRevalidate(`/collections/${slug}`);
   safeRevalidate("/collections");
+  safeRevalidateTag("storefront");
+}
+
+export function revalidateTestimonials() {
+  safeRevalidateTag("storefront");
+  safeRevalidate("/testimonials");
+  safeRevalidate("/");
 }
 
 export function revalidateHomepage() {
