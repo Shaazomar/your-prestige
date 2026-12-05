@@ -154,10 +154,10 @@ export function Header({ business, nav }: HeaderProps) {
         >
           <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
             <Link href="/" className="shrink-0" aria-label={`${business.name} — Home`}>
-              <Logo size="sm" tone="dark" hideSub />
+              <Logo size="sm" tone="dark" hideSub withTagline />
             </Link>
 
-            <nav className="hidden h-full flex-1 items-stretch justify-center lg:flex" aria-label="Primary">
+            <nav className="hidden h-full flex-1 items-stretch justify-center xl:flex" aria-label="Primary">
               <ul className="flex h-full items-stretch gap-1 xl:gap-2">
                 {NAV_ITEMS.filter((item) => isLinkVisible(item.href, nav)).map((item) => {
                   const open = active === item.key;
@@ -216,7 +216,7 @@ export function Header({ business, nav }: HeaderProps) {
               </ul>
             </nav>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+            <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -251,7 +251,7 @@ export function Header({ business, nav }: HeaderProps) {
               <IconButton
                 label="Open menu"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden"
+                className="xl:hidden"
                 expanded={mobileOpen}
               >
                 <MenuIcon className="h-5 w-5" />
@@ -268,7 +268,7 @@ export function Header({ business, nav }: HeaderProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.3, ease: EASE }}
-                className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_24px_48px_-12px_rgb(24_24_18/0.14)] lg:block"
+                className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_24px_48px_-12px_rgb(24_24_18/0.14)] xl:block"
                 data-lenis-prevent
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -296,7 +296,7 @@ export function Header({ business, nav }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 hidden bg-black/25 lg:block"
+            className="fixed inset-0 z-40 hidden bg-black/25 xl:block"
             onClick={() => setActive(null)}
             aria-hidden="true"
           />

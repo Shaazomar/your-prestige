@@ -135,7 +135,7 @@ export function MobileNav({ open, onClose, nav, business, onOpenSearch, onOpenQu
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[60] bg-black/40 lg:hidden"
+            className="fixed inset-0 z-[60] bg-black/40 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,7 +151,7 @@ export function MobileNav({ open, onClose, nav, business, onOpenSearch, onOpenQu
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col bg-surface lg:hidden"
+            className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col bg-surface xl:hidden"
           >
             <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
               {level === "root" ? (

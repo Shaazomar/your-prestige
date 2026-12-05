@@ -21,11 +21,11 @@ export const BRAND = {
 } as const;
 
 const sizes = {
-  xs: { mark: 20, main: "text-[0.72rem]", sub: "text-[0.42rem]" },
-  sm: { mark: 26, main: "text-[0.9rem]", sub: "text-[0.48rem]" },
-  md: { mark: 34, main: "text-[1.15rem]", sub: "text-[0.55rem]" },
-  lg: { mark: 48, main: "text-[1.6rem]", sub: "text-[0.62rem]" },
-  xl: { mark: 72, main: "text-[2.4rem]", sub: "text-[0.8rem]" },
+  xs: { mark: 20, main: "text-[0.72rem]", sub: "text-[0.42rem]", tag: "text-[0.36rem]" },
+  sm: { mark: 26, main: "text-[0.9rem]", sub: "text-[0.48rem]", tag: "text-[0.4rem] sm:text-[0.5rem]" },
+  md: { mark: 34, main: "text-[1.15rem]", sub: "text-[0.55rem]", tag: "text-[0.55rem]" },
+  lg: { mark: 48, main: "text-[1.6rem]", sub: "text-[0.62rem]", tag: "text-[0.65rem]" },
+  xl: { mark: 72, main: "text-[2.4rem]", sub: "text-[0.8rem]", tag: "text-[0.6rem] sm:text-[0.85rem]" },
 } as const;
 
 interface LogoProps {
@@ -56,14 +56,8 @@ export function Logo({
   const s = sizes[size];
   const isLight = tone === "light"; // light = light text, for dark backgrounds
 
-  return (
-    <span
-      className={cn(
-        "inline-flex select-none",
-        stacked ? "flex-col items-center gap-2" : "flex-row items-center gap-2.5",
-        className
-      )}
-    >
+  const lockup = (
+    <span className={cn("inline-flex", stacked ? "flex-col items-center gap-2" : "flex-row items-center gap-2.5")}>
       <Image
         src={BRAND.markSrc}
         alt=""
@@ -96,16 +90,24 @@ export function Logo({
               {BRAND.wordmarkSub}
             </span>
           )}
-          {withTagline && (
-            <span
-              className={cn(
-                "serif-accent mt-2 text-[0.72rem] tracking-normal",
-                isLight ? "text-ivory/45" : "text-slate-warm"
-              )}
-            >
-              {BRAND.tagline}
-            </span>
+        </span>
+      )}
+    </span>
+  );
+
+  // The tagline sits under the whole lockup, as typed text, so it follows the theme.
+  return (
+    <span className={cn("inline-flex select-none flex-col gap-1.5", stacked && "items-center text-center", className)}>
+      {lockup}
+      {withTagline && !markOnly && (
+        <span
+          className={cn(
+            s.tag,
+            "whitespace-nowrap font-medium uppercase leading-none tracking-[0.08em]",
+            isLight ? "text-ivory/75" : "text-muted"
           )}
+        >
+          {BRAND.tagline}
         </span>
       )}
     </span>
