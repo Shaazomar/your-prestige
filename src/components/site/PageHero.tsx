@@ -11,7 +11,7 @@ interface PageHeroProps {
 /** Consistent dark editorial opener for interior pages. */
 export function PageHero({ eyebrow, title, description }: PageHeroProps) {
   return (
-    <section className="bg-ink pb-20 pt-40 text-ivory md:pb-28 md:pt-52">
+    <section className="bg-night pb-20 pt-40 text-ivory md:pb-28 md:pt-52">
       <Container size="wide">
         <Reveal direction="none" duration={0.7}>
           <p className="text-eyebrow mb-6 text-gold">{eyebrow}</p>

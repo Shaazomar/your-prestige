@@ -53,14 +53,14 @@ export default async function BookVisitPage({
         description="Sixty minutes that will change how you think about your project. Complimentary, always."
       />
 
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           <div className="grid gap-14 lg:grid-cols-5 lg:gap-20">
             <div className="lg:col-span-2">
               <RevealStagger className="space-y-6" stagger={0.12}>
                 {expectations.map((e) => (
                   <RevealItem key={e.title}>
-                    <div className="flex gap-5 rounded-3xl border hairline bg-white p-7 shadow-soft">
+                    <div className="flex gap-5 rounded-3xl border hairline bg-surface p-7 shadow-soft">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/10">
                         <e.icon className="h-5 w-5 text-gold" />
                       </span>
@@ -77,7 +77,7 @@ export default async function BookVisitPage({
             </div>
 
             <Reveal delay={0.2} className="lg:col-span-3">
-              <div className="rounded-3xl border hairline bg-white p-8 shadow-soft md:p-12">
+              <div className="rounded-3xl border hairline bg-surface p-8 shadow-soft md:p-12">
                 <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-gold/10 px-4 py-1.5 text-xs font-semibold text-gold-deep">
                   <CalendarCheck2 className="h-3.5 w-3.5" />
                   Usually confirmed within 2 hours

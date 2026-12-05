@@ -108,10 +108,10 @@ export function DepartmentHero({
                 )}
                 <div className="relative flex w-full items-end justify-between">
                   <div>
-                    <p className="text-h4 text-text">{c!.name}</p>
-                    <p className="tabular text-sm text-faint">{nf.format(c!.count)} products</p>
+                    <p className="text-h4 text-on-gold">{c!.name}</p>
+                    <p className="tabular text-sm text-on-gold/55">{nf.format(c!.count)} products</p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text" />
+                  <ArrowUpRight className="h-5 w-5 text-on-gold/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-on-gold" />
                 </div>
               </Link>
             ))}
@@ -122,12 +122,12 @@ export function DepartmentHero({
                 href={c.href}
                 className="group flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-line transition-all duration-300 hover:ring-line-strong"
               >
-                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-secondary">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white">
                   {c.image && <SafeImage src={c.image} alt="" fill sizes="56px" className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-110" lightSkeleton />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[0.875rem] font-medium text-text">{c.name}</span>
-                  <span className="tabular block text-[0.75rem] text-faint">{nf.format(c.count)}</span>
+                  <span className="block truncate text-[0.875rem] font-medium text-on-gold">{c.name}</span>
+                  <span className="tabular block text-[0.75rem] text-on-gold/55">{nf.format(c.count)}</span>
                 </span>
               </Link>
             ))}

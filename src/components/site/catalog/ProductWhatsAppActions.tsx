@@ -144,7 +144,7 @@ export function ProductWhatsAppActions({
           aria-label="Select order unit"
         >
           {UNITS.map((u) => (
-            <option key={u} value={u} className="bg-[#141413] text-white">
+            <option key={u} value={u} className="bg-night text-white">
               {u}
             </option>
           ))}
@@ -158,7 +158,7 @@ export function ProductWhatsAppActions({
             aria-label="Select product size"
           >
             {product.sizes.map((s) => (
-              <option key={s} value={s} className="bg-[#141413] text-white">
+              <option key={s} value={s} className="bg-night text-white">
                 {s}
               </option>
             ))}

@@ -15,7 +15,7 @@ export default async function ResetPasswordPage({
     <div className="flex min-h-screen items-center justify-center bg-[#0c0c0b] px-6 text-white">
       <div className="w-full max-w-sm">
         <div className="mb-10 flex flex-col items-center text-center">
-          <Logo size="lg" tone="light" stacked />
+          <Logo size="lg" tone="light" />
           <p className="mt-4 text-[0.65rem] uppercase tracking-[0.35em] text-white/30">Command Center</p>
         </div>
         <div className="rounded-3xl border border-white/8 bg-[#141413] p-8">

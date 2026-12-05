@@ -1,3 +1,4 @@
+import { applySeo, getSeoForPath } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,11 +27,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return {};
-  return {
+  const path = `/blog/${post.slug}`;
+  const base = {
     title: post.title,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, images: [post.cover] },
+    alternates: { canonical: `${siteUrl}${path}` },
+    openGraph: { type: "article" as const, url: `${siteUrl}${path}`, title: post.title, description: post.excerpt, images: [post.cover] },
+    twitter: { card: "summary_large_image" as const, title: post.title, description: post.excerpt, images: [post.cover] },
   };
+  return applySeo(base, await getSeoForPath(path), path);
 }
 
 export default async function BlogPostPage({
@@ -65,7 +70,7 @@ export default async function BlogPostPage({
 
       {/* Article hero */}
       <article>
-        <header className="bg-ink pb-16 pt-40 text-ivory md:pb-24 md:pt-52">
+        <header className="bg-night pb-16 pt-40 text-ivory md:pb-24 md:pt-52">
           <Container size="narrow">
             <Reveal direction="none">
               <p className="text-eyebrow mb-6 text-gold">
@@ -97,7 +102,7 @@ export default async function BlogPostPage({
         </Reveal>
 
         {/* Body with table of contents */}
-        <div className="bg-ivory pb-24 pt-36 md:pb-32">
+        <div className="bg-surface pb-24 pt-36 md:pb-32">
           <Container>
             <div className="grid gap-14 lg:grid-cols-[220px_1fr]">
               <aside className="hidden lg:block">
@@ -136,7 +141,7 @@ export default async function BlogPostPage({
                 ))}
 
                 <Reveal>
-                  <div className="mt-16 rounded-3xl bg-ink p-10 text-ivory">
+                  <div className="mt-16 rounded-3xl bg-night p-10 text-ivory">
                     <p className="text-eyebrow mb-3 text-gold">Put this into practice</p>
                     <p className="text-xl font-medium leading-relaxed">
                       See every surface from this article, full-scale, in our Mangaluru

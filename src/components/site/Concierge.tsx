@@ -94,19 +94,19 @@ export function Concierge({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
           />
           <motion.div
             initial={{ x: "110%" }}
             animate={{ x: 0 }}
             exit={{ x: "110%" }}
             transition={{ type: "spring", damping: 28, stiffness: 240 }}
-            className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-ivory shadow-float md:bottom-6 md:right-6 md:top-6 md:rounded-3xl"
+            className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-surface shadow-float md:bottom-6 md:right-6 md:top-6 md:rounded-3xl"
             role="dialog"
             aria-label="AI Concierge"
           >
             {/* Header */}
-            <div className="flex items-center justify-between rounded-t-3xl bg-ink px-6 py-5 text-ivory">
+            <div className="flex items-center justify-between rounded-t-3xl bg-text px-6 py-5 text-surface">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20">
                   <MessageSquare className="h-5 w-5 text-gold" />
@@ -142,8 +142,8 @@ export function Concierge({
                     className={cn(
                       "max-w-[85%] rounded-2xl px-4.5 py-3 text-sm leading-relaxed",
                       m.role === "user"
-                        ? "rounded-br-md bg-ink text-ivory"
-                        : "rounded-bl-md bg-white text-ink shadow-soft"
+                        ? "rounded-br-md bg-night text-ivory"
+                        : "rounded-bl-md bg-surface text-ink shadow-soft"
                     )}
                   >
                     {m.content}
@@ -152,7 +152,7 @@ export function Concierge({
               ))}
               {typing && (
                 <div className="flex justify-start">
-                  <div className="flex gap-1.5 rounded-2xl rounded-bl-md bg-white px-5 py-4 shadow-soft">
+                  <div className="flex gap-1.5 rounded-2xl rounded-bl-md bg-surface px-5 py-4 shadow-soft">
                     {[0, 1, 2].map((d) => (
                       <motion.span
                         key={d}
@@ -173,7 +173,7 @@ export function Concierge({
                   <button
                     key={s}
                     onClick={() => send(s)}
-                    className="rounded-full border border-ink/10 bg-white px-3.5 py-2 text-xs font-medium text-slate-warm transition-all duration-300 hover:border-gold hover:text-gold"
+                    className="rounded-full border border-ink/10 bg-surface px-3.5 py-2 text-xs font-medium text-slate-warm transition-all duration-300 hover:border-gold hover:text-gold"
                   >
                     {s}
                   </button>
@@ -194,12 +194,12 @@ export function Concierge({
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask anything…"
                 aria-label="Message the concierge"
-                className="flex-1 rounded-full border border-ink/10 bg-white px-5 py-3 text-sm outline-none transition-colors focus:border-gold"
+                className="flex-1 rounded-full border border-ink/10 bg-surface px-5 py-3 text-sm outline-none transition-colors focus:border-gold"
               />
               <button
                 type="submit"
                 aria-label="Send message"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-ivory transition-colors duration-300 hover:bg-gold disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-text text-surface transition-colors duration-300 hover:bg-gold disabled:opacity-40"
                 disabled={!input.trim() || typing}
               >
                 <Send className="h-4 w-4" />

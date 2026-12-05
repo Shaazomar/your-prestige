@@ -15,17 +15,16 @@ export default async function GalleryPage() {
   const items = await getGalleryItems();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       {/* Hero */}
       <CatalogueHero
         eyebrow="THE GALLERY"
         title={"Every image,\na finished promise."}
         description="Real spaces, real projects — photographed as delivered across coastal Karnataka."
-        heroImage="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop"
       />
 
       {/* Full-width CMS-Connected Drift Wall Section on White Background */}
-      <section className="relative w-full h-[700px] md:h-[820px] bg-white overflow-hidden py-4">
+      <section className="relative w-full h-[700px] md:h-[820px] bg-surface overflow-hidden py-4">
         <DriftWall
           items={items}
           columns={5}

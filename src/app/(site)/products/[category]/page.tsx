@@ -1,3 +1,5 @@
+import { buildCategoryMetadata } from "@/lib/seo-metadata";
+import { applySeo, getSeoForPath } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatalogExplorer } from "@/components/site/catalog/CatalogExplorer";
@@ -43,7 +45,9 @@ export async function generateMetadata({
   const { category } = await params;
   const cat = categories[category as CategoryKey];
   if (!cat) return {};
-  return { title: cat.title, description: cat.description };
+  const path = `/products/${category}`;
+  const base = buildCategoryMetadata({ name: cat.title, path, description: cat.description });
+  return applySeo(base, await getSeoForPath(path), path);
 }
 
 export default async function CategoryPage({
@@ -65,7 +69,7 @@ export default async function CategoryPage({
   if (useServerBrowser) {
     const result = await searchCatalog({ ...parseFilters(sp), category });
     return (
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen bg-surface">
         <CatalogBrowser
           result={result}
           lockedCategory={category}
@@ -80,7 +84,7 @@ export default async function CategoryPage({
   const products = await getCatalogProducts();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <CatalogExplorer
         products={products}
         lockedCategory={category as CatalogProduct["category"]}

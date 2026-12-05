@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Heart, Trash2, ShoppingBag } from "lucide-react";
 import { useLocalCollection, WISHLIST_KEY } from "@/hooks/useLocalCollection";
-import { products } from "@/lib/catalog";
+import { useProductsBySlug } from "@/hooks/useProductsBySlug";
 import { business } from "@/lib/site-config";
 import { waHref } from "@/lib/business";
 
@@ -19,11 +19,9 @@ interface WishlistDrawerProps {
 export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
   const { items, remove, clear } = useLocalCollection(WISHLIST_KEY, 24);
 
-  if (!isOpen) return null;
+  const { products: wishlistProducts, loading } = useProductsBySlug(isOpen ? items : []);
 
-  const wishlistProducts = items
-    .map((slug) => products.find((p) => p.slug === slug))
-    .filter(Boolean);
+  if (!isOpen) return null;
 
   return (
     <AnimatePresence>
@@ -34,7 +32,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs"
         />
 
         {/* Drawer panel */}
@@ -43,7 +41,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+          className="relative flex h-full w-full max-w-md flex-col bg-surface shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-stone-200 px-6 py-5">
@@ -62,7 +60,9 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
 
           {/* Body */}
           <div className="flex-1 overflow-y-auto p-6 space-y-4">
-            {wishlistProducts.length === 0 ? (
+            {loading && wishlistProducts.length === 0 ? (
+              <p className="py-16 text-center text-sm text-slate-warm" role="status">Loading…</p>
+            ) : wishlistProducts.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center py-16">
                 <div className="mb-4 rounded-full bg-offwhite p-5 text-stone-300">
                   <Heart className="h-10 w-10 text-stone-300" />
@@ -74,7 +74,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                 <Link
                   href="/products"
                   onClick={onClose}
-                  className="rounded-xl bg-ink px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-accent hover:text-ink transition-colors"
+                  className="rounded-xl bg-text px-6 py-3 text-xs font-bold uppercase tracking-wider text-surface hover:bg-accent hover:text-on-gold transition-colors"
                 >
                   Explore Catalog
                 </Link>
@@ -92,28 +92,28 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                 </div>
                 {wishlistProducts.map((product) => (
                   <div
-                    key={product!.slug}
+                    key={product.slug}
                     className="flex items-center gap-4 rounded-xl border border-stone-200 p-3 hover:border-accent transition-colors"
                   >
                     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-stone-100">
                       <Image
-                        src={product!.lifestyleImage}
-                        alt={product!.name}
+                        src={product.lifestyleImage}
+                        alt={product.name}
                         fill
                         className="object-cover"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                        {product!.brand}
+                        {product.brand}
                       </p>
-                      <h4 className="text-sm font-bold text-ink truncate">{product!.name}</h4>
-                      <p className="text-xs text-slate-warm truncate">{product!.finish}</p>
+                      <h4 className="text-sm font-bold text-ink truncate">{product.name}</h4>
+                      <p className="text-xs text-slate-warm truncate">{product.finish}</p>
                     </div>
                     <button
-                      onClick={() => remove(product!.slug)}
+                      onClick={() => remove(product.slug)}
                       className="p-1.5 text-stone-400 hover:text-red-600 transition-colors"
-                      aria-label={`Remove ${product!.name}`}
+                      aria-label={`Remove ${product.name}`}
                     >
                       <X className="h-4 w-4" />
                     </button>

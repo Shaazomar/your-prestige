@@ -4,8 +4,6 @@
  * data is a query change, not a refactor.
  */
 
-const u = (id: string, w = 1600) =>
-  `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
 
 export const collections = [
   {
@@ -120,44 +118,6 @@ export const testimonials = [
 // Product catalog moved to src/lib/catalog.ts — richer model for the
 // luxury catalog experience (collections, sizes[], applications, imagery sets).
 
-export const portfolioProjects = [
-  {
-    slug: "sea-crest-villa",
-    title: "Sea Crest Villa",
-    type: "Villa",
-    location: "Ullal, Mangaluru",
-    year: "2025",
-    image: u("photo-1613490493576-7fde63acd811"),
-    description: "6,400 sq ft coastal villa clad in large-format Italian porcelain.",
-  },
-  {
-    slug: "the-atrium-residences",
-    title: "The Atrium Residences",
-    type: "Apartment",
-    location: "Kadri Hills",
-    year: "2024",
-    image: u("photo-1560448204-e02f11c3d0e2"),
-    description: "48 premium apartments — full tile & sanitary supply partnership.",
-  },
-  {
-    slug: "ocean-pearl-suites",
-    title: "Ocean Pearl Suites",
-    type: "Hotel",
-    location: "Kodialbail",
-    year: "2024",
-    image: u("photo-1566073771259-6a8506099945"),
-    description: "Boutique hotel wellness floors with imported stone surfaces.",
-  },
-  {
-    slug: "meridian-corporate-park",
-    title: "Meridian Corporate Park",
-    type: "Commercial",
-    location: "Bejai",
-    year: "2023",
-    image: u("photo-1600047509807-ba8f99d2cdde"),
-    description: "120,000 sq ft of high-traffic vitrified flooring, zero-defect delivery.",
-  },
-] as const;
 
 export const faqs = [
   {

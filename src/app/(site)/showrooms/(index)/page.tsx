@@ -33,7 +33,7 @@ export default async function ShowroomsPage() {
         description="Photographs only go so far. Walk our floors, feel the finishes, and let a consultant map your project — across coastal Karnataka."
       />
 
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           {showrooms.length > 0 ? (
             <ShowroomsExplorer showrooms={showrooms} />

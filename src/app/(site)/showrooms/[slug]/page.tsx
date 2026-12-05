@@ -99,7 +99,7 @@ export default async function ShowroomDetailPage({
       {dbRow && <ShowroomJsonLd showroom={dbRow} />}
 
       {/* Hero — video if provided, else hero image */}
-      <section className="relative flex h-[80vh] min-h-[540px] items-end overflow-hidden bg-ink">
+      <section className="relative flex h-[80vh] min-h-[540px] items-end overflow-hidden bg-night">
         <div className="absolute inset-0">
           {s.video ? (
             <video
@@ -121,9 +121,9 @@ export default async function ShowroomDetailPage({
               className="object-cover"
             />
           ) : (
-            <div className="h-full w-full bg-charcoal" />
+            <div className="h-full w-full bg-night" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
         </div>
 
         <Container size="wide" className="relative z-10 pb-16 md:pb-20">
@@ -152,14 +152,14 @@ export default async function ShowroomDetailPage({
                 <Navigation className="h-4.5 w-4.5" />
                 Get Directions
               </ButtonLink>
-              <ButtonLink href={`/book-visit?showroom=${s.slug}`} variant="outline" size="lg">
+              <ButtonLink href={`/book-visit?showroom=${s.slug}`} variant="outline" size="lg" className="border-ivory/30 text-ivory">
                 <CalendarCheck2 className="h-4.5 w-4.5" />
                 Book a Visit
               </ButtonLink>
               <a
                 href={telHref(s.phone)}
                 aria-label={`Call ${s.name}`}
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-all duration-500 hover:bg-ivory hover:text-ink"
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-all duration-500 hover:bg-ivory hover:text-on-gold"
               >
                 <Phone className="h-5 w-5" />
               </a>
@@ -180,7 +180,7 @@ export default async function ShowroomDetailPage({
       </section>
 
       {/* Essentials */}
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
             <div>
@@ -192,14 +192,14 @@ export default async function ShowroomDetailPage({
 
               <RevealStagger className="mt-10 grid gap-5 sm:grid-cols-2" stagger={0.08}>
                 <RevealItem>
-                  <div className="rounded-2xl border hairline bg-white p-6 shadow-soft">
+                  <div className="rounded-2xl border hairline bg-surface p-6 shadow-soft">
                     <MapPin className="mb-3 h-5 w-5 text-gold" />
                     <p className="text-xs uppercase tracking-[0.2em] text-stone-400">Address</p>
                     <p className="mt-1.5 leading-relaxed text-ink">{formatAddress(s)}</p>
                   </div>
                 </RevealItem>
                 <RevealItem>
-                  <div className="rounded-2xl border hairline bg-white p-6 shadow-soft">
+                  <div className="rounded-2xl border hairline bg-surface p-6 shadow-soft">
                     <Clock className="mb-3 h-5 w-5 text-gold" />
                     <p className="text-xs uppercase tracking-[0.2em] text-stone-400">Hours</p>
                     <p className="mt-1.5 text-ink">{s.hoursWeekdays}</p>
@@ -207,7 +207,7 @@ export default async function ShowroomDetailPage({
                   </div>
                 </RevealItem>
                 <RevealItem>
-                  <div className="rounded-2xl border hairline bg-white p-6 shadow-soft">
+                  <div className="rounded-2xl border hairline bg-surface p-6 shadow-soft">
                     <Phone className="mb-3 h-5 w-5 text-gold" />
                     <p className="text-xs uppercase tracking-[0.2em] text-stone-400">Contact</p>
                     <a href={telHref(s.phone)} className="mt-1.5 block font-medium text-ink hover:text-gold">
@@ -222,7 +222,7 @@ export default async function ShowroomDetailPage({
                 </RevealItem>
                 {(s.managerName || s.managerPhone) && (
                   <RevealItem>
-                    <div className="rounded-2xl border hairline bg-white p-6 shadow-soft">
+                    <div className="rounded-2xl border hairline bg-surface p-6 shadow-soft">
                       <User className="mb-3 h-5 w-5 text-gold" />
                       <p className="text-xs uppercase tracking-[0.2em] text-stone-400">Showroom Manager</p>
                       {s.managerName && <p className="mt-1.5 font-medium text-ink">{s.managerName}</p>}
@@ -258,7 +258,7 @@ export default async function ShowroomDetailPage({
                       {s.amenities.map((a) => (
                         <span
                           key={a}
-                          className="inline-flex items-center gap-1.5 rounded-full border hairline bg-white px-4 py-2 text-sm text-slate-warm shadow-soft"
+                          className="inline-flex items-center gap-1.5 rounded-full border hairline bg-surface px-4 py-2 text-sm text-slate-warm shadow-soft"
                         >
                           <Check className="h-3.5 w-3.5 text-gold" />
                           {a}
@@ -289,7 +289,7 @@ export default async function ShowroomDetailPage({
                   href={directionsHref(s)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-ink py-4 text-sm font-medium text-ivory transition-colors hover:bg-graphite"
+                  className="flex items-center justify-center gap-2 bg-night py-4 text-sm font-medium text-ivory transition-colors hover:bg-night/85"
                 >
                   <Navigation className="h-4 w-4 text-gold" />
                   Open in Google Maps
@@ -321,7 +321,7 @@ export default async function ShowroomDetailPage({
 
       {/* Gallery */}
       {s.gallery.length > 0 && (
-        <section className="bg-ivory py-24 md:py-32">
+        <section className="bg-surface py-24 md:py-32">
           <Container size="wide">
             <SectionHeading
               eyebrow="Inside the showroom"
@@ -398,7 +398,7 @@ export default async function ShowroomDetailPage({
       <GoogleReviews showroom={s} />
 
       {/* Booking CTA */}
-      <section className="bg-ink py-24 text-ivory md:py-32">
+      <section className="bg-night py-24 text-ivory md:py-32">
         <Container className="text-center">
           <p className="text-eyebrow text-gold">Visit {s.locality ?? s.city}</p>
           <h2 className="text-display-sm mx-auto mt-5 max-w-2xl">
@@ -424,7 +424,7 @@ export default async function ShowroomDetailPage({
 
       {/* Other showrooms */}
       {others.length > 0 && (
-        <section className="bg-ivory py-20 md:py-24">
+        <section className="bg-surface py-20 md:py-24">
           <Container size="wide">
             <p className="text-eyebrow mb-8 flex items-center gap-2 text-gold">
               <Store className="h-3.5 w-3.5" />
@@ -435,7 +435,7 @@ export default async function ShowroomDetailPage({
                 <Link
                   key={o.slug}
                   href={`/showrooms/${o.slug}`}
-                  className="group rounded-2xl border hairline bg-white p-5 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-float"
+                  className="group rounded-2xl border hairline bg-surface p-5 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-float"
                 >
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">
                     {o.city}

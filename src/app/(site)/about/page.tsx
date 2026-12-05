@@ -39,7 +39,7 @@ export default async function AboutPage() {
     ) || null;
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="The Prestige Story"
         title="Fifteen years of shaping beautiful spaces."

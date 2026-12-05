@@ -55,7 +55,7 @@ export default function BecomeDealerPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="B2B Retail Partner Network"
         title="Become an Authorised Prestige Dealer"
@@ -72,7 +72,7 @@ export default function BecomeDealerPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="rounded-2xl border border-stone-200 bg-offwhite p-8 shadow-soft">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-ink">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-gold">
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-ink mb-2">Territorial Protection</h3>
@@ -82,7 +82,7 @@ export default function BecomeDealerPage() {
             </div>
 
             <div className="rounded-2xl border border-stone-200 bg-offwhite p-8 shadow-soft">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-ink">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-gold">
                 <Truck className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-ink mb-2">Direct Depot Logistics</h3>
@@ -92,7 +92,7 @@ export default function BecomeDealerPage() {
             </div>
 
             <div className="rounded-2xl border border-stone-200 bg-offwhite p-8 shadow-soft">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-ink">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-gold">
                 <Award className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-ink mb-2">Display & Stand Support</h3>
@@ -102,7 +102,7 @@ export default function BecomeDealerPage() {
             </div>
 
             <div className="rounded-2xl border border-stone-200 bg-offwhite p-8 shadow-soft">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-ink">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-on-gold">
                 <Layers className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-bold text-ink mb-2">Future B2B Portal Access</h3>
@@ -117,7 +117,7 @@ export default function BecomeDealerPage() {
       {/* Dealer Application Form */}
       <section className="py-20 md:py-28 bg-offwhite">
         <Container size="wide">
-          <div className="max-w-3xl mx-auto rounded-3xl bg-white p-8 md:p-12 shadow-float border border-stone-200">
+          <div className="max-w-3xl mx-auto rounded-3xl bg-surface p-8 md:p-12 shadow-float border border-stone-200">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
                 <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
@@ -148,7 +148,7 @@ export default function BecomeDealerPage() {
                         value={formData.businessName}
                         onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                         placeholder="e.g. Royal Ceramics & Bath"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                     <div>
@@ -159,7 +159,7 @@ export default function BecomeDealerPage() {
                         value={formData.contactPerson}
                         onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
                         placeholder="e.g. Rajesh Kumar"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                   </div>
@@ -173,7 +173,7 @@ export default function BecomeDealerPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                     <div>
@@ -184,7 +184,7 @@ export default function BecomeDealerPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="rajesh@firm.com"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                   </div>
@@ -198,7 +198,7 @@ export default function BecomeDealerPage() {
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         placeholder="e.g. Udupi"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                     <div>
@@ -206,7 +206,7 @@ export default function BecomeDealerPage() {
                       <select
                         value={formData.state}
                         onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       >
                         <option value="Karnataka">Karnataka</option>
                         <option value="Kerala">Kerala</option>
@@ -222,7 +222,7 @@ export default function BecomeDealerPage() {
                         value={formData.showroomAreaSqFt}
                         onChange={(e) => setFormData({ ...formData, showroomAreaSqFt: e.target.value })}
                         placeholder="e.g. 2500 sq.ft"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export default function BecomeDealerPage() {
                         value={formData.gstin}
                         onChange={(e) => setFormData({ ...formData, gstin: e.target.value })}
                         placeholder="29AAAAA0000A1Z5"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                     <div>
@@ -245,7 +245,7 @@ export default function BecomeDealerPage() {
                         value={formData.currentBrands}
                         onChange={(e) => setFormData({ ...formData, currentBrands: e.target.value })}
                         placeholder="e.g. Somany, Kajaria, Kohler"
-                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                       />
                     </div>
                   </div>
@@ -257,14 +257,14 @@ export default function BecomeDealerPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Share details regarding your existing retail footprint or project network..."
-                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-stone-200 bg-offwhite px-4 py-3 text-sm font-medium text-ink focus:border-accent focus:bg-surface focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent py-4 text-xs font-bold uppercase tracking-wider text-ink hover:bg-accent-hover transition-colors shadow-yellow disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent py-4 text-xs font-bold uppercase tracking-wider text-on-gold hover:bg-accent-hover transition-colors shadow-yellow disabled:opacity-50"
                   >
                     {loading ? "Submitting Application..." : "Submit Dealership Application"}{" "}
                     <Send className="h-4 w-4" />

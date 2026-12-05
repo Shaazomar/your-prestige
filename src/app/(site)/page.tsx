@@ -9,6 +9,8 @@ import { AboutEditorial } from "@/components/site/home/AboutEditorial";
 import { WhyChooseUs } from "@/components/site/home/WhyChooseUs";
 import { ShowroomsSection } from "@/components/site/home/ShowroomsSection";
 import { LocalGuides } from "@/components/site/home/LocalGuides";
+import { VideoShowcase } from "@/components/site/home/VideoShowcase";
+import { getBusiness } from "@/lib/business";
 import { Testimonials } from "@/components/site/home/Testimonials";
 import { CtaSection } from "@/components/site/home/CtaSection";
 import { getPublishedHomepageHero } from "@/app/admin/(dashboard)/content/homepage/actions";
@@ -69,11 +71,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [hero, featuredProducts, storefront, tileProducts] = await Promise.all([
+  const [hero, featuredProducts, storefront, tileProducts, business] = await Promise.all([
     getPublishedHomepageHero(),
     getCatalogProducts({ limit: 12 }),
     getStorefront(),
     getSectionProducts("tiles", 16),
+    getBusiness(),
   ]);
 
   // Hero shortcuts: whole departments without sub-categories (Tiles) first,
@@ -91,10 +94,11 @@ export default async function HomePage() {
   // story → the trade case (one set of numbers) → showrooms → guides index →
   // voices → close.
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <Hero data={hero} shortcuts={shortcuts} totalProducts={storefront.totalProducts} />
       <CategoryMosaic data={storefront} />
       <ProductSpotlight products={featuredProducts} />
+      <VideoShowcase instagram={business.instagram} />
       <BrandShowcase data={storefront} />
       <ApplicationsSection />
       <SurfaceSwatches products={tileProducts} />

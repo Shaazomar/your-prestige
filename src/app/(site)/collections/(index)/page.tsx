@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { CatalogueHero } from "@/components/site/catalog/CatalogueHero";
 import { CollectionsGrid } from "@/components/site/catalog/CollectionsGrid";
 import { getCollections } from "@/lib/collections";
@@ -39,14 +40,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CollectionsPage() {
   const collections = await getCollections();
+  if (collections.length === 0) notFound();
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <CatalogueHero
         eyebrow="CURATED DESIGN FAMILIES"
         title={"Architectural\nCollections."}
         description="Explore the ranges we carry, grouped as the manufacturers design them — one material language, every format and finish in it."
-        heroImage={collections.find((c) => c.image)?.image ?? undefined}
       />
       <CollectionsGrid collections={collections} />
     </main>

@@ -15,7 +15,7 @@ import { SkeletonProductGrid } from "@/components/ui/Skeleton";
 
 export default function ProductsLoading() {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-surface min-h-screen">
       {/* Page Hero Skeleton */}
       <div className="bg-secondary py-20 border-b border-line">
         <Container size="wide" className="space-y-4">

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-6 py-20 text-center text-ivory">
-      <Logo size="lg" tone="light" stacked />
+    <div data-site className="flex min-h-screen flex-col items-center justify-center bg-night px-6 py-20 text-center text-ivory">
+      <Logo size="lg" tone="light" />
 
       <p className="serif-accent mt-14 text-7xl text-gold md:text-8xl">404</p>
       <h1 className="text-display-sm mt-4 max-w-xl">
@@ -46,7 +46,6 @@ export default function NotFound() {
             { label: "Brands", href: "/brands" },
             { label: "Tiles", href: "/tiles" },
             { label: "Bathware", href: "/bathware" },
-            { label: "Collections", href: "/collections" },
             { label: "All products", href: "/products" },
             { label: "Designer Picks", href: "/products/designer-picks" },
             { label: "Showrooms", href: "/showrooms" },

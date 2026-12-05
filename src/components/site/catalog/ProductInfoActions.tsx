@@ -177,7 +177,7 @@ export function ProductInfoActions({ product, whatsappNumber, variants = [] }: P
                   className={cn(
                     "rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 border",
                     isSelected
-                      ? "bg-text text-white border-text shadow-sm"
+                      ? "bg-text text-surface border-text shadow-sm"
                       : "bg-surface text-text border-line hover:border-text/40 hover:bg-secondary"
                   )}
                 >
@@ -207,7 +207,7 @@ export function ProductInfoActions({ product, whatsappNumber, variants = [] }: P
                       "rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300",
                       "border",
                       isSelected
-                        ? "bg-text text-white border-text shadow-sm scale-[1.02]"
+                        ? "bg-text text-surface border-text shadow-sm scale-[1.02]"
                         : "bg-surface text-text border-line hover:border-text/40 hover:bg-secondary"
                     )}
                   >

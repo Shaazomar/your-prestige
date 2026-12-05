@@ -1,3 +1,4 @@
+import { cachedRead } from "@/lib/catalog-cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { toCatalogProduct, PRODUCT_INCLUDE, PUBLIC_PRODUCT_WHERE, PUBLIC_PRODUCT_SQL } from "@/lib/products";
@@ -54,6 +55,8 @@ export interface CatalogSearchResult {
   page: number;
   perPage: number;
   pageCount: number;
+  /** What was searched for, so the browser can ask for the next page of it. */
+  filters: CatalogFilters;
   facets: {
     brands: Facet[];
     collections: Facet[];
@@ -162,52 +165,62 @@ function buildWhere(f: CatalogFilters, categoryIds?: string[], includeVariants =
 }
 
 function buildOrder(sort: CatalogFilters["sort"]): Prisma.ProductOrderByWithRelationInput[] {
-  if (sort === "newest") return [{ createdAt: "desc" }];
-  if (sort === "name") return [{ name: "asc" }];
-  return [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }];
+  if (sort === "newest") return [{ createdAt: "desc" }, { id: "asc" }];
+  if (sort === "name") return [{ name: "asc" }, { id: "asc" }];
+  return [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }, { id: "asc" }];
 }
 
-export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSearchResult> {
+async function runSearch(filters: CatalogFilters): Promise<Omit<CatalogSearchResult, "filters">> {
   const perPage = filters.perPage ?? DEFAULT_PER_PAGE;
   const page = filters.page ?? 1;
 
+  // Resolved once and shared: the listing, the total and the facets must
+  // agree, and each resolution is a recursive walk of the category tree.
+  const scope = await resolveScope({
+    category: filters.category,
+    categoryGroup: filters.categoryGroup,
+    brand: filters.brand,
+  });
+  const where = buildWhere(filters, scope.categoryIds, await hasVariantTable());
+
+  const [rows, total, facets] = await Promise.all([
+    prisma.product.findMany({
+      where,
+      include: PRODUCT_INCLUDE,
+      orderBy: buildOrder(filters.sort),
+      skip: (page - 1) * perPage,
+      take: perPage,
+    }),
+    prisma.product.count({ where }),
+    // Facets deliberately reflect the *unfiltered interactive* scope — the
+    // structural "where am I" constraints (category/categoryGroup/brand)
+    // still apply, so a brand page's chips only ever show that brand's own
+    // values, but the interactive chips (finish/colour/size/q/...) are
+    // dropped, so a visitor can always see — and switch to — the other
+    // options rather than being funnelled into a dead end by their own
+    // first click.
+    computeFacets(scope),
+  ]);
+
+  return {
+    products: rows.map(toCatalogProduct),
+    total,
+    page,
+    perPage,
+    pageCount: Math.max(1, Math.ceil(total / perPage)),
+    facets,
+  };
+}
+
+const cachedSearch = cachedRead("catalog-search", runSearch);
+
+export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSearchResult> {
+  const perPage = filters.perPage ?? DEFAULT_PER_PAGE;
+
   try {
-    // Resolved once and shared: the listing, the total and the facets must
-    // agree, and each resolution is a recursive walk of the category tree.
-    const scope = await resolveScope({
-      category: filters.category,
-      categoryGroup: filters.categoryGroup,
-      brand: filters.brand,
-    });
-    const where = buildWhere(filters, scope.categoryIds, await hasVariantTable());
-
-    const [rows, total, facets] = await Promise.all([
-      prisma.product.findMany({
-        where,
-        include: PRODUCT_INCLUDE,
-        orderBy: buildOrder(filters.sort),
-        skip: (page - 1) * perPage,
-        take: perPage,
-      }),
-      prisma.product.count({ where }),
-      // Facets deliberately reflect the *unfiltered interactive* scope — the
-      // structural "where am I" constraints (category/categoryGroup/brand)
-      // still apply, so a brand page's chips only ever show that brand's own
-      // values, but the interactive chips (finish/colour/size/q/...) are
-      // dropped, so a visitor can always see — and switch to — the other
-      // options rather than being funnelled into a dead end by their own
-      // first click.
-      computeFacets(scope),
-    ]);
-
-    return {
-      products: rows.map(toCatalogProduct),
-      total,
-      page,
-      perPage,
-      pageCount: Math.max(1, Math.ceil(total / perPage)),
-      facets,
-    };
+    // Free-text searches are too varied to be worth storing.
+    const found = await (filters.q ? runSearch(filters) : cachedSearch(filters));
+    return { ...found, filters };
   } catch (err) {
     // Never hide this: an empty page with no log looks exactly like "no matching
     // products", which is how a missing table once blanked all text search.
@@ -218,6 +231,7 @@ export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSea
       page: 1,
       perPage,
       pageCount: 1,
+      filters,
       facets: { brands: [], collections: [], finishes: [], materials: [], colors: [], sizes: [], surfaces: [], applications: [] },
     };
   }

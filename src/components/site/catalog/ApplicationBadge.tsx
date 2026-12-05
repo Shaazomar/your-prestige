@@ -50,7 +50,7 @@ export function ApplicationBadge({
         size === "sm" ? "px-2.5 py-1 text-[0.65rem]" : "px-3.5 py-1.5 text-xs",
         dark
           ? "border-ivory/15 bg-ivory/5 text-ivory/80"
-          : "border-ink/10 bg-white/80 text-slate-warm",
+          : "border-ink/10 bg-surface/80 text-slate-warm",
         className
       )}
     >

@@ -27,7 +27,7 @@ export default async function BlogPage() {
         title="Material wisdom, beautifully written."
         description="Guides and perspectives from our design consultants — for anyone building something worth keeping."
       />
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
           <RevealStagger className="grid gap-10 md:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
             {blogPosts.map((post) => (

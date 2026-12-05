@@ -23,7 +23,7 @@ export function SizeChip({ size, dark = false, index = 0, className }: SizeChipP
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-wide shadow-soft transition-all duration-300 hover:-translate-y-0.5",
         dark
           ? "border-gold/30 bg-ivory/5 text-ivory hover:border-gold"
-          : "border-gold/25 bg-white text-ink hover:border-gold hover:shadow-gold",
+          : "border-gold/25 bg-surface text-ink hover:border-gold hover:shadow-gold",
         className
       )}
     >

@@ -8,7 +8,7 @@ import type {
 } from "react";
 
 const fieldBase = [
-  "w-full rounded-2xl border bg-white/60 px-5 py-4 text-ink",
+  "w-full rounded-2xl border bg-surface/60 px-5 py-4 text-ink",
   "placeholder:text-stone-400 transition-all duration-300",
   "border-ink/10 hover:border-ink/20",
   "focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/10",

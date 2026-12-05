@@ -1,13 +1,17 @@
+import { buildCategoryMetadata } from "@/lib/seo-metadata";
+import { applySeo, getSeoForPath } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/site/PageHero";
 import { applicationsData } from "@/lib/applications";
-import { products, Application } from "@/lib/catalog";
+import { getRoomProducts } from "@/lib/room-products";
 import { ProductCard } from "@/components/site/catalog/ProductCard";
 
 
+
+export const revalidate = 600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,10 +25,9 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const app = applicationsData.find((a) => a.slug === slug);
   if (!app) return {};
-  return {
-    title: `${app.title} Surfaces & Slabs | Prestige Tiles`,
-    description: app.description,
-  };
+  const path = `/applications/${slug}`;
+  const base = buildCategoryMetadata({ name: app.title, path, description: app.description });
+  return applySeo(base, await getSeoForPath(path), path);
 }
 
 export default async function ApplicationDetailPage({ params }: PageProps) {
@@ -35,17 +38,10 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Filter matching products by application title
-  const matchingProducts = products.filter((p) =>
-    p.applications.some(
-      (item: Application) => item.toLowerCase().replace(/\s+/g, "-") === slug || item.toLowerCase().includes(slug)
-    )
-  );
-
-  const displayProducts = matchingProducts.length > 0 ? matchingProducts : products.slice(0, 4);
+  const { products, tagged } = await getRoomProducts(slug);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         eyebrow="Architectural Application"
         title={app.title}
@@ -62,13 +58,13 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
               <ArrowLeft className="h-4 w-4" /> Back to All Applications
             </Link>
             <span className="text-xs font-bold text-accent uppercase tracking-wider">
-              {displayProducts.length} Compatible Products
+              {tagged ? `Selected for ${app.title}` : "From our catalogue. Ask us which suit your space."}
             </span>
           </div>
 
           {/* Grid of matching tiles */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayProducts.map((product) => (
+            {products.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>

@@ -26,7 +26,7 @@ export function FilterChip({ label, active, onClick, icon, group }: FilterChipPr
       {active && (
         <motion.span
           layoutId={`filter-chip-active-${group}`}
-          className="absolute inset-0 rounded-full bg-ink"
+          className="absolute inset-0 rounded-full bg-text"
           transition={{ type: "spring", damping: 24, stiffness: 260 }}
         />
       )}

@@ -1,11 +1,12 @@
 "use client";
 
-import { Fragment, useState, useTransition, type ReactNode } from "react";
+import Link from "next/link";
+import { useState, useTransition, type ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
+import { ArrowRight, Search, X, SlidersHorizontal, Loader2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { ProductCard } from "./ProductCard";
+import { InfiniteProductGrid } from "./InfiniteProductGrid";
 import { FilterChip } from "./FilterChip";
 import type { CatalogSearchResult } from "@/lib/catalog-search";
 
@@ -35,10 +36,8 @@ export function CatalogBrowser({
   brandStrip,
   searchPlaceholder,
   showCategoryOnCards = false,
-  heroImage,
   heroVideo,
   heroPoster,
-  noHeroMedia,
   promo,
   compactTop,
 }: {
@@ -75,12 +74,8 @@ export function CatalogBrowser({
   searchPlaceholder?: string;
   /** Cards show a small category label when the category varies card-to-card (cross-category listings like `/products`, `/bathware`). */
   showCategoryOnCards?: boolean;
-  /** Overrides the hero's stock photo — e.g. a category's own CMS image on a brand+category page. */
-  heroImage?: string;
   heroVideo?: string;
   heroPoster?: string;
-  /** Text-only hero when no image/video exists (instead of the stock default). */
-  noHeroMedia?: boolean;
   /**
    * An editorial tile set into the first page of an unfiltered grid, two
    * columns wide — breaks the uniform rows without pushing products down.
@@ -96,7 +91,7 @@ export function CatalogBrowser({
   const [showFilters, setShowFilters] = useState(false);
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
 
-  const { products, total, page, pageCount, facets } = result;
+  const { products, total, page, facets } = result;
 
   function apply(mutate: (p: URLSearchParams) => void) {
     const params = new URLSearchParams(searchParams.toString());
@@ -108,14 +103,6 @@ export function CatalogBrowser({
 
   const toggle = (key: string, value: string) =>
     apply((p) => (p.get(key) === value ? p.delete(key) : p.set(key, value)));
-
-  const goToPage = (n: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (n <= 1) params.delete("page");
-    else params.set("page", String(n));
-    const qs = params.toString();
-    startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname));
-  };
 
   const activeFilters = ["brand", "collection", "finish", "material", "colour", "size", "surface", "room", "q"]
     .map((k) => ({ key: k, value: searchParams.get(k) }))
@@ -133,16 +120,14 @@ export function CatalogBrowser({
   ].filter((g) => g.options.length > 1);
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-surface pb-24">
       {showHero && (
         <CatalogueHero
           eyebrow={eyebrow}
           title={title}
           description={description}
-          heroImage={heroImage}
           heroVideo={heroVideo}
           heroPoster={heroPoster}
-          hideMedia={noHeroMedia}
           compactTop={compactTop}
         />
       )}
@@ -151,7 +136,7 @@ export function CatalogBrowser({
         {brandStrip && <div className="relative z-20 mb-6">{brandStrip}</div>}
 
         {/* Search + filter toggle in floating container */}
-        <div className="relative z-20 -mt-2 mb-10 rounded-3xl border border-stone-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+        <div className="relative z-20 -mt-2 mb-10 rounded-3xl border border-stone-200/80 bg-surface p-4 sm:p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
           <div className="flex flex-wrap items-center gap-3">
             <form
               onSubmit={(e) => {
@@ -164,20 +149,40 @@ export function CatalogBrowser({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={searchPlaceholder ?? "Search tiles, collections, finishes…"}
-                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-2.5 pl-11 pr-4 text-xs font-medium outline-none transition-all focus:border-gold focus:bg-white"
+                placeholder={searchPlaceholder ?? "Search by name, finish or collection…"}
+                className="w-full rounded-full border border-stone-200 bg-stone-50/70 py-3 pl-11 pr-28 text-sm font-medium outline-none transition-all focus:border-gold focus:bg-surface"
+                aria-label="Search this catalogue"
+                enterKeyHint="search"
               />
+              <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setQuery("");
+                      if (searchParams.get("q")) apply((p) => p.delete("q"));
+                    }}
+                    className="grid h-8 w-8 place-items-center rounded-full text-faint hover:text-text"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+                <button type="submit" className="h-8 rounded-full bg-text px-4 text-xs font-semibold text-surface">
+                  Search
+                </button>
+              </div>
             </form>
 
             <button
               type="button"
               onClick={() => setShowFilters((s) => !s)}
-              className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:border-gold hover:text-gold"
+              className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-surface px-4 py-2.5 text-xs font-bold transition-all duration-300 hover:border-gold hover:text-gold"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-gold" />
               Filters
               {activeFilters.length > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-ink">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-on-gold">
                   {activeFilters.length}
                 </span>
               )}
@@ -186,7 +191,7 @@ export function CatalogBrowser({
             <select
               value={searchParams.get("sort") ?? "featured"}
               onChange={(e) => apply((p) => (e.target.value === "featured" ? p.delete("sort") : p.set("sort", e.target.value)))}
-              className="rounded-full border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
+              className="rounded-full border border-stone-200 bg-surface px-4 py-2.5 text-xs font-semibold text-stone-700 outline-none transition-colors hover:border-stone-300 focus:border-gold cursor-pointer"
             >
               <option value="featured">Most Popular</option>
               <option value="newest">Newest</option>
@@ -201,7 +206,7 @@ export function CatalogBrowser({
                 <button
                   key={f.key}
                   onClick={() => apply((p) => p.delete(f.key))}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-1 text-xs text-white transition-opacity hover:opacity-80"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-text px-3 py-1 text-xs text-surface transition-opacity hover:opacity-80"
                 >
                   {f.value}
                   <X className="h-3 w-3" />
@@ -227,7 +232,7 @@ export function CatalogBrowser({
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mb-10 overflow-hidden"
             >
-              <div className="space-y-6 rounded-3xl border border-ink/8 bg-white/60 p-6">
+              <div className="space-y-6 rounded-3xl border border-ink/8 bg-surface/60 p-6">
                 {groups.map((group) => (
                   <div key={group.key}>
                     <p className="text-eyebrow mb-3 text-ink/40">{group.label}</p>
@@ -300,69 +305,25 @@ export function CatalogBrowser({
             )}
           </div>
         ) : (
-          <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5 ${isPending ? "opacity-60" : ""} transition-opacity`}>
-            {products.map((product, i) => (
-              <Fragment key={product.slug}>
-                {promo && i === 7 && page === 1 && activeFilters.length === 0 && (
-                  <div className="col-span-2 row-span-1">{promo}</div>
-                )}
-                <ProductCard product={product} showCategory={showCategoryOnCards} />
-              </Fragment>
-            ))}
-          </div>
+          <InfiniteProductGrid
+            key={JSON.stringify(result.filters)}
+            result={result}
+            promo={page === 1 && activeFilters.length === 0 ? promo : undefined}
+            showCategory={showCategoryOnCards}
+            pending={isPending}
+          />
         )}
 
-        {/* Pagination — real links so crawlers can reach the whole catalogue */}
-        {pageCount > 1 && (
-          <nav className="mt-16 flex items-center justify-center gap-2" aria-label="Catalogue pages">
-            <PageLink disabled={page <= 1} onClick={() => goToPage(page - 1)} label="Previous" />
-            {pageWindow(page, pageCount).map((n, i) =>
-              n === null ? (
-                <span key={`gap-${i}`} className="px-2 text-ink/30">…</span>
-              ) : (
-                <button
-                  key={n}
-                  onClick={() => goToPage(n)}
-                  aria-current={n === page ? "page" : undefined}
-                  className={`h-10 min-w-10 rounded-full px-3 text-sm transition-colors ${
-                    n === page ? "bg-ink text-ivory" : "border border-ink/10 hover:border-gold/50"
-                  }`}
-                >
-                  {n}
-                </button>
-              )
-            )}
-            <PageLink disabled={page >= pageCount} onClick={() => goToPage(page + 1)} label="Next" />
-          </nav>
-        )}
+        <div className="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl bg-night p-7 text-white sm:flex-row sm:items-center md:p-10">
+          <div>
+            <p className="text-h3">Feel it before you choose it.</p>
+            <p className="mt-2 text-sm text-white/65">See finishes at full scale, touch the surfaces and compare them side by side in our showroom.</p>
+          </div>
+          <Link href="/book-visit" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-6 text-sm font-semibold text-on-gold transition-colors hover:bg-white">
+            Book a showroom visit <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </Container>
     </div>
   );
-}
-
-function PageLink({ disabled, onClick, label }: { disabled: boolean; onClick: () => void; label: string }) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-full border border-ink/10 px-4 py-2 text-sm transition-colors hover:border-gold/50 disabled:cursor-not-allowed disabled:opacity-30"
-    >
-      {label}
-    </button>
-  );
-}
-
-/** 1 … 4 5 [6] 7 8 … 20 */
-function pageWindow(current: number, count: number): (number | null)[] {
-  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
-  const pages = new Set([1, count, current, current - 1, current + 1]);
-  const sorted = [...pages].filter((n) => n >= 1 && n <= count).sort((a, b) => a - b);
-  const out: (number | null)[] = [];
-  let prev = 0;
-  for (const n of sorted) {
-    if (prev && n - prev > 1) out.push(null);
-    out.push(n);
-    prev = n;
-  }
-  return out;
 }

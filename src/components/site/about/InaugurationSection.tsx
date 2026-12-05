@@ -30,7 +30,7 @@ export function InaugurationSection({ inauguration }: InaugurationSectionProps) 
     !inauguration.description.includes(designation);
 
   return (
-    <section className="relative bg-[#faf9f6] py-20 md:py-32 border-y border-stone-200/70">
+    <section className="relative bg-secondary py-20 md:py-32 border-y border-stone-200/70">
       <Container size="wide">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Large Editorial Photograph (58% width on desktop) */}
@@ -62,7 +62,7 @@ export function InaugurationSection({ inauguration }: InaugurationSectionProps) 
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-800/80">
+              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-800/80 dark:text-gold">
                 {eyebrow}
               </span>
             </motion.div>

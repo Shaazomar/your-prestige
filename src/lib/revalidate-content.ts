@@ -1,4 +1,5 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/catalog-cache";
 import { resolveCategory } from "@/lib/products";
 
 /**
@@ -18,11 +19,22 @@ import { resolveCategory } from "@/lib/products";
 
 function safeRevalidate(path: string) {
   try {
+    // The cached database reads behind the page, then the page itself.
+    revalidateTag(CATALOG_TAG);
     revalidatePath(path);
   } catch (err) {
     // Not fatal: the write is already committed and the page will refresh when
     // its own `revalidate` window elapses.
     console.error(`revalidatePath("${path}") failed:`, err);
+  }
+}
+
+/** The navigation (brand list, which links exist) is cached under its own tags. */
+function safeRevalidateTag(tag: string) {
+  try {
+    revalidateTag(tag);
+  } catch (err) {
+    console.error(`revalidateTag("${tag}") failed:`, err);
   }
 }
 
@@ -71,6 +83,7 @@ export function revalidateProduct(product: ProductRevalidationTarget) {
 }
 
 export function revalidateBrand(slug: string) {
+  safeRevalidateTag("brands");
   safeRevalidate(`/brands/${slug}`);
   safeRevalidate("/brands");
   // The mega-menu and footer read the brand list, and both are rendered in the
@@ -94,8 +107,21 @@ export function revalidateCategory(slug: string, sectionSlug?: string | null) {
 export function revalidateCollection(slug: string) {
   safeRevalidate(`/collections/${slug}`);
   safeRevalidate("/collections");
+  safeRevalidateTag("storefront");
+}
+
+export function revalidateTestimonials() {
+  safeRevalidateTag("storefront");
+  safeRevalidate("/testimonials");
+  safeRevalidate("/");
 }
 
 export function revalidateHomepage() {
   safeRevalidate("/");
+}
+
+export function revalidateProjects() {
+  safeRevalidateTag("storefront");
+  safeRevalidate("/portfolio");
+  safeRevalidate("/projects");
 }

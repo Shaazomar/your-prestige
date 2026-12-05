@@ -19,7 +19,7 @@ export function BrandShowcase({ data }: { data: StorefrontData }) {
   const [lead, ...others] = data.brands;
 
   return (
-    <section className="overflow-hidden bg-[#141412] py-20 text-white lg:py-28">
+    <section className="overflow-hidden bg-night py-20 text-white lg:py-28">
       <Container size="wide">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
@@ -34,7 +34,7 @@ export function BrandShowcase({ data }: { data: StorefrontData }) {
               </p>
               <Link
                 href="/brands"
-                className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-text transition-colors hover:bg-gold"
+                className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-on-gold transition-colors hover:bg-gold"
               >
                 All brands <ArrowRight className="h-4 w-4" />
               </Link>
@@ -86,7 +86,7 @@ function BrandTile({
     <Reveal delay={delay} className={className}>
       <Link
         href={brand.href}
-        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#1f1f1c] ring-1 ring-white/5 transition-all duration-500 hover:ring-white/20"
+        className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white/5 ring-1 ring-white/5 transition-all duration-500 hover:ring-white/20"
       >
         <div className={cn("grid gap-px bg-white/5", large ? "min-h-[18rem] flex-1 grid-cols-3 grid-rows-2" : "aspect-[4/3] grid-cols-1")}>
           {(large ? imgs.slice(0, 3) : imgs.slice(0, 1)).map((src, i) => (

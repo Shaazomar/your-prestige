@@ -153,7 +153,7 @@ export function BrandForm({ brand, onSuccess }: { brand: BrandRow | null; onSucc
 
       <section className="space-y-5 border-t border-white/8 pt-6">
         <p className="text-eyebrow text-gold">Media</p>
-        <ImageUploadField scope="brands" ownerId={brand?.id ?? null} label="Logo" value={values.logo || null} onChange={(url) => setValues((v) => ({ ...v, logo: url ?? "" }))} aspect="aspect-square" />
+        <ImageUploadField scope="brands" ownerId={brand?.id ?? null} label="Logo" hint="Shown in the site menu and on the brand page. Leave empty to show no logo." value={values.logo || null} onChange={(url) => setValues((v) => ({ ...v, logo: url ?? "" }))} aspect="aspect-square" />
         <ImageUploadField scope="brands" ownerId={brand?.id ?? null} label="Desktop Cover Image" value={values.banner || null} onChange={(url) => setValues((v) => ({ ...v, banner: url ?? "" }))} />
         <ImageUploadField scope="brands" ownerId={brand?.id ?? null}
           label="Mobile Cover Image"

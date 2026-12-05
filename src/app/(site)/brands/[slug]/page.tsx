@@ -159,7 +159,7 @@ export default async function BrandPage({
             </section>
           )}
 
-          <div id="products" className="scroll-mt-28 border-t border-line bg-white pt-10">
+          <div id="products" className="scroll-mt-28 border-t border-line bg-surface pt-10">
             <Container size="wide">
               <h2 className="text-h3 mb-4 text-text">All {brand.name} products</h2>
               {collections.length > 1 && (

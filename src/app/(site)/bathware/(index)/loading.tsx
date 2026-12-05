@@ -15,7 +15,7 @@ import { SkeletonProductGrid } from "@/components/ui/Skeleton";
 
 export default function BathwareLoading() {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-surface min-h-screen">
       <div className="bg-secondary py-20 border-b border-line">
         <Container size="wide" className="space-y-4">
           <div className="h-3 w-24 bg-stone-200/70 rounded-full animate-pulse" />

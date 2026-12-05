@@ -39,7 +39,7 @@ export default function ProductError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-gold hover:text-black transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 rounded-xl bg-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-surface hover:bg-gold hover:text-black transition-colors shadow-sm"
           >
             <RefreshCw className="h-4 w-4" />
             <span>Try Again</span>

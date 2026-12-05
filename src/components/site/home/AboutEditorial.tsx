@@ -42,7 +42,7 @@ export function AboutEditorial({ data }: { data: HomepageHeroInput }) {
   };
 
   return (
-    <section className="bg-ivory py-28 md:py-40">
+    <section className="bg-surface py-28 md:py-40">
       <Container size="wide">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           {/* Imagery — layered editorial composition */}

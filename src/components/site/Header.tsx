@@ -1,5 +1,6 @@
 "use client";
 
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,6 +18,7 @@ import { QuoteModal } from "./QuoteModal";
 import { EnquiryListDrawer } from "./EnquiryListDrawer";
 import { MegaPanel, NAV_ITEMS, type NavKey } from "./nav/MegaPanels";
 import { MobileNav } from "./nav/MobileNav";
+import { ThemeToggle } from "@/theme/ThemeToggle";
 
 export interface HeaderBusiness {
   name: string;
@@ -150,14 +152,14 @@ export function Header({ business, nav }: HeaderProps) {
             active || scrolled ? "border-line shadow-[0_1px_0_rgb(24_24_18/0.04),0_8px_24px_rgb(24_24_18/0.05)]" : "border-line"
           )}
         >
-          <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
+          <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center gap-6 px-5 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:h-[4.25rem] lg:px-12 xl:px-16 2xl:px-20">
             <Link href="/" className="shrink-0" aria-label={`${business.name} — Home`}>
-              <Logo size="sm" tone="dark" hideSub />
+              <Logo size="sm" tone="dark" />
             </Link>
 
-            <nav className="hidden h-full flex-1 items-stretch justify-center lg:flex" aria-label="Primary">
+            <nav className="hidden h-full flex-1 items-stretch justify-center xl:flex" aria-label="Primary">
               <ul className="flex h-full items-stretch gap-1 xl:gap-2">
-                {NAV_ITEMS.map((item) => {
+                {NAV_ITEMS.filter((item) => isLinkVisible(item.href, nav)).map((item) => {
                   const open = active === item.key;
                   const current = isActiveRoute(item.href);
                   const common = cn(
@@ -214,19 +216,20 @@ export function Header({ business, nav }: HeaderProps) {
               </ul>
             </nav>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+            <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden h-10 items-center gap-2 rounded-full border border-line bg-secondary pl-3.5 pr-2 text-[0.8125rem] text-faint transition-colors duration-300 hover:border-line-strong hover:text-muted xl:inline-flex"
+                className="hidden h-10 items-center gap-2 rounded-full border border-line bg-secondary pl-3.5 pr-2 text-[0.8125rem] text-faint transition-colors duration-300 hover:border-line-strong hover:text-muted 2xl:inline-flex"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <span className="w-36 text-left">Search products, codes</span>
                 <kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[0.625rem] text-faint">⌘K</kbd>
               </button>
-              <IconButton label="Search" onClick={() => setSearchOpen(true)} className="xl:hidden">
+              <IconButton label="Search" onClick={() => setSearchOpen(true)} className="2xl:hidden">
                 <Search className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
+              <ThemeToggle className="max-[359px]:w-9" />
               <IconButton label="Saved items" onClick={() => setWishlistOpen(true)} className="hidden sm:grid">
                 <Heart className="h-[1.15rem] w-[1.15rem]" />
               </IconButton>
@@ -248,7 +251,7 @@ export function Header({ business, nav }: HeaderProps) {
               <IconButton
                 label="Open menu"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden"
+                className="xl:hidden"
                 expanded={mobileOpen}
               >
                 <MenuIcon className="h-5 w-5" />
@@ -265,7 +268,7 @@ export function Header({ business, nav }: HeaderProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.3, ease: EASE }}
-                className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_24px_48px_-12px_rgb(24_24_18/0.14)] lg:block"
+                className="absolute inset-x-0 top-full hidden border-b border-line bg-surface shadow-[0_24px_48px_-12px_rgb(24_24_18/0.14)] xl:block"
                 data-lenis-prevent
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -293,7 +296,7 @@ export function Header({ business, nav }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 hidden bg-[#141412]/25 lg:block"
+            className="fixed inset-0 z-40 hidden bg-black/25 xl:block"
             onClick={() => setActive(null)}
             aria-hidden="true"
           />
@@ -356,7 +359,7 @@ function IconButton({
       aria-label={label}
       aria-expanded={expanded}
       className={cn(
-        "relative grid h-10 w-10 place-items-center rounded-full text-text transition-colors duration-300 hover:bg-secondary",
+        "relative grid h-10 w-10 place-items-center rounded-full text-text max-[359px]:w-9 transition-colors duration-300 hover:bg-secondary",
         className
       )}
     >

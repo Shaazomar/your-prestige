@@ -71,7 +71,7 @@ export function ShowroomsExplorer({ showrooms }: { showrooms: ShowroomView[] }) 
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
                 cityFilter === c
-                  ? "border-ink bg-ink text-ivory"
+                  ? "border-ink bg-text text-surface"
                   : "border-ink/12 text-slate-warm hover:border-ink/30 hover:text-ink"
               )}
             >

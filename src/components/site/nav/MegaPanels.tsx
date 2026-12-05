@@ -1,5 +1,6 @@
 "use client";
 
+import { isLinkVisible } from "@/lib/nav-visibility";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarCheck, Download } from "lucide-react";
@@ -49,7 +50,7 @@ export function MegaPanel({ which, nav, onNavigate, onQuote }: PanelProps) {
       {which === "tiles" && <SectionPanel nav={nav} sectionSlug="tiles" />}
       {which === "brands" && <BrandsPanel nav={nav} />}
       {which === "spaces" && <SpacesPanel />}
-      {which === "inspiration" && <InspirationPanel onQuote={onQuote} />}
+      {which === "inspiration" && <InspirationPanel nav={nav} onQuote={onQuote} />}
     </div>
   );
 }
@@ -199,7 +200,7 @@ function SectionPanel({ nav, sectionSlug }: { nav: StorefrontData; sectionSlug: 
         <div className="col-span-2 flex flex-col gap-4">
           <Link
             href="/book-visit"
-            className="group flex flex-1 flex-col justify-between rounded-2xl bg-[#141412] p-5 text-white transition-colors hover:bg-graphite"
+            className="group flex flex-1 flex-col justify-between rounded-2xl bg-night p-5 text-white transition-colors hover:bg-night/85"
           >
             <CalendarCheck className="h-5 w-5 text-gold" aria-hidden="true" />
             <div>
@@ -236,13 +237,16 @@ function BrandsPanel({ nav }: { nav: StorefrontData }) {
             <li key={b.slug}>
               <Link
                 href={b.href}
-                className="group flex items-center gap-4 rounded-2xl border border-line p-3 transition-all duration-300 hover:border-line-strong hover:shadow-depth"
+                className="group flex min-h-[5.5rem] items-center gap-4 rounded-2xl border border-line p-3 transition-all duration-300 hover:border-line-strong hover:shadow-depth"
               >
-                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-stone-100">
-                  {b.images[0] && (
-                    <SafeImage src={b.images[0]} alt="" fill sizes="64px" className="object-cover transition-transform duration-500 group-hover:scale-105" lightSkeleton />
-                  )}
-                </span>
+                {/* The brand's own logo or nothing: never a product photo standing in for it. */}
+                {b.logo && (
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-well ring-1 ring-line">
+                    <span className="absolute inset-2">
+                      <SafeImage src={b.logo} alt="" fill sizes="64px" className="object-contain" lightSkeleton />
+                    </span>
+                  </span>
+                )}
                 <span className="min-w-0">
                   <span className="block text-[1rem] font-semibold tracking-tight text-text">{b.name}</span>
                   <span className="mt-0.5 block truncate text-[0.75rem] text-faint">
@@ -309,13 +313,13 @@ function SpacesPanel() {
 
 /* ——————————————————— Inspiration ——————————————————— */
 
-function InspirationPanel({ onQuote }: { onQuote: () => void }) {
+function InspirationPanel({ nav, onQuote }: { nav: StorefrontData; onQuote: () => void }) {
   return (
     <div className="grid grid-cols-12 gap-10">
       <div className="col-span-4">
         <ColumnTitle>Get inspired</ColumnTitle>
         <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
-          {INSPIRATION_LINKS.map((l) => (
+          {INSPIRATION_LINKS.filter((l) => isLinkVisible(l.href, nav)).map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="group block">
                 <span className="block text-[0.9375rem] font-medium tracking-tight text-text group-hover:underline group-hover:underline-offset-4">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Instrument_Serif } from "next/font/google";
 import { business, siteUrl } from "@/lib/site-config";
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo-config";
+import { themeInitScript } from "@/theme/config";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -64,8 +65,7 @@ export const metadata: Metadata = {
   appleWebApp: { title: "Prestige", capable: true, statusBarStyle: "black-translucent" },
 };
 
-// Prestige 2.0 is a single dark theme, so the browser chrome matches it
-// unconditionally rather than tracking the OS preference.
+// The admin is dark-only; the public site overrides this in its own layout.
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
   colorScheme: "dark",
@@ -80,7 +80,11 @@ export default function RootLayout({
     // Font variables live on <html>: the `--font-sans`/`--font-serif` theme
     // tokens are declared on :root and resolve var(--font-manrope) there, so
     // the next/font variables must exist at that level or the stack is invalid.
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
+    // suppressHydrationWarning: the script below sets data-theme before React loads.
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased">
         {children}
       </body>

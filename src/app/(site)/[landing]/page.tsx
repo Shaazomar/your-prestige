@@ -175,7 +175,7 @@ export default async function LandingPage({
             <RevealStagger className="mt-16 grid gap-10 md:grid-cols-3" stagger={0.1}>
               {page.blocks.map((b, i) => (
                 <RevealItem key={i}>
-                  <div className="h-full rounded-3xl border hairline bg-white/60 p-8">
+                  <div className="h-full rounded-3xl border hairline bg-surface/60 p-8">
                     {b.heading && (
                       <h2 className="text-xl font-semibold tracking-tight">{b.heading}</h2>
                     )}
@@ -202,7 +202,7 @@ export default async function LandingPage({
             <RevealStagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
               {showrooms.map((s) => (
                 <RevealItem key={s.id}>
-                  <div className="flex h-full flex-col rounded-3xl border hairline bg-white p-7">
+                  <div className="flex h-full flex-col rounded-3xl border hairline bg-surface p-7">
                     <h3 className="font-semibold tracking-tight">
                       <Link href={`/showrooms/${s.slug}`} className="hover:underline">{s.name}</Link>
                     </h3>
@@ -297,7 +297,7 @@ export default async function LandingPage({
         </section>
       )}
 
-      <section className="bg-ink py-20 text-ivory md:py-28">
+      <section className="bg-night py-20 text-ivory md:py-28">
         <Container className="text-center">
           <h2 className="text-display-sm">Come and see it at full scale.</h2>
           <p className="mx-auto mt-5 max-w-xl text-ivory/60">

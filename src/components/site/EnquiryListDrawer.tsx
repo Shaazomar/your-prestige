@@ -122,7 +122,7 @@ export function EnquiryListDrawer({ isOpen, onClose, whatsappNumber }: EnquiryLi
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 250 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-[#141413] text-white shadow-2xl border-l border-white/10"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-night text-white shadow-2xl border-l border-white/10"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
@@ -216,7 +216,7 @@ export function EnquiryListDrawer({ isOpen, onClose, whatsappNumber }: EnquiryLi
                           className="bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white/80 focus:border-gold outline-none"
                         >
                           {UNITS.map((u) => (
-                            <option key={u} value={u} className="bg-[#1c1c1b] text-white">
+                            <option key={u} value={u} className="bg-night text-white">
                               {u}
                             </option>
                           ))}
@@ -230,7 +230,7 @@ export function EnquiryListDrawer({ isOpen, onClose, whatsappNumber }: EnquiryLi
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-white/10 p-6 space-y-3 bg-[#171716]">
+              <div className="border-t border-white/10 p-6 space-y-3 bg-night">
                 <div className="flex items-center justify-between text-xs text-white/50">
                   <span>Total Selected Products</span>
                   <span className="font-bold text-white">{items.length} Items</span>

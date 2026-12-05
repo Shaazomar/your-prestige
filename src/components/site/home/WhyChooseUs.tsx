@@ -68,7 +68,7 @@ export function WhyChooseUs() {
             {/* Numbers */}
             <RevealStagger className="grid grid-cols-2 gap-3 md:grid-cols-6 md:grid-rows-[repeat(2,minmax(11rem,auto))] lg:gap-4" stagger={0.06}>
               <RevealItem className="col-span-2 md:col-span-4 md:row-span-2">
-                <div className="relative flex h-full min-h-[20rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#141412] p-7 text-white md:p-9">
+                <div className="relative flex h-full min-h-[20rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night p-7 text-white md:p-9">
                   <SafeImage src="/showrooms/showroom-08.webp" alt="" fill sizes="(max-width:768px) 100vw, 45vw" className="object-cover opacity-55" />
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgb(0_0_0/0.7),transparent_70%)]" />
                   <div className="relative">
@@ -137,7 +137,7 @@ function Stat({
     <div
       className={
         tone === "gold"
-          ? "flex h-full flex-col justify-between rounded-[1.5rem] bg-gold p-6 text-text"
+          ? "flex h-full flex-col justify-between rounded-[1.5rem] bg-gold p-6 text-on-gold"
           : "flex h-full flex-col justify-between rounded-[1.5rem] bg-surface p-6 ring-1 ring-line transition-shadow duration-500 hover:shadow-lift"
       }
     >
@@ -147,7 +147,7 @@ function Stat({
       </p>
       <div className="mt-6">
         <p className="text-[0.9375rem] font-semibold">{label}</p>
-        <p className={tone === "gold" ? "text-[0.8125rem] text-text/70" : "text-[0.8125rem] text-faint"}>{sub}</p>
+        <p className={tone === "gold" ? "text-[0.8125rem] text-on-gold/70" : "text-[0.8125rem] text-faint"}>{sub}</p>
       </div>
     </div>
   );

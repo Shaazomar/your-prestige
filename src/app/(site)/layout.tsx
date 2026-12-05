@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { Viewport } from "next";
+import { THEME_COLORS } from "@/theme/config";
 import { cookies, headers } from "next/headers";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -13,6 +15,14 @@ import { getMaintenanceState, getMaintenanceWhitelist, isValidBypassToken, MAINT
 import { getBusiness } from "@/lib/business";
 import { getStorefront } from "@/lib/storefront";
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
+};
+
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const state = await getMaintenanceState();
 
@@ -26,7 +36,11 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       const isWhitelisted = ip ? whitelist.includes(ip) : false;
 
       if (!isWhitelisted) {
-        return <MaintenancePage message={state.message} countdownUntil={state.countdownUntil} />;
+        return (
+          <div data-site>
+            <MaintenancePage message={state.message} countdownUntil={state.countdownUntil} />
+          </div>
+        );
       }
     }
   }
@@ -34,29 +48,31 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const [business, nav] = await Promise.all([getBusiness(), getStorefront()]);
 
   return (
-    <SmoothScroll>
-      <OrganizationJsonLd />
-      <Analytics />
-      <QuickViewProvider>
-        <Header
-          business={{
-            name: business.name,
-            phone: business.phone,
-            address: business.address,
-            whatsapp: business.whatsapp,
-            instagram: business.instagram,
-            facebook: business.facebook,
-            threads: business.threads,
-          }}
-          nav={nav}
-        />
-        <main>
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
-        <FloatingActions whatsapp={business.whatsapp} phone={business.phone} />
-      </QuickViewProvider>
-    </SmoothScroll>
+    <div data-site>
+      <SmoothScroll>
+        <OrganizationJsonLd />
+        <Analytics />
+        <QuickViewProvider>
+          <Header
+            business={{
+              name: business.name,
+              phone: business.phone,
+              address: business.address,
+              whatsapp: business.whatsapp,
+              instagram: business.instagram,
+              facebook: business.facebook,
+              threads: business.threads,
+            }}
+            nav={nav}
+          />
+          <main>
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+          <FloatingActions whatsapp={business.whatsapp} phone={business.phone} />
+        </QuickViewProvider>
+      </SmoothScroll>
+    </div>
   );
 }
 

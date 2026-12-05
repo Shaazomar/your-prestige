@@ -37,7 +37,7 @@ export default async function FaqsPage() {
         eyebrow="Questions, Answered"
         title="Everything you'd like to know."
       />
-      <section className="bg-ivory py-20 md:py-28">
+      <section className="bg-surface py-20 md:py-28">
         <Container>
           <Reveal>
             <FaqAccordion items={faqs} />

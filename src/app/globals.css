@@ -1,76 +1,12 @@
 @import "tailwindcss";
+@import "../theme/theme.css";
 
-/* ————————————————————————————————————————————
-   PRESTIGE 3.0 — Architectural Surface Design System
-
-   Warm-white, editorial, architectural. The site reads like a
-   material sample board: paper-toned grounds, near-black type,
-   and photography carrying the colour. Gold is a punctuation
-   mark, never a paragraph — active states, CTA detail, links
-   and micro-interactions only.
-
-   Canvas       #FAFAF8  (warm white — page ground)
-   Secondary    #F7F6F2  (warm off-white — alternating bands)
-   Surface      #FFFFFF  (raised cards, panels, nav)
-   Text         #181818  (near-black)
-   Muted        #6E6A63  (warm neutral gray)
-   Accent       #EAB308  (Prestige gold)
-
-   NOTE — this replaces the abandoned "2.0" dark theme. That
-   migration only ever reached the chrome (header, footer, mega
-   menu, search) while ~40 public pages stayed light, which is
-   what produced the black-navbar-on-white-page mismatch. Token
-   *names* are unchanged so both halves resolve to one palette.
-———————————————————————————————————————————— */
+/*
+ * Prestige design system: type, rhythm, motion and utilities.
+ * Colours for both light and dark mode live in src/theme/theme.css.
+ */
 
 @theme {
-  /* ——— Surfaces ——— */
-  --color-canvas: #fafaf8;
-  --color-secondary: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  /* Inverted ground, for the footer and full-bleed editorial bands. */
-  --color-canvas-inverse: #141412;
-
-  /* Hairlines. Warm gray at low alpha — a hard visible border is almost
-     always the wrong answer in this system. */
-  --color-line: rgb(24 24 24 / 0.08);
-  --color-line-strong: rgb(24 24 24 / 0.16);
-
-  /* ——— Text ——— */
-  --color-text: #181818;
-  --color-muted: #6e6a63;
-  --color-faint: #9a958c;
-
-  /* ——— Accent ———
-     The gold has two jobs and they need two values, because one value
-     cannot do both on a warm-white site.
-
-     `--color-gold` is the FILL gold: large areas of colour with near-black
-     type sitting on top (the Get Quote button, selection highlight, a
-     filled chip). Contrast is carried by the dark text against the gold, so
-     a bright, saturated gold is right here.
-
-     `--color-gold-ink` is the INK gold: anything thin on a light ground —
-     focus rings, active underlines, indicator rules, small accent text.
-     The fill gold measures 1.84:1 against the #fafaf8 canvas and 1.92:1
-     against white, so at 2px it is effectively invisible, and WCAG requires
-     3:1 for a non-text indicator. This measures 3.75:1 on canvas and
-     3.92:1 on white while staying unmistakably the same gold.
-
-     Using the fill gold for a hairline is the mistake this split exists to
-     prevent — most visibly the focus ring, whose own comment claimed it was
-     "non-negotiable, for WCAG AA keyboard users" while failing that bar. */
-  --color-gold: #eab308;
-  --color-gold-bright: #fde047;
-  --color-gold-deep: #ca8a04;
-  --color-gold-ink: #9c7c38;
-
-  /* ——— Status (admin surfaces only) ——— */
-  --color-success: #4ade80;
-  --color-error: #f87171;
-  --color-warning: #fbbf24;
-
   /* ——— Typography ——— */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
@@ -108,48 +44,7 @@
   --shadow-gold: 0 8px 28px rgb(234 179 8 / 0.22);
 }
 
-/* ————————————————————————————————————————————
-   COMPATIBILITY LAYER
-
-   The token names the pre-3.0 site was built on. Roughly 1,700 class
-   references still point here: the whole admin CMS, plus every public
-   page written before the design system existed.
-
-   These are no longer a *separate* palette. Each one is now an alias
-   onto the Prestige 3.0 values above, so a page still written in
-   `bg-porcelain text-ink border-stone-200` renders in the same warm
-   system as a page written in `bg-secondary text-text border-line`.
-   That is what makes the site visually consistent without rewriting
-   forty pages by hand.
-
-   Prefer the semantic names (canvas/surface/text/muted/line) in new
-   code — these stay only so the older pages keep working.
-———————————————————————————————————————————— */
-
 @theme {
-  --color-ink: #181818;
-  --color-charcoal: #141412;
-  --color-graphite: #2a2924;
-  --color-slate-warm: #6e6a63;
-  --color-stone-600: #57534b;
-  --color-stone-500: #6e6a63;
-  --color-stone-400: #9a958c;
-  --color-stone-300: #d6d3ca;
-  --color-stone-200: #e7e4dc;
-  --color-stone-100: #f2f0ea;
-  --color-stone-50: #f7f6f2;
-  --color-ivory: #ffffff;
-  --color-porcelain: #f7f6f2;
-  --color-offwhite: #fafaf8;
-  --color-primary-bg: #fafaf8;
-  --color-secondary-bg: #f7f6f2;
-
-  --color-accent: #eab308;
-  --color-accent-hover: #ca8a04;
-  --color-gold-light: #fde047;
-  --color-brand: #eab308;
-  --color-brand-deep: #ca8a04;
-
   --text-heading: clamp(2.25rem, 4vw, 3.25rem);
   --text-subheading: 1.75rem;
   --text-display-lg: clamp(2.25rem, 4.5vw, 3.25rem);
@@ -203,16 +98,16 @@
 @utility text-body-lg {
   font-size: 1.125rem;
   line-height: 1.6;
-  color: #57534b;
+  color: var(--color-stone-600);
 }
 
 /* Older aliases, still referenced across the unmigrated pages. `glass`
    and `glass-strong` above are the ones to reach for in new code. */
 @utility glass-light {
-  background: rgb(255 255 255 / 0.85);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
   backdrop-filter: blur(20px) saturate(1.4);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid #e7e4dc;
+  border: 1px solid var(--color-stone-200);
 }
 
 @utility glass-dark {
@@ -225,7 +120,7 @@
 /* Light hairline. New dark-system code uses `border-line` directly,
    which resolves from --color-line above. */
 @utility hairline {
-  border-color: #e7e4dc;
+  border-color: var(--color-stone-200);
 }
 
 @utility hairline-light {
@@ -254,18 +149,16 @@
   transform-origin: left;
 }
 
-/* ——————————————————— Base ——————————————————— */
-
 html {
   /* Lenis drives scrolling; native smooth-scroll fights it. */
   scroll-behavior: auto;
-  background: #fafaf8;
+  background: var(--color-canvas);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: #fafaf8;
-  color: #181818;
+  background: var(--color-canvas);
+  color: var(--color-text);
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv01";
   -webkit-font-smoothing: antialiased;
@@ -276,22 +169,22 @@ body {
 
 ::selection {
   background: var(--color-gold);
-  color: #181818;
+  color: var(--color-on-gold);
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f0ea;
+  background: var(--color-stone-100);
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d3ca;
+  background: var(--color-stone-300);
   border-radius: 999px;
-  border: 3px solid #f2f0ea;
+  border: 3px solid var(--color-stone-100);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8b4a9;
+  background: var(--color-stone-400);
 }
 
 /* Focus is always visible and always gold — the one place the accent
@@ -306,8 +199,6 @@ body {
 :focus:not(:focus-visible) {
   outline: none;
 }
-
-/* ——————————————————— Typography ——————————————————— */
 
 @utility text-display {
   font-size: var(--text-display);
@@ -355,13 +246,13 @@ body {
   font-size: var(--text-lead);
   line-height: 1.65;
   letter-spacing: -0.005em;
-  color: #6e6a63;
+  color: var(--color-muted);
 }
 
 @utility text-body {
   font-size: 1rem;
   line-height: 1.75;
-  color: #6e6a63;
+  color: var(--color-muted);
 }
 
 /* The small tracked-out label that sits above a heading. */
@@ -371,7 +262,7 @@ body {
   letter-spacing: 0.32em;
   text-transform: uppercase;
   font-weight: 600;
-  color: #6b6b6b;
+  color: var(--color-muted);
 }
 
 /* One heading voice site-wide: Manrope, semibold, tight. Utilities above
@@ -398,8 +289,6 @@ body {
   font-feature-settings: "tnum";
 }
 
-/* ——————————————————— Layout ——————————————————— */
-
 @utility section {
   padding-block: var(--space-section);
 }
@@ -408,26 +297,22 @@ body {
   padding-block: var(--space-section-sm);
 }
 
-/* ——————————————————— Surfaces ——————————————————— */
-
 /* The floating navbar at rest: barely there, lets the hero read through. */
 @utility glass {
-  background: rgb(255 255 255 / 0.62);
+  background: color-mix(in srgb, var(--color-surface) 62%, transparent);
   backdrop-filter: blur(20px) saturate(1.4);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid rgb(24 24 18 / 0.06);
+  border: 1px solid var(--color-line);
 }
 
 /* The same navbar once scrolled, plus sheets and panels that must stay
    legible over arbitrary page content. */
 @utility glass-strong {
-  background: rgb(255 255 255 / 0.9);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
   backdrop-filter: blur(32px) saturate(1.5);
   -webkit-backdrop-filter: blur(32px) saturate(1.5);
-  border: 1px solid rgb(24 24 18 / 0.08);
+  border: 1px solid var(--color-line);
 }
-
-/* ——————————————————— Media ——————————————————— */
 
 /* Every editorial image sits in one of these. The overflow-hidden +
    rounded pairing is repeated often enough to be worth a utility. */
@@ -461,8 +346,6 @@ body {
   position: relative;
   z-index: 2;
 }
-
-/* ——————————————————— Interactions ——————————————————— */
 
 /* Gold underline that wipes in from the left on hover. */
 .link-underline {
@@ -510,8 +393,6 @@ body {
   transform: translateX(4px);
 }
 
-/* ——————————————————— Animation ——————————————————— */
-
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -552,9 +433,9 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    #f0eee8 25%,
-    #e5e2d9 50%,
-    #f0eee8 75%
+    var(--color-stone-100) 25%,
+    var(--color-stone-200) 50%,
+    var(--color-stone-100) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
@@ -563,9 +444,9 @@ body {
 .skeleton-light {
   background: linear-gradient(
     90deg,
-    #f2f0ea 25%,
-    #e7e4dc 50%,
-    #f2f0ea 75%
+    var(--color-stone-100) 25%,
+    var(--color-stone-200) 50%,
+    var(--color-stone-100) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
@@ -578,8 +459,6 @@ body {
     animation: none;
   }
 }
-
-/* ——————————————————— Accessibility ——————————————————— */
 
 .sr-only {
   position: absolute;
@@ -602,4 +481,53 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+/* iOS zooms the page when a focused field is under 16px. Public site, phones only. */
+@media (max-width: 767px) {
+  [data-site] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    font-size: 1rem;
+  }
+  /* Bare fields (newsletter, quantity) still need a finger-sized target. */
+  [data-site] :is(input[type="email"], input[type="number"]) {
+    min-height: 2.5rem;
+  }
+}
+
+
+/* Route entrance (PageTransition). `backwards` leaves no transform behind, which
+   would otherwise trap position:fixed children. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.animate-page-in {
+  animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-in { animation: none; }
+}
+
+/* Cards rise into place as a listing loads or its filters change. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; }
+}
+
+/* Listing header tiles (TilePattern): a quarter turn, then a rest. */
+@keyframes tile-turn {
+  0%, 15% { transform: rotate(0deg); }
+  25%, 40% { transform: rotate(90deg); }
+  50%, 65% { transform: rotate(180deg); }
+  75%, 90% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-tile-turn {
+  animation: tile-turn 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-turn { animation: none; }
 }

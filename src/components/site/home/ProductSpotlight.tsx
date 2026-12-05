@@ -43,7 +43,7 @@ export function ProductSpotlight({ products }: { products: CatalogProduct[] }) {
           {/* Hero product */}
           <Reveal className="lg:col-span-5">
             <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-secondary">
-              <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-white lg:aspect-auto lg:flex-1" aria-label={hero.name}>
+              <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-well lg:aspect-auto lg:flex-1" aria-label={hero.name}>
                 <SafeImage
                   src={hero.lifestyleImage}
                   alt={hero.name}

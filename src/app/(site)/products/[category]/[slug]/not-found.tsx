@@ -25,7 +25,7 @@ export default function ProductNotFound() {
         <div className="pt-4">
           <Link
             href="/products"
-            className="inline-flex items-center gap-3 rounded-2xl bg-text px-8 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-gold hover:text-black transition-all shadow-lift"
+            className="inline-flex items-center gap-3 rounded-2xl bg-text px-8 py-4 text-xs font-bold uppercase tracking-wider text-surface hover:bg-gold hover:text-black transition-all shadow-lift"
           >
             <span>Explore Collection</span>
             <ArrowRight className="h-4 w-4" />

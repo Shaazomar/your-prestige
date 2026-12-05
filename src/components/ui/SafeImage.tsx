@@ -32,10 +32,10 @@ function toneOf(seed: string): number {
 /* Four warm stone washes. Close enough to read as one system, different
    enough that a grid of image-less products doesn't look like a broken page. */
 const PLACEHOLDER_TONES = [
-  "from-[#f4f2ec] to-[#e9e6dd]",
-  "from-[#f2f0e9] to-[#e6e2d7]",
-  "from-[#f5f3ee] to-[#eae7de]",
-  "from-[#f0eee7] to-[#e4e0d5]",
+  "from-stone-100 to-stone-200",
+  "from-stone-100 to-stone-200",
+  "from-stone-100 to-stone-200",
+  "from-stone-100 to-stone-200",
 ];
 
 /**
@@ -76,7 +76,7 @@ export function SafeImage({
         {/* Quiet monogram — brand presence without shouting placeholder. */}
         <svg
           viewBox="0 0 48 48"
-          className="h-8 w-8 text-[#181818]/12"
+          className="h-8 w-8 text-text/12"
           fill="none"
           aria-hidden="true"
         >
@@ -88,7 +88,7 @@ export function SafeImage({
           />
         </svg>
         {placeholderLabel && (
-          <span className="px-3 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-[#181818]/25">
+          <span className="px-3 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-text/25">
             {placeholderLabel}
           </span>
         )}

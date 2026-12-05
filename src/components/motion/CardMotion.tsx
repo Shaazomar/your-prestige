@@ -30,7 +30,7 @@ export function CardMotion({
       }}
       whileTap={{ scale: 0.98 }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-6 shadow-soft transition-all duration-300 hover:border-accent hover:shadow-float will-change-[transform,opacity,filter]",
+        "group relative overflow-hidden rounded-2xl border border-stone-200 bg-surface p-6 shadow-soft transition-all duration-300 hover:border-accent hover:shadow-float will-change-[transform,opacity,filter]",
         className
       )}
     >

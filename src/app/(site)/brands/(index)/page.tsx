@@ -214,7 +214,7 @@ export default async function BrandsPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-text transition-colors hover:bg-gold-bright"
+            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-on-gold transition-colors hover:bg-gold-bright"
           >
             Register your practice <ArrowUpRight className="h-4 w-4" />
           </Link>

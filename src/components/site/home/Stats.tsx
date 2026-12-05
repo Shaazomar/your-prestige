@@ -12,7 +12,7 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className="bg-ink py-24 text-ivory md:py-32">
+    <section className="bg-night py-24 text-ivory md:py-32">
       <Container size="wide">
         <Reveal direction="none">
           <p className="text-eyebrow mb-16 text-center text-gold">Why Prestige</p>
@@ -20,10 +20,10 @@ export function Stats() {
         <RevealStagger className="grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4" stagger={0.12}>
           {stats.map((s) => (
             <RevealItem key={s.label} className="text-center">
-              <p className="text-5xl font-bold tracking-tight md:text-7xl">
+              <p className="text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
                 <Counter value={s.value} suffix={s.suffix} />
               </p>
-              <p className="mt-4 text-sm uppercase tracking-[0.24em] text-ivory/40">
+              <p className="mt-4 text-xs uppercase tracking-[0.16em] sm:text-sm sm:tracking-[0.24em] text-ivory/40">
                 {s.label}
               </p>
             </RevealItem>

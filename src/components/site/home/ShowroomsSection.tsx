@@ -39,7 +39,7 @@ export async function ShowroomsSection() {
           </div>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           <Reveal className="lg:col-span-7">
             <FlagshipCard s={lead} />
           </Reveal>
@@ -55,7 +55,7 @@ export async function ShowroomsSection() {
             <li>
               <Link
                 href="/book-visit"
-                className="group flex items-center justify-between gap-4 rounded-[1.25rem] bg-gold px-6 py-5 text-text transition-colors hover:bg-text hover:text-surface"
+                className="group flex items-center justify-between gap-4 rounded-[1.25rem] bg-gold px-6 py-5 text-on-gold transition-colors hover:bg-text hover:text-surface"
               >
                 <span>
                   <span className="block text-[0.9375rem] font-semibold">Book a guided visit</span>
@@ -73,7 +73,7 @@ export async function ShowroomsSection() {
 
 function FlagshipCard({ s }: { s: ShowroomView }) {
   return (
-    <article className="group relative flex h-full min-h-[34rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#141412] text-white">
+    <article className="group relative flex h-full min-h-[34rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night text-white">
       {s.heroImage && (
         <SafeImage
           src={s.heroImage}
@@ -87,7 +87,7 @@ function FlagshipCard({ s }: { s: ShowroomView }) {
 
       <div className="absolute left-6 top-6 flex gap-2">
         {s.isFlagship && (
-          <span className="rounded-full bg-gold px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text">Flagship</span>
+          <span className="rounded-full bg-gold px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-on-gold">Flagship</span>
         )}
         {s.googleRating && (
           <span className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-[0.75rem] font-semibold text-text">

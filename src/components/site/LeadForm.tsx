@@ -111,7 +111,7 @@ export function LeadForm({
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center rounded-3xl border hairline bg-white p-12 text-center shadow-soft"
+          className="flex flex-col items-center rounded-3xl border hairline bg-surface p-12 text-center shadow-soft"
         >
           <span className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10">
             <CheckCircle2 className="h-8 w-8 text-gold" />

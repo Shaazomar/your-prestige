@@ -29,7 +29,7 @@ export function ApplicationsSection() {
                     <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">{lead.subtitle}</p>
                     <h3 className="mt-1 text-h3 text-white">{lead.title}</h3>
                   </div>
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-text transition-transform duration-500 group-hover:rotate-45">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-surface text-text transition-transform duration-500 group-hover:rotate-45">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

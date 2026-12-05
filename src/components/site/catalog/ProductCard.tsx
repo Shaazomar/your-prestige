@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { Layers, ArrowUpRight, Eye } from "lucide-react";
 import type { CatalogProduct } from "@/lib/catalog";
 import { WishlistButton } from "@/components/site/catalog/WishlistButton";
@@ -55,6 +56,9 @@ export function ProductCard({ product, className, priority = false, showCategory
 
   const href = `/products/${product.category}/${product.slug}`;
   const compared = isComparing(product.slug);
+  // A second view (detail or another room) shown on hover; fetched only then.
+  const altView = [...product.gallery, product.textureImage].find((src) => src && src !== product.lifestyleImage);
+  const [hovered, setHovered] = useState(false);
   const size = product.sizes?.[0];
   // Tile photography is a surface texture and should fill the frame; every
   // other section is shot as a cut-out on white, which cropping slices apart.
@@ -69,7 +73,10 @@ export function ProductCard({ product, className, priority = false, showCategory
     .join(" · ");
 
   return (
-    <article className={cn("group relative flex flex-col", className)}>
+    <article
+      className={cn("group relative flex flex-col", className)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+    >
       <div className={cn("relative overflow-hidden rounded-[1.25rem] ring-1 ring-line transition-shadow duration-500 group-hover:shadow-lift", isSurface ? "bg-stone-100" : "bg-white")}>
         <Link
           href={href}
@@ -79,7 +86,7 @@ export function ProductCard({ product, className, priority = false, showCategory
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <SafeImage
               src={product.lifestyleImage}
-              alt={product.name}
+              alt={`${product.name} by ${product.brand}`}
               fill
               priority={priority}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -87,6 +94,18 @@ export function ProductCard({ product, className, priority = false, showCategory
               className={cn(isSurface ? "object-cover object-center" : "object-contain p-[10%]", "transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]")}
               lightSkeleton
             />
+            {altView && hovered && (
+              <div className={cn("absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100", isSurface ? "bg-stone-100" : "bg-white")}>
+                <SafeImage
+                  src={altView}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className={isSurface ? "object-cover object-center" : "object-contain p-[10%]"}
+                  lightSkeleton
+                />
+              </div>
+            )}
           </div>
         </Link>
 
@@ -125,7 +144,7 @@ export function ProductCard({ product, className, priority = false, showCategory
             className={cn(
               "grid h-9 w-9 place-items-center rounded-full backdrop-blur-sm transition-colors duration-200",
               compared
-                ? "bg-gold text-text"
+                ? "bg-gold text-on-gold"
                 : "bg-canvas/85 text-muted hover:text-text"
             )}
           >
