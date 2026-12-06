@@ -163,7 +163,7 @@ export default async function BrandPage({
             <Container size="wide">
               <h2 className="text-h3 mb-4 text-text">All {brand.name} products</h2>
               {collections.length > 1 && (
-                <ul className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]" aria-label="Collections">
+                <ul className="mb-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]" aria-label="Collections">
                   {collections.map((c) => (
                     <li key={c.name} className="shrink-0">
                       <Link href={`/brands/${brand.slug}?collection=${encodeURIComponent(c.name)}#products`} className={outline}>

@@ -171,7 +171,7 @@ export function Header({ business, nav }: HeaderProps) {
                       aria-hidden="true"
                       className={cn(
                         "absolute inset-x-3 bottom-0 h-[2px] origin-center bg-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] xl:inset-x-4",
-                        open || current ? "scale-x-100" : "scale-x-0"
+                        open ? "scale-x-100" : "scale-x-0"
                       )}
                     />
                   );
