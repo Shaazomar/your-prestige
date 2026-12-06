@@ -11,6 +11,7 @@ import { buildBrandCategoryMetadata } from "@/lib/seo-metadata";
 import { SeoContent } from "@/components/site/SeoContent";
 import { brandCopy } from "@/lib/seo-copy";
 import { getShowrooms } from "@/lib/showrooms";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * A brand's single category — e.g. `/brands/jaquar/faucets` — the narrower
@@ -137,7 +138,7 @@ export default async function BrandCategoryPage({
         description={
           cat.description ??
           (cat.count > 0
-            ? `${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} from ${brand.name}, available to view across our Mangalore (Mangaluru) showrooms.`
+            ? `${approxCount(cat.count)} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} from ${brand.name}, available to view across our Mangalore (Mangaluru) showrooms.`
             : `${brand.name} ${cat.name.toLowerCase()} are being added to the catalogue. Visit a showroom or ask us on WhatsApp for what is available today.`)
         }
         heroVideo={cat.video ?? undefined}

@@ -7,6 +7,7 @@ import { getSectionCategory, getSectionCategoryTree } from "@/lib/brands";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * One tile category across every brand — e.g. `/tiles/gvt` shows Motto,
@@ -89,7 +90,7 @@ export default async function TilesCategoryPage({
         lockedCategory={cat.slug}
         eyebrow="Surface Collection"
         title={cat.name}
-        description={`${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} across every brand we carry.`}
+        description={`${approxCount(cat.count)} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} across every brand we carry.`}
       />
     </main>
   );

@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import type { StorefrontBrand, StorefrontSection } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
-const nf = new Intl.NumberFormat("en-IN");
 
 /**
  * Department opener for `/bathware` and `/tiles`: an editorial headline with
@@ -48,7 +48,7 @@ export function DepartmentHero({
             <p className="text-lead mt-5 max-w-lg">{description}</p>
 
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6">
-              {section && section.count > 0 && <Fact value={nf.format(section.count)} label="Products online" />}
+              {section && section.count > 0 && <Fact value={approxCount(section.count)} label="Products online" />}
               {cats.length > 0 && <Fact value={String(cats.length)} label="Categories" />}
               {brands.length > 0 && <Fact value={String(brands.length)} label={brands.length === 1 ? "Brand" : "Brands"} />}
             </dl>
@@ -109,7 +109,7 @@ export function DepartmentHero({
                 <div className="relative flex w-full items-end justify-between">
                   <div>
                     <p className="text-h4 text-on-gold">{c!.name}</p>
-                    <p className="tabular text-sm text-on-gold/55">{nf.format(c!.count)} products</p>
+                    <p className="tabular text-sm text-on-gold/55">{approxCount(c!.count)} products</p>
                   </div>
                   <ArrowUpRight className="h-5 w-5 text-on-gold/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-on-gold" />
                 </div>
@@ -127,7 +127,7 @@ export function DepartmentHero({
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[0.875rem] font-medium text-on-gold">{c.name}</span>
-                  <span className="tabular block text-[0.75rem] text-on-gold/55">{nf.format(c.count)}</span>
+                  <span className="tabular block text-[0.75rem] text-on-gold/55">{approxCount(c.count)}</span>
                 </span>
               </Link>
             ))}

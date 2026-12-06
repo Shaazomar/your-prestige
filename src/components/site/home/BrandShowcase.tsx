@@ -5,8 +5,8 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import type { StorefrontBrand, StorefrontData } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
-const nf = new Intl.NumberFormat("en-IN");
 
 /**
  * The one dark band in the page body. A sticky statement on the left, and
@@ -109,7 +109,7 @@ function BrandTile({
           <div className="min-w-0">
             <h3 className={cn("font-medium tracking-tight text-white", large ? "text-h3" : "text-xl")}>{brand.name}</h3>
             <p className="mt-1 truncate text-[0.8125rem] text-white/50">
-              {nf.format(brand.count)} products
+              {approxCount(brand.count)} products
               {brand.categories.length > 0 && ` · ${brand.categories.slice(0, large ? 4 : 2).map((c) => c.name).join(", ")}`}
             </p>
           </div>

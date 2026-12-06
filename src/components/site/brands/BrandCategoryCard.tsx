@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/SafeImage";
 import type { BrandCategoryView } from "@/lib/brands";
+import { approxCount } from "@/lib/format-count";
 
 /** Visual "Shop by Category" card — image, name, real count, hover arrow, entire card clickable. */
 export function BrandCategoryCard({
@@ -26,7 +27,7 @@ export function BrandCategoryCard({
           <ArrowUpRight className="h-4 w-4 shrink-0 text-faint group-hover:text-text" />
         </span>
         <span className="mt-3 text-xs text-faint">
-          {category.count} Product{category.count === 1 ? "" : "s"}
+          {approxCount(category.count)} Product{category.count === 1 ? "" : "s"}
         </span>
       </Link>
     );
@@ -50,7 +51,7 @@ export function BrandCategoryCard({
         <h3 className="text-base font-semibold text-ivory md:text-lg">{category.name}</h3>
         <div className="mt-1 flex items-center justify-between">
           <span className="text-xs text-ivory/65">
-            {category.count} Product{category.count === 1 ? "" : "s"}
+            {approxCount(category.count)} Product{category.count === 1 ? "" : "s"}
           </span>
           <ArrowUpRight className="h-4 w-4 text-gold opacity-0 transition-opacity group-hover:opacity-100" />
         </div>

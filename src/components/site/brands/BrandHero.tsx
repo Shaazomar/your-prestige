@@ -6,6 +6,7 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import type { BrandView } from "@/lib/brands";
 import type { CatalogProduct } from "@/lib/catalog";
 import { isAuthorisedBrand } from "@/lib/seo-copy";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * The top of a brand page, in order of preference: the brand's uploaded video,
@@ -91,7 +92,7 @@ function Intro({ brand, dark = false }: { brand: BrandView; dark?: boolean }) {
             dark ? "bg-gold text-on-gold hover:bg-white" : "bg-text text-surface hover:bg-graphite"
           }`}
         >
-          Explore {brand.productCount.toLocaleString("en-IN")} products
+          Explore {approxCount(brand.productCount)} products
           <ArrowDown className="h-4 w-4" />
         </a>
       )}

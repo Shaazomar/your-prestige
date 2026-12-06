@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { cn } from "@/lib/utils";
 import type { CollectionView } from "@/lib/collections";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * The `/collections` grid.
@@ -122,7 +123,7 @@ export function CollectionsGrid({ collections }: { collections: CollectionView[]
                     />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
                       <span className="rounded-full bg-black/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-accent backdrop-blur-md border border-white/10 shadow-xs">
-                        {col.count.toLocaleString("en-IN")} product{col.count === 1 ? "" : "s"}
+                        {approxCount(col.count)} product{col.count === 1 ? "" : "s"}
                       </span>
                     </div>
                   </div>

@@ -8,6 +8,7 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { cn } from "@/lib/utils";
 import { SPACES } from "@/lib/spaces";
 import type { StorefrontData } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
 export type NavKey = "bathware" | "tiles" | "brands" | "spaces" | "collections" | "inspiration" | "offers";
 
@@ -30,8 +31,7 @@ export const INSPIRATION_LINKS = [
   { label: "Catalogues", href: "/catalogue", hint: "Brand PDFs to download" },
 ];
 
-const nf = new Intl.NumberFormat("en-IN");
-export const formatCount = (n: number) => nf.format(n);
+export const formatCount = approxCount;
 
 interface PanelProps {
   which: NavKey;

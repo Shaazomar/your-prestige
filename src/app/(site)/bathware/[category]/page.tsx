@@ -7,6 +7,7 @@ import { getSectionCategory, getSectionCategoryTree } from "@/lib/brands";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { buildCategoryMetadata } from "@/lib/seo-metadata";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * One bathware category across every brand — e.g. `/bathware/faucets` shows
@@ -87,7 +88,7 @@ export default async function BathwareCategoryPage({
         lockedCategory={cat.slug}
         eyebrow="Sanitary Collection"
         title={cat.name}
-        description={`${cat.count} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} across every brand we carry.`}
+        description={`${approxCount(cat.count)} ${cat.name.toLowerCase()} piece${cat.count === 1 ? "" : "s"} across every brand we carry.`}
       />
     </main>
   );
