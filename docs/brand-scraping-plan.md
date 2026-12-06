@@ -75,6 +75,6 @@ Search results and the quick site checks above are not a substitute for confirmi
 ## 6. Open decisions
 
 - Which brands first, and does the owner have a contact at each brand to ask for a product export or image kit? An export is more complete than scraping.
-- Prices: show MRP, "from" prices, or no price? (Brand pages show MRP; the site currently does not display prices.)
+- Prices: show MRP, "from" prices, or no price?
 - Names for the new categories (for example Bathtubs, Whirlpools & Jacuzzi, Spas & Saunas) and whether they sit under Bathware or Wellness.
 - Whether discontinued products should be hidden automatically or reviewed first (recommended: reviewed first).
