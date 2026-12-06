@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MessageSquare, ArrowUpRight } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { getWaGreeting } from "@/lib/whatsapp-message";
 
 interface StickyProductCtaProps {
   name: string;
@@ -46,7 +47,7 @@ export function StickyProductCta({
     ? "#order-actions"
     : buildWhatsAppLink(
         whatsappNumber,
-        `Hello Prestige Tiles,\n\nI am interested in:\n*${name}* (${brand})${skuStr}${sizeStr}\n\nPlease share pricing and availability.`
+        `${getWaGreeting()}\n\nI am interested in:\n*${name}* (${brand})${skuStr}${sizeStr}\n\nPlease share pricing and availability.`
       );
 
   return (

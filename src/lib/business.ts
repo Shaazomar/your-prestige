@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { business as fallback } from "@/lib/site-config";
+import { DEFAULT_WA_GREETING } from "@/lib/whatsapp-message";
 
 export interface BusinessRecord {
   name: string;
@@ -18,13 +19,15 @@ export interface BusinessRecord {
   instagram: string;
   facebook: string;
   threads: string;
+  /** Opening line of WhatsApp enquiry messages (admin → Settings). */
+  whatsappGreeting: string;
 }
 
 const KEYS = [
   "business.name", "business.legalName", "business.tagline", "business.description",
   "business.phone", "business.whatsapp", "business.email", "business.website",
   "business.address", "business.mapUrl", "business.hoursWeekdays", "business.hoursSunday",
-  "social.instagram", "social.facebook", "social.threads",
+  "social.instagram", "social.facebook", "social.threads", "whatsapp.greeting",
 ] as const;
 
 /**
@@ -69,6 +72,7 @@ export const getBusiness = cache(async (): Promise<BusinessRecord> => {
     instagram: str("social.instagram", fallback.social.instagram),
     facebook: str("social.facebook", fallback.social.facebook),
     threads: str("social.threads", fallback.social.threads),
+    whatsappGreeting: str("whatsapp.greeting", DEFAULT_WA_GREETING),
   };
 });
 

@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
  * screen, so this hides itself below `md` there rather than stacking two
  * competing calls to action on top of each other.
  */
-export function FloatingActions({ whatsapp }: { whatsapp: string; phone?: string }) {
+export function FloatingActions({ whatsapp, greeting }: { whatsapp: string; phone?: string; greeting: string }) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
 
   const onProductPage = /^\/products\/[^/]+\/[^/]+$/.test(pathname);
   const href = `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hi Prestige! I'd like to know more about your collections."
+    `${greeting}\n\nI'd like to know more about your collections.`
   )}`;
 
   return (

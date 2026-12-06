@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getBusiness } from "@/lib/business";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
@@ -98,6 +99,7 @@ export default async function ProductPage({
   }
 
   const whatsappNumber = await getWhatsAppOrderingNumber();
+  const { whatsappGreeting } = await getBusiness();
   const orderVariants = await getProductVariants(slug);
   const related = await getRelatedProducts(product, 4);
 
@@ -558,7 +560,7 @@ export default async function ProductPage({
               <div className="flex flex-wrap gap-4 shrink-0">
                 <a
                   href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-                    `Hello Prestige Tiles,\n\nI would like to schedule a consultation/enquiry for *${product.name}* (${product.brand}).`
+                    `${whatsappGreeting}\n\nI would like to schedule a consultation/enquiry for *${product.name}* (${product.brand}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

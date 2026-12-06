@@ -169,7 +169,9 @@ export async function createOrder(rawInput: unknown, siteUrl: string) {
   }
   if (!order) throw new Error("Could not allocate an order reference");
 
+  const greetingRow = await prisma.setting.findUnique({ where: { key: "whatsapp.greeting" } }).catch(() => null);
   const message = buildOrderMessage(lines, {
+    greeting: typeof greetingRow?.value === "string" ? greetingRow.value : undefined,
     orderNumber: order.orderNumber,
     customerName: input.customerName,
     notes: input.notes,

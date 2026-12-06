@@ -122,7 +122,7 @@ export const applicationsData: ApplicationItem[] = [
     slug: "bathroom",
     title: "Bathroom & Wellness Spa",
     description: "Anti-bacterial ceramic tiles and freestanding acrylic soaking tubs.",
-    image: u("photo-1600566753190-17f0baa2a6c3"),
+    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop",
   },
   {
     slug: "bedroom",

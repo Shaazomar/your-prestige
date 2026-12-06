@@ -108,7 +108,8 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
           label="Default Greeting" 
           value={business.whatsappGreeting} 
           onChange={(e) => setBusiness((b) => b && { ...b, whatsappGreeting: e.target.value })} 
-          placeholder="Hello! Welcome to Prestige Tiles."
+          placeholder="Hello Prestige Tiles and Sanitary Ware,"
+          hint="First line of every WhatsApp enquiry and order message sent from the website. Leave empty to use the default."
           disabled={!canEdit}
         />
 
@@ -159,7 +160,7 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
                 {business.whatsappDisplayName || "Prestige Tiles Support"}
               </p>
               <div className="whitespace-pre-line leading-relaxed">
-                {business.whatsappGreeting || "Hello Prestige Tiles,"}
+                {business.whatsappGreeting || "Hello Prestige Tiles and Sanitary Ware,"}
                 {"\n\n"}
                 {business.whatsappDefaultMessage || "I am interested in the following product:"}
                 {"\n\n"}

@@ -2,7 +2,7 @@
 export const SPACES = [
   {
     slug: "bathroom",
-    title: "Bathroom & Spa",
+    title: "Bathroom & Wellness Spa",
     subtitle: "Luxury & comfort",
     image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=900&auto=format&fit=crop",
   },

@@ -8,6 +8,7 @@ import { useLocalCollection, WISHLIST_KEY } from "@/hooks/useLocalCollection";
 import { useProductsBySlug } from "@/hooks/useProductsBySlug";
 import { business } from "@/lib/site-config";
 import { waHref } from "@/lib/business";
+import { getWaGreeting } from "@/lib/whatsapp-message";
 
 
 interface WishlistDrawerProps {
@@ -129,7 +130,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
               <button
                 onClick={() => {
                   onClose();
-                  const message = `Hi! I would like to order/enquire about these items from my wishlist:\n` +
+                  const message = `${getWaGreeting()}\n\nI would like to order/enquire about these items from my wishlist:\n` +
                     wishlistProducts.map((p, i) => `${i + 1}. ${p!.name} (SKU: ${p!.sku || "N/A"})`).join("\n");
                   window.open(waHref(business.whatsapp, message), "_blank");
                 }}

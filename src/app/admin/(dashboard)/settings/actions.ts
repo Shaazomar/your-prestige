@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import type { Prisma } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 
 export interface BusinessSettings {
   name: string;
@@ -98,6 +99,8 @@ export async function saveBusinessSettings(data: BusinessSettings) {
       prisma.setting.upsert({ where: { key: k }, create: { key: k, value: v }, update: { value: v } })
     )
   );
+  // The greeting, number and hours are read by every public page.
+  revalidatePath("/", "layout");
   await logAudit({ action: "settings.business.update", entity: "Setting", newValue: data, meta: { by: session.user.id } });
 }
 
