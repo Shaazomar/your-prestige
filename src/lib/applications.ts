@@ -110,13 +110,13 @@ export const applicationsData: ApplicationItem[] = [
     slug: "living-room",
     title: "Living Room & Foyer",
     description: "Grand format book-matched marble slabs & high-gloss vitrified tiles.",
-    image: u("photo-1600585154340-be6161a56a0c"),
+    image: "/spaces/living-room.webp",
   },
   {
     slug: "kitchen",
     title: "Kitchen & Countertops",
     description: "Stain-proof 12mm ultra-compact quartz slabs for seamless island waterfalls.",
-    image: u("photo-1600210492486-724fe5c67fb0"),
+    image: "/spaces/kitchen.webp",
   },
   {
     slug: "bathroom",
@@ -140,7 +140,7 @@ export const applicationsData: ApplicationItem[] = [
     slug: "commercial",
     title: "Commercial & Malls",
     description: "High-traffic wear-resistant vitrified flooring engineered for heavy footfall.",
-    image: u("photo-1541123437800-1bb1317badc2"),
+    image: "/spaces/commercial.webp",
   },
   {
     slug: "hospitality",
