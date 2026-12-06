@@ -27,6 +27,11 @@ export interface BusinessSettings {
 
   /** GA4 web measurement ID (G-XXXXXXXXXX). Empty = analytics off (or the NEXT_PUBLIC_GA_ID env fallback). */
   ga4MeasurementId: string;
+
+  /** The website's automated chat assistant (the "Chat with us" button). */
+  chatEnabled: boolean;
+  /** Its opening message. Empty = the built-in greeting. */
+  chatGreeting: string;
 }
 
 export interface ThemeSettings {
@@ -50,6 +55,8 @@ const BUSINESS_KEYS = [
   "whatsapp.productButtonEnabled",
   "whatsapp.enquiryListEnabled",
   "analytics.ga4Id",
+  "chat.enabled",
+  "chat.greeting",
 ] as const;
 
 export async function getBusinessSettings(): Promise<BusinessSettings> {
@@ -74,6 +81,8 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
     whatsappProductButtonEnabled: (map["whatsapp.productButtonEnabled"] as boolean) ?? true,
     whatsappEnquiryListEnabled: (map["whatsapp.enquiryListEnabled"] as boolean) ?? true,
     ga4MeasurementId: (map["analytics.ga4Id"] as string) ?? "",
+    chatEnabled: (map["chat.enabled"] as boolean) ?? true,
+    chatGreeting: (map["chat.greeting"] as string) ?? "",
   };
 }
 
@@ -86,6 +95,8 @@ export async function saveBusinessSettings(data: BusinessSettings) {
 
   const mappings: Record<string, Prisma.InputJsonValue> = {
     "analytics.ga4Id": ga4,
+    "chat.enabled": data.chatEnabled,
+    "chat.greeting": (data.chatGreeting ?? "").trim().slice(0, 400),
     "business.name": data.name,
     "business.phone": data.phone,
     "business.email": data.email,

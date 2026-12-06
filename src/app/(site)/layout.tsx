@@ -8,6 +8,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Analytics } from "@/components/site/Analytics";
 import { FloatingActions } from "@/components/site/FloatingActions";
+import { getChatSettings } from "@/lib/chat/settings";
 import { WhatsAppGreetingSync } from "@/components/site/WhatsAppGreetingSync";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 import { MaintenancePage } from "@/components/site/MaintenancePage";
@@ -46,7 +47,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     }
   }
 
-  const [business, nav] = await Promise.all([getBusiness(), getStorefront()]);
+  const [business, nav, chatSettings] = await Promise.all([getBusiness(), getStorefront(), getChatSettings()]);
 
   return (
     <div data-site>
@@ -71,7 +72,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           </main>
           <Footer />
           <WhatsAppGreetingSync greeting={business.whatsappGreeting} />
-          <FloatingActions whatsapp={business.whatsapp} phone={business.phone} greeting={business.whatsappGreeting} />
+          <FloatingActions whatsapp={business.whatsapp} phone={business.phone} greeting={business.whatsappGreeting} chat={chatSettings} />
         </QuickViewProvider>
       </SmoothScroll>
     </div>

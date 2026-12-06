@@ -36,14 +36,14 @@ export async function listConversations(params: ListParams): Promise<ListResult<
   const { skip, take } = safePaging(params.page, params.pageSize);
 
   const rows = await prisma.$queryRaw<Conversation[]>(Prisma.sql`
-    SELECT * FROM "Conversation"
+    SELECT * FROM "WebsiteChatConversation"
     WHERE ${deletedClause} ${searchClause}
     ORDER BY "${Prisma.raw(sortColumn)}" ${orderClause}
     LIMIT ${take} OFFSET ${skip}
   `);
 
   const countResult = await prisma.$queryRaw<{ count: bigint }[]>(Prisma.sql`
-    SELECT COUNT(*) as count FROM "Conversation" WHERE ${deletedClause} ${searchClause}
+    SELECT COUNT(*) as count FROM "WebsiteChatConversation" WHERE ${deletedClause} ${searchClause}
   `);
 
   return { rows: rows.map(summarize), total: Number(countResult[0]?.count ?? 0) };
@@ -74,10 +74,10 @@ export async function extractLeadFromConversation(id: string) {
   const lead = await prisma.lead.create({
     data: {
       type: "CONCIERGE",
-      name: "Concierge Visitor",
+      name: "Chat visitor",
       phone: phoneMatch?.[0]?.trim() ?? "Unknown",
       message: firstMessage,
-      source: "concierge",
+      source: "chat-assistant",
     },
   });
 

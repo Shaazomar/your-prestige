@@ -721,6 +721,10 @@ model Conversation {
 
   @@index([sessionId])
   @@index([deletedAt])
+  // The shared database's "Conversation" table belongs to the ERP's messaging
+  // (different columns entirely). The website assistant's transcripts live in
+  // their own table so neither system can touch the other's rows.
+  @@map("WebsiteChatConversation")
 }
 
 // ————— SEO & Settings —————

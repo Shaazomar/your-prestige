@@ -146,9 +146,26 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
           <AToggle label="Enable Enquiry List Cart" checked={business.whatsappEnquiryListEnabled} onChange={(v) => setBusiness((b) => b && { ...b, whatsappEnquiryListEnabled: v })} />
         </div>
 
+        <div className="space-y-3 border-t border-white/8 pt-5">
+          <p className="text-sm font-medium text-white/70">Chat assistant</p>
+          <AToggle
+            label="Show the chat assistant"
+            checked={business.chatEnabled}
+            onChange={(v) => setBusiness((b) => b && { ...b, chatEnabled: v })}
+          />
+          <ATextArea
+            label="Assistant greeting"
+            value={business.chatGreeting}
+            onChange={(e) => setBusiness((b) => b && { ...b, chatGreeting: e.target.value })}
+            placeholder="Hi! I'm the Prestige assistant. I can help you find tiles and bathware, check showroom timings, or book a visit. What are you looking for?"
+            hint="The first message visitors see when they open the chat. Leave empty to use the default. When the assistant is off, the floating button opens WhatsApp directly."
+            disabled={!canEdit}
+          />
+        </div>
+
         {canEdit && (
           <button type="submit" disabled={savingBusiness} className="w-full rounded-xl bg-gold py-3 text-sm font-semibold text-ivory transition-colors hover:bg-gold-deep disabled:opacity-60">
-            {savingBusiness ? "Saving…" : "Save WhatsApp Settings"}
+            {savingBusiness ? "Saving…" : "Save WhatsApp & Chat Settings"}
           </button>
         )}
       </form>

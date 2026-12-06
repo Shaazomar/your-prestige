@@ -15,7 +15,7 @@ export default async function ConversationsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">AI Conversations</h1>
         <p className="mt-1 text-sm text-white/40">
-          Every concierge chat is logged here — review transcripts and extract leads.
+          Every chat with the website assistant is logged here. Review transcripts and extract leads.
         </p>
       </div>
       <ConversationsManager

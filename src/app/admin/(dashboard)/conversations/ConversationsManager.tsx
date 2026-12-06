@@ -111,7 +111,7 @@ export function ConversationsManager({ permissions }: { permissions: { edit: boo
         onTrashToggle={list.setTrash}
         onDelete={permissions.delete ? (row) => setDeleting(row) : undefined}
         onRestore={permissions.edit ? handleRestore : undefined}
-        emptyMessage={list.trash ? "Trash is empty." : "No concierge conversations yet."}
+        emptyMessage={list.trash ? "Trash is empty." : "No assistant conversations yet."}
         searchPlaceholder="Search transcripts…"
         rowActions={(row) => (
           <button onClick={() => setViewing(row.id)} aria-label="View conversation" className="rounded-lg p-1.5 text-white/40 hover:bg-white/8 hover:text-white">
