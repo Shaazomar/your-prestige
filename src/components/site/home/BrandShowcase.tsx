@@ -10,13 +10,20 @@ import { approxCount } from "@/lib/format-count";
 
 /**
  * The one dark band in the page body. A sticky statement on the left, and
- * the stocked brands on the right as a staggered wall — the largest range
- * leads at double width, the rest step down the page so no two rows line up.
- * Brands with nothing online yet run along the foot as a quiet list.
+ * the top brands on the right as a staggered wall — the largest range leads
+ * at double width, the rest step down the page so no two rows line up.
+ *
+ * Only the largest few are shown, so the band stays the same size as the
+ * catalogue grows; the last cell of the wall links to the full brand list.
  */
+const FEATURED_BRANDS = 5;
+
 export function BrandShowcase({ data }: { data: StorefrontData }) {
   if (data.brands.length === 0) return null;
-  const [lead, ...others] = data.brands;
+  const [lead, ...others] = data.brands.slice(0, FEATURED_BRANDS);
+  const total = data.brands.length + data.otherBrands.length;
+  // "25+" rather than an exact 28 that goes stale as brands are added.
+  const onFloors = total >= 10 ? `${Math.floor(total / 5) * 5}+` : String(total);
 
   return (
     <section className="overflow-hidden bg-night py-20 text-white lg:py-28">
@@ -27,7 +34,7 @@ export function BrandShowcase({ data }: { data: StorefrontData }) {
               <p className="text-eyebrow mb-5 text-gold">Authorised partner</p>
               <h2 className="text-h2 text-white">
                 {data.brands.length} houses online.
-                <span className="serif-accent block text-white/60">{data.brands.length + data.otherBrands.length} on our floors.</span>
+                <span className="serif-accent block text-white/60">{onFloors} on our floors.</span>
               </h2>
               <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-white/60">
                 Browse each brand&rsquo;s full range by category, or see it installed at full scale in our showrooms.
@@ -46,23 +53,25 @@ export function BrandShowcase({ data }: { data: StorefrontData }) {
             {others.map((b, i) => (
               <BrandTile key={b.slug} brand={b} className={cn(i % 3 === 1 && "lg:translate-y-10")} delay={0.06 * (i + 1)} />
             ))}
+            {total > FEATURED_BRANDS && (
+              <Reveal delay={0.06 * (others.length + 1)} className="lg:translate-y-10">
+                <Link
+                  href="/brands"
+                  className="group flex h-full min-h-[14rem] flex-col justify-between rounded-[1.5rem] bg-white/5 p-6 ring-1 ring-white/5 transition-all duration-500 hover:ring-white/20"
+                >
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/40">Explore</p>
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <h3 className="text-xl font-medium tracking-tight text-white">+{total - FEATURED_BRANDS} more brands</h3>
+                      <p className="mt-1 text-[0.8125rem] text-white/50">See every house we carry</p>
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-white/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+                  </div>
+                </Link>
+              </Reveal>
+            )}
           </div>
         </div>
-
-        {data.otherBrands.length > 0 && (
-          <div className="mt-20 border-t border-white/10 pt-8">
-            <p className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/40">Also in our showrooms</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {data.otherBrands.map((b) => (
-                <li key={b.slug}>
-                  <Link href={b.href} className="text-[1.0625rem] tracking-tight text-white/55 transition-colors hover:text-white">
-                    {b.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </Container>
     </section>
   );
