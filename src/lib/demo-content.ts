@@ -118,26 +118,3 @@ export const testimonials = [
 // Product catalog moved to src/lib/catalog.ts — richer model for the
 // luxury catalog experience (collections, sizes[], applications, imagery sets).
 
-
-export const faqs = [
-  {
-    q: "Do you offer home visits and measurements?",
-    a: "Yes. Our design consultants visit your site across Mangaluru and Dakshina Kannada, take precise measurements, and prepare a tailored recommendation with 3D visualisations — completely complimentary for projects above a minimum size.",
-  },
-  {
-    q: "Which brands do you carry?",
-    a: "We are authorised partners for over 40 Indian and international houses including Kajaria, Kohler, Grohe, Jaquar, Duravit, Hansgrohe, RAK Ceramics and more — with exclusive collections you won't find elsewhere in coastal Karnataka.",
-  },
-  {
-    q: "Do you deliver outside Mangaluru?",
-    a: "We deliver across Dakshina Kannada, Udupi, Kasaragod and beyond. For large projects we coordinate logistics, staged deliveries and on-site storage planning.",
-  },
-  {
-    q: "Can architects and builders get trade pricing?",
-    a: "Absolutely. We run a dedicated trade programme with priority sampling, dedicated account managers and project-scale pricing. Book a visit to register your practice.",
-  },
-  {
-    q: "Do you help with installation?",
-    a: "We work with a vetted network of master installers for large-format slabs, book-matching and specialised sanitary fitting, and we supervise critical installations ourselves.",
-  },
-] as const;

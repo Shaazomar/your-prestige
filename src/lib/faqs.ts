@@ -1,35 +1,27 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
-import { faqs as fallbackFaqs } from "@/lib/demo-content";
 
 export interface FaqItem {
-  id?: string;
+  id: string;
   q: string;
   a: string;
   category?: string | null;
 }
 
+/**
+ * Published FAQs from Admin → FAQs, and nothing else: the FAQ page, its
+ * FAQPage schema and the chat assistant all answer from exactly what the
+ * admin keeps. No entries means no FAQs, never built-in copy.
+ */
 export const getPublishedFaqs = cache(async (): Promise<FaqItem[]> => {
   try {
     const rows = await prisma.faq.findMany({
       where: { published: true, deletedAt: null },
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     });
-    if (rows.length > 0) {
-      return rows.map((r) => ({
-        id: r.id,
-        q: r.question,
-        a: r.answer,
-        category: r.category,
-      }));
-    }
-  } catch {
-    // DB fallback
+    return rows.map((r) => ({ id: r.id, q: r.question, a: r.answer, category: r.category }));
+  } catch (err) {
+    console.error("getPublishedFaqs failed:", err);
+    return [];
   }
-
-  return fallbackFaqs.map((f, idx) => ({
-    id: `fb-faq-${idx}`,
-    q: f.q,
-    a: f.a,
-  }));
 });
