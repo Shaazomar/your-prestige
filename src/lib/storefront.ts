@@ -72,7 +72,7 @@ export interface StorefrontData {
   /** Brands with published products, largest range first. */
   brands: StorefrontBrand[];
   /** Brands carried in the showrooms with no products online yet, A–Z. */
-  otherBrands: { slug: string; name: string; href: string }[];
+  otherBrands: { slug: string; name: string; href: string; logo: string | null }[];
   totalProducts: number;
 }
 
@@ -215,7 +215,7 @@ async function loadStorefront(): Promise<StorefrontData> {
 
   const otherBrands = brandsAll
     .filter((b) => b.productCount === 0 && !isTestRow(b.name, b.slug))
-    .map((b) => ({ slug: b.slug, name: b.name, href: `/brands/${b.slug}` }))
+    .map((b) => ({ slug: b.slug, name: b.name, href: `/brands/${b.slug}`, logo: b.logo }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const totalProducts = await prisma.product.count({ where: PUBLIC_PRODUCT_WHERE });
@@ -242,7 +242,7 @@ async function loadStorefront(): Promise<StorefrontData> {
 
 const EMPTY: StorefrontData = { sections: [], brands: [], otherBrands: [], totalProducts: 0, hasCollections: false, hasTestimonials: false, hasProjects: false };
 
-const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v5"], {
+const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v6"], {
   revalidate: 600,
   tags: ["storefront", "products", "brands", "categories"],
 });
