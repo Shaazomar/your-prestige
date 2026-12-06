@@ -241,7 +241,7 @@ function BrandsPanel({ nav }: { nav: StorefrontData }) {
               >
                 {/* The brand's own logo or nothing: never a product photo standing in for it. */}
                 {b.logo && (
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-well ring-1 ring-line">
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-line">
                     <span className="absolute inset-2">
                       <SafeImage src={b.logo} alt="" fill sizes="64px" className="object-contain" lightSkeleton />
                     </span>
