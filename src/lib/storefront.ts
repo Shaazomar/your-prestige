@@ -167,12 +167,22 @@ async function loadStorefront(): Promise<StorefrontData> {
         if (s === "bathware") bath += p._count._all;
         if (s === "tiles") tiles += p._count._all;
       }
-      const rows = await prisma.product.findMany({
-        where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id },
-        include: PRODUCT_INCLUDE,
-        orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
-        take: 8,
-      });
+      // Products chosen in admin lead; the popular ones fill any gap, so a brand
+      // with nothing chosen looks as it did before.
+      const chosen = Array.isArray(b.featuredProductIds) ? b.featuredProductIds.filter((x): x is string => typeof x === "string") : [];
+      const [picked, popular] = await Promise.all([
+        chosen.length
+          ? prisma.product.findMany({ where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id, id: { in: chosen } }, include: PRODUCT_INCLUDE })
+          : Promise.resolve([]),
+        prisma.product.findMany({
+          where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id },
+          include: PRODUCT_INCLUDE,
+          orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
+          take: 8,
+        }),
+      ]);
+      picked.sort((x, y) => chosen.indexOf(x.id) - chosen.indexOf(y.id));
+      const rows = [...picked, ...popular];
       const images = [...new Set(rows.map(imageOf).filter((x): x is string => !!x))].slice(0, 3);
       return {
         slug: b.slug,
@@ -232,7 +242,7 @@ async function loadStorefront(): Promise<StorefrontData> {
 
 const EMPTY: StorefrontData = { sections: [], brands: [], otherBrands: [], totalProducts: 0, hasCollections: false, hasTestimonials: false, hasProjects: false };
 
-const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v4"], {
+const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v5"], {
   revalidate: 600,
   tags: ["storefront", "products", "brands", "categories"],
 });
