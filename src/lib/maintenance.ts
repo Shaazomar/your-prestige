@@ -4,14 +4,21 @@ import { prisma } from "@/lib/prisma";
 export const MAINTENANCE_COOKIE = "prestige_maintenance_bypass";
 
 function bypassToken(): string {
-  return createHmac("sha256", process.env.AUTH_SECRET ?? "dev-secret")
+  const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+  if (!secret && process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET is not set");
+  return createHmac("sha256", secret || "local-development-only-secret")
     .update("maintenance-bypass")
     .digest("hex");
 }
 
 export function isValidBypassToken(value: string | undefined): boolean {
   if (!value) return false;
-  const expected = bypassToken();
+  let expected: string;
+  try {
+    expected = bypassToken();
+  } catch {
+    return false; // no secret configured: nobody gets a bypass
+  }
   const a = Buffer.from(value);
   const b = Buffer.from(expected);
   return a.length === b.length && timingSafeEqual(a, b);
