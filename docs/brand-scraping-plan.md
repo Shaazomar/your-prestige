@@ -1,6 +1,6 @@
 # Brand catalogue import plan
 
-Status: **plan only, no new import has been run.** Last checked: 6 Dec 2026.
+Status: **importer built (section 7); backlog import running as hidden drafts.** Last checked: 6 Dec 2026.
 Permission: the owner has confirmed Prestige has permission to use product data from the brands below. Keep that confirmation (an email or message from each brand is best) alongside this file.
 
 ## 1. Approach
@@ -22,9 +22,10 @@ Permission: the owner has confirmed Prestige has permission to use product data 
 | Jaquar | 4,834 | jaquar.com (sitemap: about 6,760 English URLs) | Top-up needed: about 70 products with article numbers are not in the catalogue yet; others (saunas etc.) to be checked by hand |
 | Artize | 490 | artize.com/in (sitemap-products: 505) | Top-up needed: about 14 missing |
 | Essco | 425 | esscobathware.com (sitemap: about 630) | Check the gap |
-| Motto | 333 | mottogroup.in | Check the gap; the site rejected a plain request, so it needs a closer look |
+| Motto | 333 | mottogroup.in | The site lists about 1,700 tiles across 42 size sections, so about 1,400 are missing. Done through `npm run topup` (see section 7) |
 | Velzone | 53 | velzonegranito.com | Check the gap |
-| Monolith | 4 | none recorded | Needs a source |
+| Monolith | 4 |  a source |
+ https://www.monolithsurfaces.com/ Check this for monolith | Check the gap
 
 ## 3. Brands to add
 
@@ -78,3 +79,15 @@ Search results and the quick site checks above are not a substitute for confirmi
 - Prices: show MRP, "from" prices, or no price?
 - Names for the new categories (for example Bathtubs, Whirlpools & Jacuzzi, Spas & Saunas) and whether they sit under Bathware or Wellness.
 - Whether discontinued products should be hidden automatically or reviewed first (recommended: reviewed first).
+
+## 7. The importer (built 6 Dec 2026)
+
+- **Code:** `src/lib/topup/` (one adapter per site: Jaquar, Artize, Essco, Motto), `scripts/topup.ts`, `src/app/api/cron/topup/route.ts`, `vercel.json`.
+- **Preview (writes nothing):** `npm run topup -- --brand=artize --limit=25`. It writes `topup-review.csv`.
+- **Save drafts:** add `--apply`; use `--limit=all` for the whole backlog. New products are saved **hidden** (status DRAFT, needs review) with their image copied to our S3 storage and a suggested category. Run ids are logged in `topup-created.jsonl` so a run can be undone.
+- **Review:** products appear in the admin as drafts that need review. Check the category, then publish.
+- **Safe to repeat:** a product is new only if its page is not already stored; existing products are never changed. Pages found not to be products, or dead links, are remembered in the `Setting` table (`topup.notproduct.<brand>`).
+- **Schedule:** Vercel calls `/api/cron/topup` daily at 03:00 UTC (`vercel.json`). Each run visits one brand (rotating) and opens at most 40 pages, so a busy month is caught up within days; with nothing new it only reads the site map. For Motto, which has no sitemap, each run starts at a different size section.
+- **Needed on Vercel:** set the environment variable `CRON_SECRET` (any long random string), plus the existing database and AWS variables. Without `CRON_SECRET` the route refuses every request. The function needs a duration of up to 300 seconds, which depends on the Vercel plan.
+- **To change the schedule:** edit `schedule` in `vercel.json` (for example `0 3 1 * *` for the 1st of each month).
+- **Not covered yet:** detecting products a brand has withdrawn, and refreshing prices of existing products. New brands need a new adapter (about an hour each).
