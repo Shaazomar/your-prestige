@@ -24,6 +24,9 @@ export interface BusinessSettings {
   whatsappFloatingButtonEnabled: boolean;
   whatsappProductButtonEnabled: boolean;
   whatsappEnquiryListEnabled: boolean;
+
+  /** GA4 web measurement ID (G-XXXXXXXXXX). Empty = analytics off (or the NEXT_PUBLIC_GA_ID env fallback). */
+  ga4MeasurementId: string;
 }
 
 export interface ThemeSettings {
@@ -46,6 +49,7 @@ const BUSINESS_KEYS = [
   "whatsapp.floatingButtonEnabled",
   "whatsapp.productButtonEnabled",
   "whatsapp.enquiryListEnabled",
+  "analytics.ga4Id",
 ] as const;
 
 export async function getBusinessSettings(): Promise<BusinessSettings> {
@@ -69,13 +73,19 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
     whatsappFloatingButtonEnabled: (map["whatsapp.floatingButtonEnabled"] as boolean) ?? true,
     whatsappProductButtonEnabled: (map["whatsapp.productButtonEnabled"] as boolean) ?? true,
     whatsappEnquiryListEnabled: (map["whatsapp.enquiryListEnabled"] as boolean) ?? true,
+    ga4MeasurementId: (map["analytics.ga4Id"] as string) ?? "",
   };
 }
 
 export async function saveBusinessSettings(data: BusinessSettings) {
   const session = await requirePermission("settings", "settings");
   
+  // A malformed ID would load a broken gtag script on every public page.
+  const ga4 = (data.ga4MeasurementId ?? "").trim().toUpperCase();
+  if (ga4 && !/^G-[A-Z0-9]{6,}$/.test(ga4)) throw new Error("Measurement ID must look like G-XXXXXXXXXX.");
+
   const mappings: Record<string, Prisma.InputJsonValue> = {
+    "analytics.ga4Id": ga4,
     "business.name": data.name,
     "business.phone": data.phone,
     "business.email": data.email,

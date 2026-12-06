@@ -122,6 +122,15 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
           hint="Pre-filled details will be appended below this text"
         />
 
+        <AField
+          label="Google Analytics 4 Measurement ID"
+          value={business.ga4MeasurementId}
+          onChange={(e) => setBusiness((b) => b && { ...b, ga4MeasurementId: e.target.value })}
+          placeholder="G-XXXXXXXXXX"
+          disabled={!canEdit}
+          hint="From GA4 → Admin → Data streams. Leave empty and no tracking script is loaded."
+        />
+
         <AField 
           label="Support Working Hours" 
           value={business.whatsappBusinessHours} 
