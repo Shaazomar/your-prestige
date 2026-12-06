@@ -14,7 +14,12 @@ export async function getGalleryItems(): Promise<DriftWallItem[]> {
   try {
     // 1. Check custom GalleryItem records in CMS
     const cmsItems = await prisma.galleryItem.findMany({
-      where: { deletedAt: null },
+      // Photos in an album follow it: unpublishing or deleting the album in
+      // admin hides them from the site too.
+      where: {
+        deletedAt: null,
+        OR: [{ albumId: null }, { album: { published: true, deletedAt: null } }],
+      },
       orderBy: { sortOrder: "asc" },
       select: {
         url: true,

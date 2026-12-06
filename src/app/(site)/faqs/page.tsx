@@ -7,6 +7,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { siteUrl } from "@/lib/site-config";
 
+// Admin saves refresh this page immediately; this is the fallback.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "FAQs",
   description:

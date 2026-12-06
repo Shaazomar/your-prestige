@@ -1,9 +1,9 @@
 import {
   LayoutDashboard, Home, Package, Tags, Award, Briefcase, Images, Video,
   MessageSquareQuote, PenSquare, HelpCircle, BadgePercent, Users2, CalendarClock,
-  Bot, FolderOpen, Search, ShieldCheck, BarChart3, Settings, Wrench, ScrollText, ClipboardCheck,
+  Bot, FolderOpen, Search, BarChart3, Settings, Wrench, ScrollText, ClipboardCheck,
   Store, FileStack, MapPin, MessageSquarePlus, MessageSquare, Building2,
-  FileSpreadsheet, Warehouse, Star, LineChart, SlidersHorizontal, Layers, Activity, ShoppingBag, PackagePlus,
+  FileSpreadsheet, Warehouse, SlidersHorizontal, Layers, Activity, ShoppingBag, PackagePlus,
 } from "lucide-react";
 
 import type { Module } from "@/lib/permissions";
@@ -19,7 +19,6 @@ export const adminNav = [
     items: [
       { label: "Dashboard", href: "/admin", icon: LayoutDashboard, module: "dashboard" as Module },
       { label: "Analytics", href: "/admin/analytics", icon: BarChart3, module: "analytics" as Module },
-      { label: "Reports", href: "/admin/reports", icon: LineChart, module: "reports" as Module },
     ],
   },
   {
@@ -29,7 +28,6 @@ export const adminNav = [
       { label: "WhatsApp Commerce", href: "/admin/whatsapp", icon: MessageSquare, module: "settings" as Module },
       { label: "Dealers", href: "/admin/dealers", icon: Building2, module: "dealers" as Module },
       { label: "Inventory", href: "/admin/inventory", icon: Warehouse, module: "inventory" as Module },
-      { label: "Reviews", href: "/admin/reviews", icon: Star, module: "reviews" as Module },
     ],
   },
   {
@@ -44,7 +42,6 @@ export const adminNav = [
       { label: "Categories", href: "/admin/content/categories", icon: Tags, module: "categories" as Module },
       { label: "Collections", href: "/admin/content/collections", icon: Layers, module: "collections" as Module },
       { label: "Brands", href: "/admin/content/brands", icon: Award, module: "brands" as Module },
-      { label: "Attributes & Specs", href: "/admin/attributes", icon: SlidersHorizontal, module: "attributes" as Module },
       { label: "Showrooms", href: "/admin/content/showrooms", icon: Store, module: "showrooms" as Module },
       { label: "Homepage", href: "/admin/content/homepage", icon: Home, module: "homepage" as Module },
       { label: "Portfolio", href: "/admin/content/portfolio", icon: Briefcase, module: "portfolio" as Module },
@@ -63,7 +60,7 @@ export const adminNav = [
     items: [
       { label: "Leads", href: "/admin/leads", icon: Users2, module: "leads" as Module },
       { label: "Bookings", href: "/admin/bookings", icon: CalendarClock, module: "bookings" as Module },
-      { label: "AI Conversations", href: "/admin/conversations", icon: Bot, module: "conversations" as Module },
+      { label: "Chat Conversations", href: "/admin/conversations", icon: Bot, module: "conversations" as Module },
       { label: "Google Posts", href: "/admin/content/google-posts", icon: MessageSquarePlus, module: "showrooms" as Module },
     ],
   },
@@ -74,7 +71,6 @@ export const adminNav = [
       { label: "Media Health Check", href: "/admin/media/health", icon: Activity, module: "media" as Module },
       { label: "SEO Engine", href: "/admin/seo", icon: Search, module: "seo" as Module },
       { label: "SEO Audit", href: "/admin/seo/audit", icon: ClipboardCheck, module: "seo" as Module },
-      { label: "Users & Roles", href: "/admin/users", icon: ShieldCheck, module: "users" as Module },
       { label: "Settings", href: "/admin/settings", icon: Settings, module: "settings" as Module },
       { label: "Maintenance", href: "/admin/maintenance", icon: Wrench, module: "maintenance" as Module },
       { label: "Logs", href: "/admin/logs", icon: ScrollText, module: "logs" as Module },

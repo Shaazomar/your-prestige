@@ -49,7 +49,7 @@ const loadKnowledge = unstable_cache(
     };
   },
   ["chat-knowledge-v2"],
-  { revalidate: 600, tags: ["storefront", "brands", "categories", "showrooms", "faqs"] }
+  { revalidate: 600, tags: ["chat-knowledge", "catalog", "storefront", "brands", "categories", "showrooms", "faqs"] }
 );
 
 export function getKnowledge(): Promise<Knowledge> {

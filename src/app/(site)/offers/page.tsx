@@ -7,6 +7,9 @@ import { ArrowUpRight, Award } from "lucide-react";
 import { getActiveOffers } from "@/lib/offers";
 import { siteUrl } from "@/lib/site-config";
 
+// Admin saves refresh this page immediately; this is the fallback.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Offers",
   description:

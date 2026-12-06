@@ -9,6 +9,7 @@ import type { ListParams, ListResult } from "@/hooks/useAdminList";
 import { postSchema, type PostInput } from "./schema";
 import type { Prisma, Post } from "@prisma/client";
 import { safeOrderBy, safePaging } from "@/lib/list-params";
+import { revalidateBlog } from "@/lib/revalidate-content";
 
 export type PostRow = Post & { status: "draft" | "scheduled" | "published" };
 
@@ -83,6 +84,8 @@ export async function createPost(input: PostInput) {
     },
   });
 
+  revalidateBlog();
+
   await logAudit({ action: "post.create", entity: "Post", entityId: post.id, newValue: post });
   return post;
 }
@@ -110,6 +113,8 @@ export async function updatePost(id: string, input: PostInput) {
     },
   });
 
+  revalidateBlog();
+
   await logAudit({ action: "post.update", entity: "Post", entityId: id, oldValue: before, newValue: post });
   return post;
 }
@@ -117,6 +122,7 @@ export async function updatePost(id: string, input: PostInput) {
 export async function softDeletePost(id: string) {
   const session = await requirePermission("blog", "delete");
   const post = await prisma.post.update({ where: { id }, data: { deletedAt: new Date(), deletedById: session.user.id } });
+  revalidateBlog();
   await logAudit({ action: "post.delete", entity: "Post", entityId: id });
   return post;
 }
@@ -124,6 +130,7 @@ export async function softDeletePost(id: string) {
 export async function restorePost(id: string) {
   await requirePermission("blog", "edit");
   const post = await prisma.post.update({ where: { id }, data: { deletedAt: null, deletedById: null } });
+  revalidateBlog();
   await logAudit({ action: "post.restore", entity: "Post", entityId: id });
   return post;
 }
@@ -218,6 +225,8 @@ export async function composeBlogDraft(input: {
   }).catch(() => {
     // A pre-existing Seo row for this path shouldn't lose the draft.
   });
+
+  revalidateBlog();
 
   await logAudit({
     action: "post.compose",

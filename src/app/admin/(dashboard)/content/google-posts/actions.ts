@@ -76,6 +76,7 @@ export async function createGooglePost(input: GooglePostInput) {
     newValue: { title: created.title, type: created.type },
   });
   revalidatePath("/showrooms");
+  revalidatePath("/showrooms/[slug]", "page");
   return created;
 }
 
@@ -95,6 +96,7 @@ export async function updateGooglePost(id: string, input: GooglePostInput) {
     newValue: { title: after.title },
   });
   revalidatePath("/showrooms");
+  revalidatePath("/showrooms/[slug]", "page");
   return after;
 }
 
@@ -106,6 +108,7 @@ export async function softDeleteGooglePost(id: string) {
   });
   await logAudit({ action: "google_post.delete", entity: "GooglePost", entityId: id });
   revalidatePath("/showrooms");
+  revalidatePath("/showrooms/[slug]", "page");
 }
 
 export async function restoreGooglePost(id: string) {
@@ -113,6 +116,7 @@ export async function restoreGooglePost(id: string) {
   await prisma.googlePost.update({ where: { id }, data: { deletedAt: null, deletedById: null } });
   await logAudit({ action: "google_post.restore", entity: "GooglePost", entityId: id });
   revalidatePath("/showrooms");
+  revalidatePath("/showrooms/[slug]", "page");
 }
 
 export async function getShowroomOptions() {

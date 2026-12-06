@@ -123,6 +123,7 @@ export async function getImageReviewStats(): Promise<ImageReviewStats> {
 }
 
 import { Prisma } from "@prisma/client";
+import { revalidateCatalogPages } from "@/lib/revalidate-content";
 
 export async function getImageReviewProducts(params: {
   tab: StatusTab;
@@ -245,6 +246,8 @@ export async function updateProductImageAction(productId: string, imageUrl: stri
     },
   });
 
+  revalidateCatalogPages();
+
   await logAudit({
     action: "product.image_update",
     entity: "Product",
@@ -277,6 +280,8 @@ export async function setProductVisibilityAction(productId: string, status: "ACT
       reviewReason: hasImage ? null : "Missing product photography",
     },
   });
+
+  revalidateCatalogPages();
 
   await logAudit({
     action: "product.visibility_change",
@@ -314,6 +319,7 @@ export async function recoverSingleProductAction(productId: string) {
           reviewReason: null,
         },
       });
+      revalidateCatalogPages();
       return { success: true, recovered: true, source: "sourceImageUrl", url: hosted };
     }
   }
@@ -335,6 +341,7 @@ export async function recoverSingleProductAction(productId: string) {
           reviewReason: null,
         },
       });
+      revalidateCatalogPages();
       return { success: true, recovered: true, source: "existingKey", url };
     }
   }

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { upsertCalendarEvent } from "@/lib/google-calendar";
+import { isSpamLead } from "@/lib/lead-spam";
 
 const leadSchema = z.object({
   type: z.enum(["CONTACT", "QUOTE", "VISIT", "CONCIERGE"]).default("CONTACT"),
@@ -23,6 +24,8 @@ const leadSchema = z.object({
   utmSource: z.string().max(100).optional(),
   utmMedium: z.string().max(100).optional(),
   utmCampaign: z.string().max(100).optional(),
+  /** Honeypot — see lib/lead-spam.ts. */
+  website: z.string().max(200).optional(),
 });
 
 // Naive in-memory rate limit — replace with Upstash/redis in production
@@ -57,7 +60,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { visitDate, email, preferredTime, showroomSlug, type, ...rest } = parsed.data;
+  // Spam gets the same answer as a real enquiry, so the bot learns nothing,
+  // but nothing is stored and no booking or email is created.
+  if (isSpamLead(parsed.data)) {
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
+
+  const data = { ...parsed.data };
+  delete data.website;
+  const { visitDate, email, preferredTime, showroomSlug, type, ...rest } = data;
 
   const lead = await prisma.lead.create({
     data: {

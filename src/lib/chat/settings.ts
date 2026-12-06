@@ -1,8 +1,9 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 
-export const DEFAULT_CHAT_GREETING =
-  "Hi! I'm the Prestige assistant. I can help you find tiles and bathware, check showroom timings, or book a visit. What are you looking for?";
+import { DEFAULT_CHAT_GREETING } from "./defaults";
+
+export { DEFAULT_CHAT_GREETING };
 
 export interface ChatSettings {
   enabled: boolean;

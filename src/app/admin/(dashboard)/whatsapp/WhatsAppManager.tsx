@@ -4,7 +4,7 @@ import { useState } from "react";
 import { saveBusinessSettings, type BusinessSettings } from "@/app/admin/(dashboard)/settings/actions";
 import { MessageSquare, Phone, BarChart2, Eye, Sliders, CheckCircle2, Copy } from "lucide-react";
 import { toast } from "sonner";
-import { generateSingleProductWhatsAppMessage, generateMultiProductWhatsAppMessage } from "@/lib/whatsapp";
+import { generateSingleProductWhatsAppMessage, generateMultiProductWhatsAppMessage, setWaGreeting, DEFAULT_WA_GREETING } from "@/lib/whatsapp-message";
 
 interface AnalyticsData {
   totalClicks: number;
@@ -24,7 +24,9 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
   const [settings, setSettings] = useState<BusinessSettings>(initialSettings);
   const [saving, setSaving] = useState(false);
 
-  // Preview State
+  // Preview State. The generators read the greeting from module state, so
+  // point it at the one being edited before building the samples.
+  setWaGreeting(settings.whatsappGreeting || DEFAULT_WA_GREETING);
   const [previewType, setPreviewType] = useState<"single" | "multi">("single");
   const sampleSingle = generateSingleProductWhatsAppMessage({
     productName: "Calacatta White Marble Slab",
@@ -48,7 +50,7 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
     setSaving(true);
     try {
       await saveBusinessSettings(settings);
-      toast.success("WhatsApp Commerce settings saved successfully! Frontend updated.");
+      toast.success("Saved. The website uses the new number and greeting now.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to save settings");
     } finally {
@@ -67,17 +69,11 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
           <div>
             <h1 className="text-xl font-bold text-white tracking-tight">WhatsApp Commerce Engine</h1>
             <p className="text-xs text-white/50">
-              Manage numbers, floating CTAs, multi-product enquiry lists, and live WhatsApp metrics.
+              The WhatsApp number and greeting the website uses, how its messages read, and enquiry clicks.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 px-3 py-1 text-xs font-semibold text-[#25D366]">
-            <span className="h-2 w-2 rounded-full bg-[#25D366] animate-pulse" />
-            {settings.whatsappEnabled ? "Engine Active" : "Disabled"}
-          </span>
-        </div>
       </div>
 
       {/* Tabs */}
@@ -91,7 +87,7 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
           }`}
         >
           <Sliders className="h-4 w-4" />
-          Number & Toggles
+          Number & Greeting
         </button>
 
         <button
@@ -123,116 +119,42 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
       {activeTab === "settings" && (
         <form onSubmit={handleSave} className="space-y-6">
           <div className="grid gap-6 md:grid-cols-2">
-            {/* Number Settings */}
             <div className="rounded-2xl border border-white/10 bg-[#141413] p-6 space-y-4">
               <h2 className="text-base font-semibold text-white flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold" />
-                Primary WhatsApp Number
+                WhatsApp number
               </h2>
-
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">
-                  WhatsApp Ordering Number
-                </label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">Number with country code</label>
                 <input
                   type="text"
                   value={settings.whatsappNumber}
                   onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                  placeholder="+919876543210"
+                  placeholder="+918182996633"
                   className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white font-mono focus:border-gold outline-none"
                   required
                 />
                 <p className="mt-1 text-[11px] text-white/40">
-                  Changing this number instantly updates all website WhatsApp CTAs across desktop and mobile.
+                  Every WhatsApp button, product enquiry and order on the website opens a chat with this number.
                 </p>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">
-                  Display Name
-                </label>
-                <input
-                  type="text"
-                  value={settings.whatsappDisplayName}
-                  onChange={(e) => setSettings({ ...settings, whatsappDisplayName: e.target.value })}
-                  placeholder="Prestige Tiles & Sanitary Ware"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white focus:border-gold outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">
-                  Business Hours
-                </label>
-                <input
-                  type="text"
-                  value={settings.whatsappBusinessHours}
-                  onChange={(e) => setSettings({ ...settings, whatsappBusinessHours: e.target.value })}
-                  placeholder="Mon-Sat: 9:00 AM - 7:30 PM"
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white focus:border-gold outline-none"
-                />
               </div>
             </div>
 
-            {/* Feature Toggles */}
             <div className="rounded-2xl border border-white/10 bg-[#141413] p-6 space-y-4">
               <h2 className="text-base font-semibold text-white flex items-center gap-2">
-                <Sliders className="h-4 w-4 text-gold" />
-                Feature Activation Toggles
+                <MessageSquare className="h-4 w-4 text-gold" />
+                Message greeting
               </h2>
-
-              <div className="space-y-3">
-                <label className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02] cursor-pointer">
-                  <div>
-                    <span className="text-sm font-semibold text-white block">Enable WhatsApp Commerce</span>
-                    <span className="text-xs text-white/40">Master switch for all WhatsApp features</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.whatsappEnabled}
-                    onChange={(e) => setSettings({ ...settings, whatsappEnabled: e.target.checked })}
-                    className="h-5 w-5 accent-gold"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02] cursor-pointer">
-                  <div>
-                    <span className="text-sm font-semibold text-white block">Floating WhatsApp Button</span>
-                    <span className="text-xs text-white/40">Desktop bottom-right & Mobile sticky CTA</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.whatsappFloatingButtonEnabled}
-                    onChange={(e) => setSettings({ ...settings, whatsappFloatingButtonEnabled: e.target.checked })}
-                    className="h-5 w-5 accent-gold"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02] cursor-pointer">
-                  <div>
-                    <span className="text-sm font-semibold text-white block">Product Page WhatsApp Buttons</span>
-                    <span className="text-xs text-white/40">Order & Enquire on WhatsApp buttons on cards</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.whatsappProductButtonEnabled}
-                    onChange={(e) => setSettings({ ...settings, whatsappProductButtonEnabled: e.target.checked })}
-                    className="h-5 w-5 accent-gold"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02] cursor-pointer">
-                  <div>
-                    <span className="text-sm font-semibold text-white block">Multi-Product Enquiry List</span>
-                    <span className="text-xs text-white/40">Lightweight WhatsApp enquiry cart</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.whatsappEnquiryListEnabled}
-                    onChange={(e) => setSettings({ ...settings, whatsappEnquiryListEnabled: e.target.checked })}
-                    className="h-5 w-5 accent-gold"
-                  />
-                </label>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">First line of every message</label>
+                <textarea
+                  value={settings.whatsappGreeting}
+                  onChange={(e) => setSettings({ ...settings, whatsappGreeting: e.target.value })}
+                  placeholder={DEFAULT_WA_GREETING}
+                  rows={3}
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white focus:border-gold outline-none"
+                />
+                <p className="mt-1 text-[11px] text-white/40">See it in context under Message Preview.</p>
               </div>
             </div>
           </div>
@@ -286,7 +208,7 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
                 PT
               </div>
               <div>
-                <p className="text-sm font-bold text-white">{settings.whatsappDisplayName || "Prestige Tiles Sales"}</p>
+                <p className="text-sm font-bold text-white">Prestige Tiles &amp; Sanitary Ware</p>
                 <p className="text-[10px] text-[#00a884]">{settings.whatsappNumber || "+919876543210"}</p>
               </div>
             </div>

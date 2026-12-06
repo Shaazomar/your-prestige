@@ -7,6 +7,7 @@ import type { ListParams, ListResult } from "@/hooks/useAdminList";
 import { offerSchema, type OfferInput } from "./schema";
 import type { Prisma } from "@prisma/client";
 import { safeOrderBy, safePaging } from "@/lib/list-params";
+import { revalidateOffers } from "@/lib/revalidate-content";
 
 export type OfferRow = Prisma.OfferGetPayload<{
   include: {
@@ -79,6 +80,7 @@ export async function createOffer(input: OfferInput) {
   const session = await requirePermission("offers", "create");
   const data = offerSchema.parse(input);
   const offer = await prisma.offer.create({ data: { ...toData(data), createdById: session.user.id } });
+  revalidateOffers();
   await logAudit({ action: "offer.create", entity: "Offer", entityId: offer.id, newValue: offer });
   return offer;
 }
@@ -88,6 +90,7 @@ export async function updateOffer(id: string, input: OfferInput) {
   const data = offerSchema.parse(input);
   const before = await prisma.offer.findUniqueOrThrow({ where: { id } });
   const offer = await prisma.offer.update({ where: { id }, data: toData(data) });
+  revalidateOffers();
   await logAudit({ action: "offer.update", entity: "Offer", entityId: id, oldValue: before, newValue: offer });
   return offer;
 }
@@ -95,6 +98,7 @@ export async function updateOffer(id: string, input: OfferInput) {
 export async function softDeleteOffer(id: string) {
   const session = await requirePermission("offers", "delete");
   const offer = await prisma.offer.update({ where: { id }, data: { deletedAt: new Date() } });
+  revalidateOffers();
   await logAudit({ action: "offer.delete", entity: "Offer", entityId: id, meta: { by: session.user.id } });
   return offer;
 }
@@ -102,6 +106,7 @@ export async function softDeleteOffer(id: string) {
 export async function restoreOffer(id: string) {
   await requirePermission("offers", "edit");
   const offer = await prisma.offer.update({ where: { id }, data: { deletedAt: null } });
+  revalidateOffers();
   await logAudit({ action: "offer.restore", entity: "Offer", entityId: id });
   return offer;
 }
@@ -131,6 +136,8 @@ export async function duplicateOffer(id: string) {
     },
   });
 
+  revalidateOffers();
+
   await logAudit({ action: "offer.duplicate", entity: "Offer", entityId: duplicated.id, newValue: duplicated });
   return duplicated;
 }
@@ -141,6 +148,7 @@ export async function toggleOfferStatus(id: string, status: "ACTIVE" | "INACTIVE
     where: { id },
     data: { status },
   });
+  revalidateOffers();
   await logAudit({ action: "offer.status_change", entity: "Offer", entityId: id, meta: { status } });
   return offer;
 }

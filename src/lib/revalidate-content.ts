@@ -125,3 +125,40 @@ export function revalidateProjects() {
   safeRevalidate("/portfolio");
   safeRevalidate("/projects");
 }
+
+/** FAQs: the FAQ page, product pages that show FAQs, and the chat assistant's answers. */
+export function revalidateFaqs() {
+  safeRevalidateTag("chat-knowledge");
+  safeRevalidate("/faqs");
+}
+
+/** Offers: the offers page and the homepage teaser. */
+export function revalidateOffers() {
+  safeRevalidate("/offers");
+  safeRevalidate("/");
+}
+
+/** Blog: the index and every article page. */
+export function revalidateBlog(slug?: string | null) {
+  safeRevalidate("/blog");
+  if (slug) safeRevalidate(`/blog/${slug}`);
+  try {
+    revalidatePath("/blog/[slug]", "page");
+  } catch (err) {
+    console.error("revalidatePath(/blog/[slug]) failed:", err);
+  }
+}
+
+/**
+ * Bulk product changes (image review, classification, Excel import) can touch
+ * any listing, so refresh the catalogue cache and every catalogue page.
+ */
+export function revalidateCatalogPages() {
+  safeRevalidateTag("storefront");
+  try {
+    revalidateTag(CATALOG_TAG);
+    revalidatePath("/", "layout");
+  } catch (err) {
+    console.error("revalidateCatalogPages failed:", err);
+  }
+}
