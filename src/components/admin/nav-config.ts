@@ -3,7 +3,7 @@ import {
   MessageSquareQuote, PenSquare, HelpCircle, BadgePercent, Users2, CalendarClock,
   Bot, FolderOpen, Search, ShieldCheck, BarChart3, Settings, Wrench, ScrollText, ClipboardCheck,
   Store, FileStack, MapPin, MessageSquarePlus, MessageSquare, Building2,
-  FileSpreadsheet, Warehouse, Star, LineChart, SlidersHorizontal, Layers, Activity, ShoppingBag,
+  FileSpreadsheet, Warehouse, Star, LineChart, SlidersHorizontal, Layers, Activity, ShoppingBag, PackagePlus,
 } from "lucide-react";
 
 import type { Module } from "@/lib/permissions";
@@ -36,6 +36,7 @@ export const adminNav = [
     section: "Catalog & PIM",
     items: [
       { label: "Products", href: "/admin/content/products", icon: Package, module: "products" as Module },
+      { label: "New Products", href: "/admin/content/new-products", icon: PackagePlus, module: "products" as Module },
       { label: "Image Review", href: "/admin/content/image-review", icon: Images, module: "products" as Module },
       { label: "Classification", href: "/admin/content/classification", icon: SlidersHorizontal, module: "products" as Module },
       { label: "Catalog Imports", href: "/admin/content/catalog-imports", icon: FileStack, module: "catalogImports" as Module },

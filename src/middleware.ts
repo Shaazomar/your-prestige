@@ -40,6 +40,7 @@ const ROUTE_MODULES: ReadonlyArray<readonly [string, Module]> = [
   ["/admin/logs", "logs"],
   ["/admin/content/products", "products"],
   ["/admin/content/classification", "products"],
+  ["/admin/content/new-products", "products"],
   ["/admin/content/catalog-imports", "catalogImports"],
   ["/admin/content/excel-import", "catalogImports"],
   ["/admin/content/categories", "categories"],
