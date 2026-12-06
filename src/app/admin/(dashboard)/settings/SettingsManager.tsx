@@ -100,7 +100,7 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
           label="WhatsApp Display Name" 
           value={business.whatsappDisplayName} 
           onChange={(e) => setBusiness((b) => b && { ...b, whatsappDisplayName: e.target.value })} 
-          placeholder="Prestige Tiles Orders"
+          placeholder="Prestige Tiles & Sanitary Ware"
           disabled={!canEdit}
         />
 
@@ -166,7 +166,7 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
             {/* WhatsApp Chat Bubble Mockup */}
             <div className="bg-[#056162] text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] ml-auto shadow-sm">
               <p className="font-semibold text-[10px] text-emerald-300 mb-1">
-                {business.whatsappDisplayName || "Prestige Tiles Support"}
+                {business.whatsappDisplayName || "Prestige Tiles & Sanitary Ware"}
               </p>
               <div className="whitespace-pre-line leading-relaxed">
                 {business.whatsappGreeting || "Hello Prestige Tiles and Sanitary Ware,"}
@@ -179,7 +179,7 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
                   Size: 800 × 1600 mm{"\n"}
                   Finish: Polished{"\n"}
                   Quantity: 25 Boxes{"\n"}
-                  Product Link: https://prestigetiles.in/products/calacatta-gold
+                  Product Link: https://www.prestigetilessanitary.com/products/calacatta-gold
                 </span>
               </div>
               <p className="text-[9px] text-white/40 text-right mt-1.5 font-mono">11:18 AM ✓✓</p>

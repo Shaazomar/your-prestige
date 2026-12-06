@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const BRAND = {
-  name: "Prestige Tiles & Sanitary",
+  name: "Prestige Tiles & Sanitary Ware",
   tagline: "Designing Spaces, Crafting Elegance",
   markSrc: "/brand/mark.png",
   color: "#FFD900",

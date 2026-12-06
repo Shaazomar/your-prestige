@@ -34,7 +34,7 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
     quantity: "50",
     unit: "Boxes",
     price: 3450,
-    productUrl: "https://yourprestige.in/products/tiles/calacatta-white",
+    productUrl: "https://www.prestigetilessanitary.com/products/tiles/calacatta-white",
   });
 
   const sampleMulti = generateMultiProductWhatsAppMessage([
@@ -155,7 +155,7 @@ export function WhatsAppManager({ initialSettings, analytics }: Props) {
                   type="text"
                   value={settings.whatsappDisplayName}
                   onChange={(e) => setSettings({ ...settings, whatsappDisplayName: e.target.value })}
-                  placeholder="Prestige Tiles Sales Concierge"
+                  placeholder="Prestige Tiles & Sanitary Ware"
                   className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white focus:border-gold outline-none"
                 />
               </div>

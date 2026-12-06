@@ -10,8 +10,8 @@
  */
 
 export const business = {
-  name: "Prestige Tiles & Sanitary",
-  legalName: "Prestige Tiles & Sanitary",
+  name: "Prestige Tiles & Sanitary Ware",
+  legalName: "Prestige Tiles & Sanitary Ware",
   tagline: "Designing Spaces, Crafting Elegance",
   description:
     "Luxury tiles, designer bathrooms and world-class sanitaryware across coastal Karnataka. Five showrooms in Mangaluru, Puttur and Moodbidri — curated for architects, builders and discerning homeowners.",

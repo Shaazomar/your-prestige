@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
+  SITE_SHORT_NAME,
   absoluteUrl,
   crawlDirectivesFor,
 } from "@/lib/seo-config";
@@ -24,7 +25,7 @@ import { CITY, CITY_BOTH, isAuthorisedBrand, listText, snippet } from "@/lib/seo
  */
 
 /**
- * Title parts joined the same way everywhere: topic | qualifier | Prestige.
+ * Title parts joined the same way everywhere: topic | qualifier | Prestige Tiles & Sanitary Ware (or "Prestige" when long).
  *
  * Returned to callers as an *absolute* title. The root layout defines a
  * `%s — Prestige Tiles & Sanitary` template, and letting it wrap a title that
@@ -37,7 +38,14 @@ function title(...parts: (string | null | undefined)[]): string {
     .filter((p): p is string => !!p && p.length > 0);
   // Never "Prestige | Prestige" — drop a qualifier that repeats the site name.
   const deduped = cleaned.filter((p, i) => cleaned.findIndex((q) => q.toLowerCase() === p.toLowerCase()) === i);
-  return [...deduped, SITE_NAME].join(" | ");
+  // Brand last, so a long topic is never cut off in the results. Prefer the
+  // full trading name; if the title runs past ~65 characters, drop qualifiers
+  // (keeping the topic) before falling back to the short brand form.
+  for (let n = deduped.length; n >= 1; n--) {
+    const candidate = `${deduped.slice(0, n).join(" | ")} | ${SITE_NAME}`;
+    if (candidate.length <= 65) return candidate;
+  }
+  return `${deduped[0] ?? ""} | ${SITE_SHORT_NAME}`;
 }
 
 /** Join a clause list into a sentence, dropping anything empty. */

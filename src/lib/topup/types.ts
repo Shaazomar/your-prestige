@@ -1,4 +1,4 @@
-export type BrandKey = "jaquar" | "artize" | "essco" | "motto";
+export type BrandKey = "jaquar" | "artize" | "essco" | "motto" | "kajaria" | "jacuzzi";
 
 export interface ScrapedProduct {
   url: string;

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { approxCount } from "@/lib/format-count";
 
 export const metadata: Metadata = {
-  title: { absolute: "Jaquar, Essco, Artize & Tile Brands in Mangalore | Prestige" },
+  title: { absolute: "Jaquar, Artize & Tile Brands | Prestige Tiles & Sanitary Ware" },
   description:
     "Jaquar (authorised dealer), Artize, Essco and tile brands in Mangalore (Mangaluru). Browse products by brand and visit our showrooms.",
   // Was unset: no canonical at all, on the page every brand and brand ×

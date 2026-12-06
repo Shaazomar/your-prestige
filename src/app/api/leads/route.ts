@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
           preferredTime ? ` around <strong>${preferredTime}</strong>` : ""
         }.</p>
 <p>Our team will confirm your slot by phone or WhatsApp shortly.</p>
-<p>— Prestige Tiles &amp; Sanitary</p>`,
+<p>— Prestige Tiles &amp; Sanitary Ware</p>`,
       }).catch(() => null);
     }
 

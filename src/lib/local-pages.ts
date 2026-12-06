@@ -30,7 +30,7 @@ const page = (p: Input): LocalPage => ({
 export const LOCAL_PAGES: LocalPage[] = [
   page({
     slug: "jaquar-dealer-mangalore",
-    title: "Jaquar Dealer in Mangalore | Authorised | Prestige",
+    title: "Jaquar Dealer in Mangalore | Prestige Tiles & Sanitary Ware",
     heading: "Jaquar authorised dealer in Mangalore.",
     subheading: "Faucets, showers, sanitaryware, lighting, wellness and water heaters.",
     intro:
@@ -63,7 +63,7 @@ export const LOCAL_PAGES: LocalPage[] = [
   }),
   page({
     slug: "tiles-mangalore",
-    title: "Tiles in Mangalore | Tile Showroom | Prestige",
+    title: "Tiles in Mangalore | Prestige Tiles & Sanitary Ware",
     heading: "Tiles in Mangalore, seen at full size.",
     subheading: "Motto, Velzone and Monolith surfaces online, with showrooms to visit.",
     intro:
@@ -93,7 +93,7 @@ export const LOCAL_PAGES: LocalPage[] = [
   }),
   page({
     slug: "sanitaryware-mangalore",
-    title: "Sanitaryware & Bathroom Fittings in Mangalore | Prestige",
+    title: "Sanitaryware in Mangalore | Prestige Tiles & Sanitary Ware",
     heading: "Sanitaryware and bathroom fittings in Mangalore.",
     subheading: "Basins, closets, faucets, showers and accessories in one place.",
     intro:

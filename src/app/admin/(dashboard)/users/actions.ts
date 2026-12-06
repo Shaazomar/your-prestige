@@ -77,7 +77,7 @@ export async function resendInvite(id: string) {
   const acceptUrl = `${process.env.AUTH_URL ?? "http://localhost:3000"}/admin/accept-invite?token=${inviteToken}`;
   await sendEmail({
     to: user.email,
-    subject: "Your Prestige Admin invite",
+    subject: "Prestige Tiles & Sanitary Ware — admin invite",
     html: `<p>Hi ${user.name},</p><p><a href="${acceptUrl}">Accept your invite</a> to set a password.</p>`,
   });
 

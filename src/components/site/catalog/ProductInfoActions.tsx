@@ -134,7 +134,7 @@ export function ProductInfoActions({ product, whatsappNumber, variants = [] }: P
 
   const handleShare = async () => {
     const shareData = {
-      title: `${product.name} — Prestige Tiles`,
+      title: `${product.name} — Prestige Tiles & Sanitary Ware`,
       text: `Discover ${product.name} by ${product.brand} at Prestige Tiles.`,
       url: typeof window !== "undefined" ? window.location.href : "",
     };
