@@ -52,6 +52,16 @@ const loadKnowledge = unstable_cache(
   { revalidate: 600, tags: ["chat-knowledge", "catalog", "storefront", "brands", "categories", "showrooms", "faqs"] }
 );
 
+/** The admin on/off switch, cached with the knowledge (Settings saves refresh both). */
+export const getChatEnabled = unstable_cache(
+  async (): Promise<boolean> => {
+    const row = await prisma.setting.findUnique({ where: { key: "chat.enabled" } }).catch(() => null);
+    return row?.value !== false;
+  },
+  ["chat-enabled-v1"],
+  { revalidate: 600, tags: ["chat-knowledge"] }
+);
+
 export function getKnowledge(): Promise<Knowledge> {
   return loadKnowledge();
 }

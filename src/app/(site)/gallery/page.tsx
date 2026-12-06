@@ -24,6 +24,11 @@ export default async function GalleryPage() {
       />
 
       {/* Full-width CMS-Connected Drift Wall Section on White Background */}
+      {items.length === 0 ? (
+        <section className="bg-surface py-24 text-center">
+          <p className="text-slate-warm">New photos are on their way. Visit a showroom to see our spaces in person.</p>
+        </section>
+      ) : (
       <section className="relative w-full h-[700px] md:h-[820px] bg-surface overflow-hidden py-4">
         <DriftWall
           items={items}
@@ -45,6 +50,7 @@ export default async function GalleryPage() {
           overlayColor="#ffffff"
         />
       </section>
+      )}
     </main>
   );
 }

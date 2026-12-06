@@ -117,8 +117,11 @@ async function answer(raw: string, prev: ChatState | null, kb: Knowledge, tools:
     });
   }
 
-  // A close FAQ match beats a guess from a product word ("free tile samples").
-  if (!intent || intent === "products") {
+  // A close FAQ match beats a guess from a product word ("free tile samples"),
+  // and a question about visits or quotes ("do I need an appointment?") gets
+  // its answer rather than starting a booking.
+  const asking = /\?\s*$|^(do|does|is|are|can|what|why|how|which|when|will|should)\b/.test(message.toLowerCase());
+  if (!intent || intent === "products" || (asking && (intent === "visit" || intent === "quote"))) {
     const faq = matchFaq(text, kb, 0.6);
     if (faq) return reply(state, "faq", [faq.a], { chips: ["Browse products", "Talk to a person"] });
   }
@@ -302,10 +305,15 @@ function price(state: ChatState, ex: Extracted, kb: Knowledge): ChatReply {
   });
 }
 
+/** "25+" rather than an exact 28 that goes stale as brands are added. */
+export function roughCount(n: number): string {
+  return n >= 10 ? `${Math.floor(n / 5) * 5}+` : String(n);
+}
+
 function brands(state: ChatState, kb: Knowledge): ChatReply {
   const online = kb.brands.filter((b) => b.count > 0).slice(0, 8);
   return reply(state, "brands", [
-    `We carry ${kb.brands.length} brands. The biggest ranges online: ${online.map((b) => b.name).join(", ")}.`,
+    `We carry ${roughCount(kb.brands.length)} brands. The biggest ranges online: ${online.map((b) => b.name).join(", ")}.`,
     "Which one would you like to see?",
   ], { chips: online.slice(0, 5).map((b) => b.name), links: [{ label: "All brands", href: "/brands" }] });
 }
@@ -375,8 +383,18 @@ const POLICY_TEXT: Record<string, string> = {
   payment: "The showroom confirms payment options and invoicing when you place your order.",
 };
 
+/** The FAQ that covers each policy topic, found by the topic word in its question. */
+const POLICY_FAQ: Partial<Record<Intent, RegExp>> = {
+  delivery: /deliver/i,
+  installation: /install/i,
+  warranty: /warrant|guarantee/i,
+  returns: /return|exchange|refund/i,
+  payment: /pay|emi|invoice/i,
+};
+
 function policy(intent: Intent, text: string, state: ChatState, kb: Knowledge): ChatReply {
-  const faq = matchFaq(text, kb, 0.34);
+  const topic = POLICY_FAQ[intent];
+  const faq = (topic && kb.faqs.find((f) => topic.test(f.q))) || matchFaq(text, kb, 0.34);
   const body = faq?.a ?? POLICY_TEXT[intent];
   return reply(state, intent, [body, "Want me to connect you with the team for specifics?"], {
     links: [{ label: "Ask on WhatsApp", href: waHref(kb, `I have a question about ${intent}.`), external: true }],

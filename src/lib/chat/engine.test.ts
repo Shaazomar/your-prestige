@@ -228,3 +228,21 @@ test("'call me back' is not a name", async () => {
   assert.equal(replies[0].state.awaiting, "name");
   assert.equal(extract(normalize("I am looking for tiles"), kb).name, undefined);
 });
+
+test("brand count is rounded", async () => {
+  const { roughCount } = await import("./engine");
+  assert.equal(roughCount(28), "25+");
+  assert.equal(roughCount(30), "30+");
+  assert.equal(roughCount(7), "7");
+});
+
+test("policy questions answer from the matching FAQ", async () => {
+  const k = { ...kb, faqs: [...kb.faqs, { q: "Do you deliver outside Mangaluru?", a: "We deliver across Dakshina Kannada." }, { q: "Do I need an appointment to visit?", a: "No, walk in any time." }] };
+  const t = fakeTools();
+  const r = await respond("do you deliver to udupi", null, k, t.tools);
+  assert.match(r.messages[0], /Dakshina Kannada/);
+  const v = await respond("do I need an appointment?", null, k, t.tools);
+  assert.match(v.messages[0], /walk in/);
+  const b = await respond("I want to book a visit", null, k, t.tools);
+  assert.equal(b.state.awaiting, "showroom");
+});
