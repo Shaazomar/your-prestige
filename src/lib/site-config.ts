@@ -106,7 +106,7 @@ export const megaMenu = {
   spaces: [
     { label: "Living Room", href: "/applications/living-room" },
     { label: "Kitchen & Slab", href: "/applications/kitchen" },
-    { label: "Bathroom & Spa", href: "/applications/bathroom" },
+    { label: "Bathroom & Wellness Spa", href: "/applications/bathroom" },
     { label: "Outdoor & Patio", href: "/applications/outdoor" },
     { label: "Commercial", href: "/applications/commercial" },
   ] satisfies NavLink[],
