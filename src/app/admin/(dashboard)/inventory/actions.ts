@@ -20,7 +20,7 @@ function quantity(value: number, field: string): number {
   return value;
 }
 
-export type InventoryRow = Prisma.ProductGetPayload<{
+type InventoryRowRaw = Prisma.ProductGetPayload<{
   include: {
     category: { select: { name: true } };
     brand: { select: { name: true } };
@@ -33,6 +33,8 @@ export type InventoryRow = Prisma.ProductGetPayload<{
     };
   };
 }>;
+
+export type InventoryRow = Omit<InventoryRowRaw, "price" | "mrp"> & { price: number | null; mrp: number | null };
 
 export async function listInventory(params: ListParams): Promise<ListResult<InventoryRow>> {
   await requirePermission("inventory", "view");
@@ -79,7 +81,8 @@ export async function listInventory(params: ListParams): Promise<ListResult<Inve
     prisma.product.count({ where }),
   ]);
 
-  return { rows, total };
+  // Prices are Prisma Decimals, which cannot cross to a Client Component.
+  return { rows: rows.map((r) => ({ ...r, price: r.price == null ? null : Number(r.price), mrp: r.mrp == null ? null : Number(r.mrp) })), total };
 }
 
 export interface InventoryUpdateInput {

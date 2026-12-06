@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
+import { revalidateCatalogPages } from "@/lib/revalidate-content";
 
 export interface ImportRowData {
   sku: string;
@@ -131,6 +132,8 @@ export async function importProductRow(data: ImportRowData) {
       });
     }
   }
+
+  revalidateCatalogPages();
 
   await logAudit({
     action: `product.import_${actionType}`,

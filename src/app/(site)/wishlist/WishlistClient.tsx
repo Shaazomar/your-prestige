@@ -11,6 +11,7 @@ import { useLocalCollection, WISHLIST_KEY } from "@/hooks/useLocalCollection";
 import type { CatalogProduct } from "@/lib/catalog";
 import { business } from "@/lib/site-config";
 import { waHref } from "@/lib/business";
+import { getWaGreeting } from "@/lib/whatsapp-message";
 
 /**
  * The visitor's saved selection.
@@ -69,7 +70,7 @@ export function WishlistClient() {
       if (!res.ok) throw new Error("Could not send your request");
       toast.success("Details saved! Directing you to WhatsApp to place your order...");
       
-      const message = `Hi! I would like to order/enquire about these items from my wishlist:\n` +
+      const message = `${getWaGreeting()}\n\nI would like to order/enquire about these items from my wishlist:\n` +
         products.map((p, i) => `${i + 1}. ${p.name} (SKU: ${p.sku || "N/A"})`).join("\n") +
         (form.message ? `\n\nNotes: ${form.message}` : "");
       

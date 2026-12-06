@@ -42,47 +42,6 @@ export const brands = [
   "Duravit", "Hansgrohe", "Toto", "Astral",
 ] as const;
 
-export const galleryImages = [
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.01.jpeg", alt: "Prestige Gallery 01", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.02 (1).jpeg", alt: "Prestige Gallery 02", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.02 (2).jpeg", alt: "Prestige Gallery 03", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.02.jpeg", alt: "Prestige Gallery 04", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.03 (1).jpeg", alt: "Prestige Gallery 05", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.03 (2).jpeg", alt: "Prestige Gallery 06", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.03 (3).jpeg", alt: "Prestige Gallery 07", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.03.jpeg", alt: "Prestige Gallery 08", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.04 (1).jpeg", alt: "Prestige Gallery 09", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.04 (2).jpeg", alt: "Prestige Gallery 10", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.04 (3).jpeg", alt: "Prestige Gallery 11", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.04.jpeg", alt: "Prestige Gallery 12", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.05 (1).jpeg", alt: "Prestige Gallery 13", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.05 (2).jpeg", alt: "Prestige Gallery 14", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.05.jpeg", alt: "Prestige Gallery 15", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.06 (1).jpeg", alt: "Prestige Gallery 16", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.06 (2).jpeg", alt: "Prestige Gallery 17", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.06 (3).jpeg", alt: "Prestige Gallery 18", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.06.jpeg", alt: "Prestige Gallery 19", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.07 (1).jpeg", alt: "Prestige Gallery 20", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.07 (2).jpeg", alt: "Prestige Gallery 21", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.07 (3).jpeg", alt: "Prestige Gallery 22", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.07.jpeg", alt: "Prestige Gallery 23", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.08 (1).jpeg", alt: "Prestige Gallery 24", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.08 (2).jpeg", alt: "Prestige Gallery 25", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.08.jpeg", alt: "Prestige Gallery 26", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.09 (1).jpeg", alt: "Prestige Gallery 27", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.09 (2).jpeg", alt: "Prestige Gallery 28", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.09 (3).jpeg", alt: "Prestige Gallery 29", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.09.jpeg", alt: "Prestige Gallery 30", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.10 (1).jpeg", alt: "Prestige Gallery 31", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.10 (2).jpeg", alt: "Prestige Gallery 32", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.10 (3).jpeg", alt: "Prestige Gallery 33", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.10.jpeg", alt: "Prestige Gallery 34", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.11 (1).jpeg", alt: "Prestige Gallery 35", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.11 (2).jpeg", alt: "Prestige Gallery 36", tall: true },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.11 (3).jpeg", alt: "Prestige Gallery 37", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.11.jpeg", alt: "Prestige Gallery 38", tall: false },
-  { src: "/gallery/WhatsApp Image 2026-06-05 at 17.35.12.jpeg", alt: "Prestige Gallery 39", tall: true },
-] as const;
 
 export const testimonials = [
   {
@@ -118,26 +77,3 @@ export const testimonials = [
 // Product catalog moved to src/lib/catalog.ts — richer model for the
 // luxury catalog experience (collections, sizes[], applications, imagery sets).
 
-
-export const faqs = [
-  {
-    q: "Do you offer home visits and measurements?",
-    a: "Yes. Our design consultants visit your site across Mangaluru and Dakshina Kannada, take precise measurements, and prepare a tailored recommendation with 3D visualisations — completely complimentary for projects above a minimum size.",
-  },
-  {
-    q: "Which brands do you carry?",
-    a: "We are authorised partners for over 40 Indian and international houses including Kajaria, Kohler, Grohe, Jaquar, Duravit, Hansgrohe, RAK Ceramics and more — with exclusive collections you won't find elsewhere in coastal Karnataka.",
-  },
-  {
-    q: "Do you deliver outside Mangaluru?",
-    a: "We deliver across Dakshina Kannada, Udupi, Kasaragod and beyond. For large projects we coordinate logistics, staged deliveries and on-site storage planning.",
-  },
-  {
-    q: "Can architects and builders get trade pricing?",
-    a: "Absolutely. We run a dedicated trade programme with priority sampling, dedicated account managers and project-scale pricing. Book a visit to register your practice.",
-  },
-  {
-    q: "Do you help with installation?",
-    a: "We work with a vetted network of master installers for large-format slabs, book-matching and specialised sanitary fitting, and we supervise critical installations ourselves.",
-  },
-] as const;

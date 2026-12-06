@@ -29,6 +29,9 @@ export default async function BlogPage() {
       />
       <section className="bg-surface py-20 md:py-28">
         <Container size="wide">
+          {blogPosts.length === 0 && (
+            <p className="text-center text-slate-warm">No articles yet. Check back soon.</p>
+          )}
           <RevealStagger className="grid gap-10 md:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
             {blogPosts.map((post) => (
               <RevealItem key={post.slug}>

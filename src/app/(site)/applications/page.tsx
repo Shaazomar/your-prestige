@@ -10,7 +10,7 @@ import { siteUrl } from "@/lib/site-config";
 
 
 export const metadata: Metadata = {
-  title: "Applications & Environments | Prestige Tiles",
+  title: "Applications & Spaces | Prestige Tiles & Sanitary Ware",
   description: "Browse luxury tile and sanitaryware surfaces categorized across 10 architectural applications.",
   alternates: { canonical: `${siteUrl}/applications` },
 };

@@ -4,8 +4,8 @@ import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Reveal } from "@/components/motion/Reveal";
 import type { StorefrontData, StorefrontCategory } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
-const nf = new Intl.NumberFormat("en-IN");
 
 /**
  * Shop-by-category, composed as an uneven mosaic rather than a row of equal
@@ -32,7 +32,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
           <div className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end">
             {data.totalProducts > 0 && (
               <p className="text-sm text-muted">
-                <span className="tabular block text-3xl font-medium tracking-tight text-text">{nf.format(data.totalProducts)}</span>
+                <span className="tabular block text-3xl font-medium tracking-tight text-text">{approxCount(data.totalProducts)}</span>
                 products online, more in the showroom
               </p>
             )}
@@ -51,7 +51,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">
-                    {nf.format(bath.count)} products · {cats.length} categories
+                    {approxCount(bath.count)} products · {cats.length} categories
                   </p>
                   <h3 className="mt-2 text-h3 text-white">Bathware</h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 max-w-sm p-6 text-white md:p-8">
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/70">
-                    {nf.format(tiles.count)} surfaces
+                    {approxCount(tiles.count)} surfaces
                   </p>
                   <h3 className="mt-2 text-h3 text-white">Tiles &amp; surfaces</h3>
                   <p className="mt-2 text-sm text-white/75">Large-format porcelain, marble looks and textures for every room.</p>
@@ -105,7 +105,7 @@ export function CategoryMosaic({ data }: { data: StorefrontData }) {
                   </div>
                   <div className="border-t border-line px-3 py-2.5">
                     <p className="truncate text-[0.8125rem] font-medium text-text">{c.name}</p>
-                    <p className="tabular text-[0.6875rem] text-faint">{nf.format(c.count)}</p>
+                    <p className="tabular text-[0.6875rem] text-faint">{approxCount(c.count)}</p>
                   </div>
                 </Link>
               </li>
@@ -136,7 +136,7 @@ function ProductCategoryTile({ cat, className, delay }: { cat: StorefrontCategor
         )}
         <div className="relative">
           <h3 className="text-h4 text-on-gold">{cat.name}</h3>
-          <p className="tabular mt-1 text-sm text-on-gold/55">{nf.format(cat.count)} products</p>
+          <p className="tabular mt-1 text-sm text-on-gold/55">{approxCount(cat.count)} products</p>
         </div>
         <span className="relative inline-flex items-center gap-1 text-sm font-medium text-on-gold">
           Shop <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -7,6 +7,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { siteUrl } from "@/lib/site-config";
 
+// Admin saves refresh this page immediately; this is the fallback.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "FAQs",
   description:
@@ -29,10 +32,12 @@ export default async function FaqsPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
       <PageHero
         eyebrow="Questions, Answered"
         title="Everything you'd like to know."
@@ -40,7 +45,11 @@ export default async function FaqsPage() {
       <section className="bg-surface py-20 md:py-28">
         <Container>
           <Reveal>
-            <FaqAccordion items={faqs} />
+            {faqs.length > 0 ? (
+              <FaqAccordion items={faqs} />
+            ) : (
+              <p className="text-center text-slate-warm">No questions have been added yet.</p>
+            )}
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-12 flex flex-col items-center gap-5 text-center">

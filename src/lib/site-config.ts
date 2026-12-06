@@ -10,13 +10,13 @@
  */
 
 export const business = {
-  name: "Prestige Tiles & Sanitary",
-  legalName: "Prestige Tiles & Sanitary",
+  name: "Prestige Tiles & Sanitary Ware",
+  legalName: "Prestige Tiles & Sanitary Ware",
   tagline: "Designing Spaces, Crafting Elegance",
   description:
     "Luxury tiles, designer bathrooms and world-class sanitaryware across coastal Karnataka. Five showrooms in Mangaluru, Puttur and Moodbidri — curated for architects, builders and discerning homeowners.",
   phone: "+91 90089 19195",
-  whatsapp: "919008919195",
+  whatsapp: "918182996633",
   email: "",
   website: "",
   address: {
@@ -106,7 +106,7 @@ export const megaMenu = {
   spaces: [
     { label: "Living Room", href: "/applications/living-room" },
     { label: "Kitchen & Slab", href: "/applications/kitchen" },
-    { label: "Bathroom & Spa", href: "/applications/bathroom" },
+    { label: "Bathroom & Wellness Spa", href: "/applications/bathroom" },
     { label: "Outdoor & Patio", href: "/applications/outdoor" },
     { label: "Commercial", href: "/applications/commercial" },
   ] satisfies NavLink[],

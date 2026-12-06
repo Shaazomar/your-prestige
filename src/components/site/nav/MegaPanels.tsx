@@ -8,6 +8,7 @@ import { SafeImage } from "@/components/ui/SafeImage";
 import { cn } from "@/lib/utils";
 import { SPACES } from "@/lib/spaces";
 import type { StorefrontData } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
 export type NavKey = "bathware" | "tiles" | "brands" | "spaces" | "collections" | "inspiration" | "offers";
 
@@ -30,8 +31,7 @@ export const INSPIRATION_LINKS = [
   { label: "Catalogues", href: "/catalogue", hint: "Brand PDFs to download" },
 ];
 
-const nf = new Intl.NumberFormat("en-IN");
-export const formatCount = (n: number) => nf.format(n);
+export const formatCount = approxCount;
 
 interface PanelProps {
   which: NavKey;
@@ -241,7 +241,7 @@ function BrandsPanel({ nav }: { nav: StorefrontData }) {
               >
                 {/* The brand's own logo or nothing: never a product photo standing in for it. */}
                 {b.logo && (
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-well ring-1 ring-line">
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-line">
                     <span className="absolute inset-2">
                       <SafeImage src={b.logo} alt="" fill sizes="64px" className="object-contain" lightSkeleton />
                     </span>

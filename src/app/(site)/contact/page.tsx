@@ -47,7 +47,7 @@ export default async function ContactPage() {
                       {business.phone}
                     </a>
                     <a
-                      href={waHref(business.whatsapp, "Hi Prestige! I'd like to enquire.")}
+                      href={waHref(business.whatsapp, `${business.whatsappGreeting}\n\nI'd like to enquire.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#25D366]"

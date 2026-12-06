@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Prestige Tiles & Sanitary",
+    name: "Prestige Tiles & Sanitary Ware",
     short_name: "Prestige",
     description: "Designing Spaces, Crafting Elegance — luxury tiles and sanitaryware across coastal Karnataka.",
     start_url: "/",

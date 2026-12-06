@@ -114,7 +114,7 @@ export function AToggle({
       >
         <span
           className={cn(
-            "absolute top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300",
+            "absolute left-0 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300",
             checked ? "translate-x-6" : "translate-x-1"
           )}
         />

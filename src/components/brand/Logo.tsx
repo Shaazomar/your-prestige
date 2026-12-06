@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const BRAND = {
-  name: "Prestige Tiles & Sanitary",
+  name: "Prestige Tiles & Sanitary Ware",
   tagline: "Designing Spaces, Crafting Elegance",
   markSrc: "/brand/mark.png",
   color: "#FFD900",
@@ -60,7 +60,7 @@ export function Logo({ size = "md", tone = "dark", tagline = true, className }: 
           {/* A dotless i with its own square dot, so the dot can be yellow. */}
           <span className="relative">
             ı
-            <span className="absolute left-1/2 top-[0.1em] h-[0.17em] w-[0.18em] -translate-x-1/2 bg-[#FFD900]" />
+            <span className="logo-dot" />
           </span>
           ge
         </span>

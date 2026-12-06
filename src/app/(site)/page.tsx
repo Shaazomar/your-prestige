@@ -39,7 +39,7 @@ export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const showrooms = await getShowrooms();
   const cities = showroomCities(showrooms);
-  // "Prestige Tiles & Sanitary in Mangaluru" only when there's a real
+  // "Prestige Tiles & Sanitary Ware in Mangaluru" only when there's a real
   // Mangaluru-area showroom to say it about — this generator has to work
   // before the database is ever seeded, so it falls back to the
   // location-agnostic default rather than asserting a place with nothing
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const isMangaluruArea = cities.includes("Mangaluru");
 
   const title = isMangaluruArea
-    ? "Prestige | Tiles, Bathware & Sanitaryware in Mangalore"
+    ? "Prestige Tiles & Sanitary Ware | Tiles & Bathware in Mangalore"
     : DEFAULT_TITLE;
   const description = isMangaluruArea
     ? `Premium tiles, surfaces, bathware, sanitaryware, faucets and showers from the world's leading brands — displayed at full scale across our showrooms in ${cities.join(", ").replace("Mangaluru", "Mangalore (Mangaluru)")}.`

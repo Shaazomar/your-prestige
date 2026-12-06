@@ -38,7 +38,7 @@ export async function OrganizationJsonLd() {
     "@id": `${siteUrl}/#organization`,
     name: business.name,
     legalName: business.legalName,
-    alternateName: [...new Set(["Prestige Tiles & Sanitary", "Your Prestige", ...showrooms.map((s) => s.name)])],
+    alternateName: [...new Set(["Prestige Tiles & Sanitary", "Prestige", ...showrooms.map((s) => s.name)])],
     slogan: business.tagline,
     description: business.description,
     url: siteUrl,

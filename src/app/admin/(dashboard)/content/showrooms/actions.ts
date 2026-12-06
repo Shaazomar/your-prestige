@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
@@ -74,6 +74,7 @@ function toData(data: ShowroomInput) {
 /** Public showroom pages are ISR-cached; bust them whenever content changes. */
 function revalidateShowrooms(slug?: string) {
   revalidatePath("/showrooms");
+  revalidateTag("chat-knowledge");
   revalidatePath("/");
   if (slug) revalidatePath(`/showrooms/${slug}`);
 }

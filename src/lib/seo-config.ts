@@ -34,13 +34,17 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 
-export const SITE_NAME = "Prestige";
+/** Short form, used only where the full name would blow a title past ~65 characters. */
+export const SITE_SHORT_NAME = "Prestige";
+
+/** The trading name used everywhere the business names itself. */
+export const SITE_NAME = "Prestige Tiles & Sanitary Ware";
 
 /** Full legal/trading name, for Organization markup and the title template. */
-export const SITE_LEGAL_NAME = "Prestige Tiles & Sanitary";
+export const SITE_LEGAL_NAME = "Prestige Tiles & Sanitary Ware";
 
 export const DEFAULT_TITLE =
-  "Prestige | Premium Tiles, Bathware, Sanitaryware & Home Solutions";
+  "Prestige Tiles & Sanitary Ware | Tiles & Bathware in Mangaluru";
 
 export const DEFAULT_DESCRIPTION =
   "Premium tiles and surfaces, bathware, sanitaryware, faucets, showers and wellness products from the world's leading brands — displayed at full scale across our Mangaluru showrooms.";

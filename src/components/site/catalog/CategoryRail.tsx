@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { SafeImage } from "@/components/ui/SafeImage";
 import type { StorefrontSection } from "@/lib/storefront";
+import { approxCount } from "@/lib/format-count";
 
-const nf = new Intl.NumberFormat("en-IN");
 
 /**
  * Visual category shortcuts above a listing — a horizontal rail of product
@@ -38,7 +38,7 @@ export function CategoryRail({ sections }: { sections: StorefrontSection[] }) {
                 )}
               </span>
               <span className="mt-2.5 text-[0.8125rem] font-medium leading-tight text-text">{c.name}</span>
-              <span className="tabular text-[0.6875rem] text-faint">{nf.format(c.count)}</span>
+              <span className="tabular text-[0.6875rem] text-faint">{approxCount(c.count)}</span>
             </Link>
           </li>
         ))}

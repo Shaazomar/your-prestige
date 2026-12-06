@@ -1,14 +1,14 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
-import { blogPosts as fallbackPosts, type BlogPost } from "@/lib/blog-content";
+import type { BlogPost } from "@/lib/blog-content";
 import type { Post } from "@prisma/client";
 
 /**
  * Public blog, read from the CMS.
  *
- * Same shape as the existing `BlogPost` so the blog pages don't change, and
- * the same fallback discipline as the catalogue: an empty or unreachable
- * database renders the bundled posts rather than an empty page.
+ * Same shape as the existing `BlogPost` so the blog pages don't change. Only
+ * posts published in Admin → Blog are shown: no posts means an empty journal,
+ * never bundled articles the admin cannot remove.
  *
  * The one real translation is `content` (markdown, one column) into
  * `sections` (heading + body pairs, which is what the templates render).
@@ -83,10 +83,10 @@ export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
       orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       take: 200,
     });
-    if (rows.length === 0) return fallbackPosts;
     return rows.map(toBlogPost);
-  } catch {
-    return fallbackPosts;
+  } catch (err) {
+    console.error("getBlogPosts failed:", err);
+    return [];
   }
 });
 
@@ -96,10 +96,10 @@ export const getBlogPost = cache(async (slug: string): Promise<BlogPost | null> 
       where: { slug, published: true, deletedAt: null },
     });
     if (row) return toBlogPost(row);
-  } catch {
-    // fall through
+  } catch (err) {
+    console.error("getBlogPost failed:", err);
   }
-  return fallbackPosts.find((p) => p.slug === slug) ?? null;
+  return null;
 });
 
 export const getRelatedPosts = cache(

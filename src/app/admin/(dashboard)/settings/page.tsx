@@ -15,7 +15,7 @@ export default async function SettingsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="mt-1 text-sm text-white/40">
-          Business details, theme, and integration status.
+          Business details, social links, WhatsApp, analytics and the chat assistant, as shown on the website.
         </p>
       </div>
       <SettingsManager canEdit={can(role, "settings", "settings")} />

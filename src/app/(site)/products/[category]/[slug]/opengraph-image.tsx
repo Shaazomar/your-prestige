@@ -11,7 +11,7 @@ import { getCatalogProduct } from "@/lib/products";
  * doesn't depend on a headless browser at build time.
  */
 
-export const alt = "Prestige Tiles & Sanitary";
+export const alt = "Prestige Tiles & Sanitary Ware";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

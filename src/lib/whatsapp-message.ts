@@ -27,6 +27,20 @@ export function cleanWhatsAppNumber(raw: string): string {
   return raw.replace(/\D/g, "");
 }
 
+/** Opening line of every message we send, unless the admin has set their own. */
+export const DEFAULT_WA_GREETING = "Hello Prestige Tiles and Sanitary Ware,";
+
+// The admin-editable greeting. Set once per page load by <WhatsAppGreetingSync>
+// so the many client-side message builders pick it up without each needing it
+// threaded through as a parameter.
+let activeGreeting = DEFAULT_WA_GREETING;
+export function setWaGreeting(greeting: string | null | undefined) {
+  activeGreeting = greeting?.trim() || DEFAULT_WA_GREETING;
+}
+export function getWaGreeting(): string {
+  return activeGreeting;
+}
+
 /** `https://wa.me/<number>?text=<message>` */
 export function buildWhatsAppLink(whatsappNumber: string, messageText: string): string {
   return `https://wa.me/${cleanWhatsAppNumber(whatsappNumber)}?text=${encodeURIComponent(messageText)}`;
@@ -41,9 +55,9 @@ export function buildWhatsAppLink(whatsappNumber: string, messageText: string): 
  */
 export function buildOrderMessage(
   lines: OrderLine[],
-  opts: { orderNumber?: string; customerName?: string | null; notes?: string | null } = {}
+  opts: { orderNumber?: string; customerName?: string | null; notes?: string | null; greeting?: string } = {}
 ): string {
-  const out: string[] = ["Hello Prestige Tiles,", ""];
+  const out: string[] = [opts.greeting?.trim() || activeGreeting, ""];
 
   out.push(
     opts.orderNumber

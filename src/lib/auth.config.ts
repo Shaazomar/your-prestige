@@ -45,7 +45,13 @@ export const authConfig = {
   pages: { signIn: "/admin/login" },
   providers: [],
   trustHost: true,
-  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "your@prestige-secret-key-fallback",
+  // Signs the admin session cookie. A secret written in the source would let
+  // anyone who reads it forge an admin login, so production has no fallback:
+  // without AUTH_SECRET, admin sign-in fails loudly instead.
+  secret:
+    process.env.AUTH_SECRET ||
+    process.env.NEXTAUTH_SECRET ||
+    (process.env.NODE_ENV === "production" ? undefined : "local-development-only-secret"),
   callbacks: {
     async jwt({ token, user }) {
       if (user) {

@@ -4,113 +4,120 @@ import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import type { Prisma } from "@prisma/client";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { getBusiness } from "@/lib/business";
 
+/**
+ * Everything here is read by the public site (lib/business.ts, the chat
+ * assistant, analytics). Fields that nothing on the site read — a single
+ * "business hours" string, WhatsApp display name / default message / support
+ * hours, four WhatsApp feature toggles and a theme accent colour — were
+ * removed: saving them changed nothing a visitor could see.
+ */
 export interface BusinessSettings {
   name: string;
+  tagline: string;
   phone: string;
   email: string;
   address: string;
   mapUrl: string;
-  hours: string;
-  
-  // WhatsApp Commerce Settings
+  /** Footer and contact pages, e.g. "Monday–Saturday: 9:00 AM – 7:00 PM". */
+  hoursWeekdays: string;
+  hoursSunday: string;
+  instagram: string;
+  facebook: string;
+  threads: string;
+
+  /** WhatsApp number every "WhatsApp" button on the site opens. */
   whatsappNumber: string;
-  whatsappDisplayName: string;
+  /** First line of every WhatsApp message the site pre-fills. */
   whatsappGreeting: string;
-  whatsappDefaultMessage: string;
-  whatsappBusinessHours: string;
-  whatsappEnabled: boolean;
-  whatsappFloatingButtonEnabled: boolean;
-  whatsappProductButtonEnabled: boolean;
-  whatsappEnquiryListEnabled: boolean;
+
+  /** GA4 web measurement ID (G-XXXXXXXXXX). Empty = analytics off (or the NEXT_PUBLIC_GA_ID env fallback). */
+  ga4MeasurementId: string;
+
+  /** The website's automated chat assistant (the "Chat with us" button). */
+  chatEnabled: boolean;
+  /** Its opening message. Empty = the built-in greeting. */
+  chatGreeting: string;
 }
 
-export interface ThemeSettings {
-  accent: string;
-}
-
-const BUSINESS_KEYS = [
-  "business.name",
-  "business.phone",
-  "business.email",
-  "business.address",
-  "business.mapUrl",
-  "business.hours",
-  "whatsapp.number",
-  "whatsapp.displayName",
-  "whatsapp.greeting",
-  "whatsapp.defaultMessage",
-  "whatsapp.businessHours",
-  "whatsapp.enabled",
-  "whatsapp.floatingButtonEnabled",
-  "whatsapp.productButtonEnabled",
-  "whatsapp.enquiryListEnabled",
-] as const;
+const KEYS = {
+  name: "business.name",
+  tagline: "business.tagline",
+  phone: "business.phone",
+  email: "business.email",
+  address: "business.address",
+  mapUrl: "business.mapUrl",
+  hoursWeekdays: "business.hoursWeekdays",
+  hoursSunday: "business.hoursSunday",
+  instagram: "social.instagram",
+  facebook: "social.facebook",
+  threads: "social.threads",
+  whatsappGreeting: "whatsapp.greeting",
+  ga4MeasurementId: "analytics.ga4Id",
+  chatGreeting: "chat.greeting",
+} as const;
 
 export async function getBusinessSettings(): Promise<BusinessSettings> {
   await requirePermission("settings", "view");
-  const rows = await prisma.setting.findMany({ where: { key: { in: [...BUSINESS_KEYS] } } });
+  // Start from what the site actually shows (stored values, else its
+  // built-in defaults), so a blank field never hides a live value.
+  const [live, rows] = await Promise.all([
+    getBusiness(),
+    prisma.setting.findMany({ where: { key: { in: ["whatsapp.number", "analytics.ga4Id", "chat.enabled", "chat.greeting"] } } }),
+  ]);
   const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   return {
-    name: (map["business.name"] as string) ?? "",
-    phone: (map["business.phone"] as string) ?? "",
-    email: (map["business.email"] as string) ?? "",
-    address: (map["business.address"] as string) ?? "",
-    mapUrl: (map["business.mapUrl"] as string) ?? "",
-    hours: (map["business.hours"] as string) ?? "",
-    
-    whatsappNumber: (map["whatsapp.number"] as string) ?? "",
-    whatsappDisplayName: (map["whatsapp.displayName"] as string) ?? "",
-    whatsappGreeting: (map["whatsapp.greeting"] as string) ?? "",
-    whatsappDefaultMessage: (map["whatsapp.defaultMessage"] as string) ?? "",
-    whatsappBusinessHours: (map["whatsapp.businessHours"] as string) ?? "",
-    whatsappEnabled: (map["whatsapp.enabled"] as boolean) ?? true,
-    whatsappFloatingButtonEnabled: (map["whatsapp.floatingButtonEnabled"] as boolean) ?? true,
-    whatsappProductButtonEnabled: (map["whatsapp.productButtonEnabled"] as boolean) ?? true,
-    whatsappEnquiryListEnabled: (map["whatsapp.enquiryListEnabled"] as boolean) ?? true,
+    name: live.name,
+    tagline: live.tagline,
+    phone: live.phone,
+    email: live.email,
+    address: live.address,
+    mapUrl: live.mapUrl,
+    hoursWeekdays: live.hoursWeekdays,
+    hoursSunday: live.hoursSunday,
+    instagram: live.instagram,
+    facebook: live.facebook,
+    threads: live.threads,
+    whatsappNumber: (map["whatsapp.number"] as string) || live.whatsapp,
+    whatsappGreeting: live.whatsappGreeting,
+    ga4MeasurementId: (map["analytics.ga4Id"] as string) ?? "",
+    chatEnabled: (map["chat.enabled"] as boolean) ?? true,
+    chatGreeting: (map["chat.greeting"] as string) ?? "",
   };
 }
 
 export async function saveBusinessSettings(data: BusinessSettings) {
   const session = await requirePermission("settings", "settings");
-  
+
+  // A malformed ID would load a broken gtag script on every public page.
+  const ga4 = (data.ga4MeasurementId ?? "").trim().toUpperCase();
+  if (ga4 && !/^G-[A-Z0-9]{6,}$/.test(ga4)) throw new Error("Measurement ID must look like G-XXXXXXXXXX.");
+  const wa = (data.whatsappNumber ?? "").replace(/[^\d+]/g, "");
+  if (wa && wa.replace(/\D/g, "").length < 10) throw new Error("WhatsApp number needs the country code, e.g. +918182996633.");
+
   const mappings: Record<string, Prisma.InputJsonValue> = {
-    "business.name": data.name,
-    "business.phone": data.phone,
-    "business.email": data.email,
-    "business.address": data.address,
-    "business.mapUrl": data.mapUrl,
-    "business.hours": data.hours,
-    "business.whatsapp": data.whatsappNumber, // mirror Wa number for general general-purpose business WA
-    "whatsapp.number": data.whatsappNumber,
-    "whatsapp.displayName": data.whatsappDisplayName,
-    "whatsapp.greeting": data.whatsappGreeting,
-    "whatsapp.defaultMessage": data.whatsappDefaultMessage,
-    "whatsapp.businessHours": data.whatsappBusinessHours,
-    "whatsapp.enabled": data.whatsappEnabled,
-    "whatsapp.floatingButtonEnabled": data.whatsappFloatingButtonEnabled,
-    "whatsapp.productButtonEnabled": data.whatsappProductButtonEnabled,
-    "whatsapp.enquiryListEnabled": data.whatsappEnquiryListEnabled,
+    "chat.enabled": !!data.chatEnabled,
+    // The site reads business.whatsapp; whatsapp.number is kept in step for older readers.
+    "business.whatsapp": wa,
+    "whatsapp.number": wa,
   };
+  for (const [field, key] of Object.entries(KEYS) as [keyof typeof KEYS, string][]) {
+    const v = String(data[field] ?? "").trim();
+    mappings[key] = field === "ga4MeasurementId" ? ga4 : field === "chatGreeting" ? v.slice(0, 400) : v;
+  }
 
   await prisma.$transaction(
     Object.entries(mappings).map(([k, v]) =>
       prisma.setting.upsert({ where: { key: k }, create: { key: k, value: v }, update: { value: v } })
     )
   );
+  // Name, phone, hours, greeting and links are read by every public page.
+  revalidatePath("/", "layout");
+  // The chat assistant caches the phone, WhatsApp number and greeting.
+  revalidateTag("chat-knowledge");
   await logAudit({ action: "settings.business.update", entity: "Setting", newValue: data, meta: { by: session.user.id } });
-}
-
-export async function getThemeSettings(): Promise<ThemeSettings> {
-  await requirePermission("settings", "view");
-  const row = await prisma.setting.findUnique({ where: { key: "theme.accent" } });
-  return { accent: (row?.value as string) ?? "#b3915a" };
-}
-
-export async function saveThemeSettings(data: ThemeSettings) {
-  const session = await requirePermission("settings", "settings");
-  await prisma.setting.upsert({ where: { key: "theme.accent" }, create: { key: "theme.accent", value: data.accent }, update: { value: data.accent } });
-  await logAudit({ action: "settings.theme.update", entity: "Setting", newValue: data, meta: { by: session.user.id } });
 }
 
 export interface IntegrationStatus {
@@ -122,7 +129,7 @@ export interface IntegrationStatus {
 export async function getIntegrationStatuses(): Promise<IntegrationStatus[]> {
   await requirePermission("settings", "view");
   return [
-    { name: "Cloudinary (Media Storage)", configured: !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY), envVars: ["CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"] },
+    { name: "Amazon S3 (Media Storage)", configured: !!((process.env.AWS_S3_BUCKET || process.env.S3_BUCKET) && process.env.AWS_ACCESS_KEY_ID), envVars: ["AWS_S3_BUCKET", "AWS_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"] },
     { name: "Resend (Email)", configured: !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM), envVars: ["RESEND_API_KEY", "EMAIL_FROM"] },
     { name: "Google Calendar", configured: !!(process.env.GOOGLE_SERVICE_ACCOUNT_JSON && process.env.GOOGLE_CALENDAR_ID), envVars: ["GOOGLE_SERVICE_ACCOUNT_JSON", "GOOGLE_CALENDAR_ID"] },
     { name: "Google Analytics 4", configured: !!(process.env.GA4_PROPERTY_ID && process.env.GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON), envVars: ["GA4_PROPERTY_ID", "GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON"] },

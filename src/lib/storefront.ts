@@ -72,7 +72,7 @@ export interface StorefrontData {
   /** Brands with published products, largest range first. */
   brands: StorefrontBrand[];
   /** Brands carried in the showrooms with no products online yet, A–Z. */
-  otherBrands: { slug: string; name: string; href: string }[];
+  otherBrands: { slug: string; name: string; href: string; logo: string | null }[];
   totalProducts: number;
 }
 
@@ -167,12 +167,22 @@ async function loadStorefront(): Promise<StorefrontData> {
         if (s === "bathware") bath += p._count._all;
         if (s === "tiles") tiles += p._count._all;
       }
-      const rows = await prisma.product.findMany({
-        where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id },
-        include: PRODUCT_INCLUDE,
-        orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
-        take: 8,
-      });
+      // Products chosen in admin lead; the popular ones fill any gap, so a brand
+      // with nothing chosen looks as it did before.
+      const chosen = Array.isArray(b.featuredProductIds) ? b.featuredProductIds.filter((x): x is string => typeof x === "string") : [];
+      const [picked, popular] = await Promise.all([
+        chosen.length
+          ? prisma.product.findMany({ where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id, id: { in: chosen } }, include: PRODUCT_INCLUDE })
+          : Promise.resolve([]),
+        prisma.product.findMany({
+          where: { ...PUBLIC_PRODUCT_WHERE, brandId: b.id },
+          include: PRODUCT_INCLUDE,
+          orderBy: [{ featured: "desc" }, { viewCount: "desc" }, { createdAt: "desc" }],
+          take: 8,
+        }),
+      ]);
+      picked.sort((x, y) => chosen.indexOf(x.id) - chosen.indexOf(y.id));
+      const rows = [...picked, ...popular];
       const images = [...new Set(rows.map(imageOf).filter((x): x is string => !!x))].slice(0, 3);
       return {
         slug: b.slug,
@@ -205,7 +215,7 @@ async function loadStorefront(): Promise<StorefrontData> {
 
   const otherBrands = brandsAll
     .filter((b) => b.productCount === 0 && !isTestRow(b.name, b.slug))
-    .map((b) => ({ slug: b.slug, name: b.name, href: `/brands/${b.slug}` }))
+    .map((b) => ({ slug: b.slug, name: b.name, href: `/brands/${b.slug}`, logo: b.logo }))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const totalProducts = await prisma.product.count({ where: PUBLIC_PRODUCT_WHERE });
@@ -232,7 +242,7 @@ async function loadStorefront(): Promise<StorefrontData> {
 
 const EMPTY: StorefrontData = { sections: [], brands: [], otherBrands: [], totalProducts: 0, hasCollections: false, hasTestimonials: false, hasProjects: false };
 
-const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v4"], {
+const cachedStorefront = unstable_cache(loadStorefront, ["storefront-v6"], {
   revalidate: 600,
   tags: ["storefront", "products", "brands", "categories"],
 });

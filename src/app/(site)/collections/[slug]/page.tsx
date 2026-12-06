@@ -7,6 +7,7 @@ import { getCollectionBySlug, getCollections } from "@/lib/collections";
 import { parseFilters, searchCatalog } from "@/lib/catalog-search";
 import { applySeo, getSeoForPath } from "@/lib/seo";
 import { buildCollectionMetadata } from "@/lib/seo-metadata";
+import { approxCount } from "@/lib/format-count";
 
 /**
  * One named range across every brand that carries it — `/collections/fonte`.
@@ -87,7 +88,7 @@ export default async function CollectionPage({
         title={collection.name}
         description={
           collection.description?.trim() ||
-          `${collection.count} piece${collection.count === 1 ? "" : "s"} in the ${collection.name} range.`
+          `${approxCount(collection.count)} piece${collection.count === 1 ? "" : "s"} in the ${collection.name} range.`
         }
       />
     </main>

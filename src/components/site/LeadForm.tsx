@@ -23,6 +23,8 @@ const formSchema = z.object({
   preferredTime: z.string().optional(),
   showroomSlug: z.string().optional(),
   message: z.string().optional(),
+  /** Honeypot (see lib/lead-spam.ts): hidden from people, filled by bots. */
+  website: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -129,6 +131,12 @@ export function LeadForm({
           className="space-y-5"
           noValidate
         >
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label>
+              Website
+              <input type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+            </label>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField
               label="Full Name *"

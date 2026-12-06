@@ -8,9 +8,10 @@ import { ButtonLink } from "@/components/ui/Button";
 import { getStorefront, type StorefrontBrand } from "@/lib/storefront";
 import { siteUrl } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { approxCount } from "@/lib/format-count";
 
 export const metadata: Metadata = {
-  title: { absolute: "Jaquar, Essco, Artize & Tile Brands in Mangalore | Prestige" },
+  title: { absolute: "Jaquar, Artize & Tile Brands | Prestige Tiles & Sanitary Ware" },
   description:
     "Jaquar (authorised dealer), Artize, Essco and tile brands in Mangalore (Mangaluru). Browse products by brand and visit our showrooms.",
   // Was unset: no canonical at all, on the page every brand and brand ×
@@ -20,7 +21,6 @@ export const metadata: Metadata = {
 
 export const revalidate = 600;
 
-const nf = new Intl.NumberFormat("en-IN");
 
 /**
  * Brand directory. Brands with products online are presented editorially —
@@ -34,8 +34,12 @@ export default async function BrandsPage() {
   const bathRest = rest.filter((b) => b.section !== "tiles");
   const tileBrands = rest.filter((b) => b.section === "tiles");
 
-  const byLetter = new Map<string, typeof otherBrands>();
-  for (const b of otherBrands) {
+  // Every brand, online or not, in one A–Z directory.
+  const everyBrand = [...brands, ...otherBrands]
+    .map((b) => ({ slug: b.slug, name: b.name, href: b.href, logo: b.logo }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const byLetter = new Map<string, typeof everyBrand>();
+  for (const b of everyBrand) {
     const l = b.name[0].toUpperCase();
     byLetter.set(l, [...(byLetter.get(l) ?? []), b]);
   }
@@ -70,7 +74,7 @@ export default async function BrandsPage() {
                   href={`#${b.slug}`}
                   className="rounded-full border border-line bg-surface px-4 py-2 text-[0.8125rem] font-medium text-muted transition-colors hover:border-line-strong hover:text-text"
                 >
-                  {b.name} <span className="tabular text-faint">{nf.format(b.count)}</span>
+                  {b.name} <span className="tabular text-faint">{approxCount(b.count)}</span>
                 </a>
               ))}
               {otherBrands.length > 0 && (
@@ -94,7 +98,7 @@ export default async function BrandsPage() {
                     <p className="text-eyebrow mb-4 text-faint">Largest range</p>
                     <h2 className="text-display font-medium text-text">{lead.name}</h2>
                     <p className="mt-4 text-[0.9375rem] text-muted">
-                      {lead.shortDescription ?? `${nf.format(lead.count)} products across ${lead.categories.length} categories.`}
+                      {lead.shortDescription ?? `${approxCount(lead.count)} products across ${lead.categories.length} categories.`}
                     </p>
                   </div>
                   <CategoryList brand={lead} max={10} />
@@ -154,9 +158,9 @@ export default async function BrandsPage() {
                     <div className={cn("relative overflow-hidden rounded-[1.5rem] bg-stone-100", i === 0 ? "aspect-[4/3]" : i === 1 ? "aspect-[4/5]" : "aspect-[3/5]")}>
                       {b.images[0] && <SafeImage src={b.images[0]} alt={b.name} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover" lightSkeleton />}
                     </div>
-                    <div className="mt-4 flex items-baseline justify-between gap-3">
+                    <div className="mt-3 flex items-baseline justify-between gap-3">
                       <h3 className="text-h4 text-text">{b.name}</h3>
-                      <span className="tabular text-sm text-faint">{nf.format(b.count)}</span>
+                      <span className="tabular text-sm text-faint">{approxCount(b.count)}</span>
                     </div>
                   </Link>
                 </Reveal>
@@ -167,15 +171,15 @@ export default async function BrandsPage() {
       )}
 
       {/* ——— A–Z of everything else ——— */}
-      {otherBrands.length > 0 && (
+      {everyBrand.length > 0 && (
         <section id="a-z" className="scroll-mt-28 border-t border-line bg-canvas py-16 lg:py-24">
           <Container size="wide">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="text-eyebrow mb-4 text-gold-ink">Also in our showrooms</p>
-                <h2 className="text-h3 text-text">More brands, on the floor today</h2>
+                <p className="text-eyebrow mb-4 text-gold-ink">All our brands</p>
+                <h2 className="text-h3 text-text">Every brand, A to Z</h2>
                 <p className="mt-4 max-w-sm text-[0.9375rem] text-muted">
-                  Not online yet — ask at any showroom, or message us for availability and samples.
+                  Browse the ranges we sell online, or ask at any showroom or message us about the rest — availability and samples on request.
                 </p>
                 <ButtonLink href="/book-visit" variant="outline" className="mt-6">
                   Book a visit <ArrowUpRight className="h-4 w-4" />
@@ -188,9 +192,17 @@ export default async function BrandsPage() {
                     <ul className="space-y-1.5">
                       {list.map((b) => (
                         <li key={b.slug}>
-                          <Link href={b.href} className="text-[0.9375rem] text-text transition-colors hover:text-gold-ink">
-                            {b.name}
-                          </Link>
+                          {b.logo ? (
+                            <Link href={b.href} aria-label={b.name} className="block w-36 rounded-lg bg-white px-3 py-2 ring-1 ring-line transition-shadow hover:shadow-depth">
+                              <span className="relative block h-8">
+                                <SafeImage src={b.logo} alt={b.name} fill sizes="144px" className="object-contain" lightSkeleton />
+                              </span>
+                            </Link>
+                          ) : (
+                            <Link href={b.href} className="text-[0.9375rem] text-text transition-colors hover:text-gold-ink">
+                              {b.name}
+                            </Link>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -229,7 +241,7 @@ function Stat({ value, label }: { value: number; label: string }) {
     <div>
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="tabular block text-3xl font-medium tracking-tight text-text">{nf.format(value)}</span>
+        <span className="tabular block text-3xl font-medium tracking-tight text-text">{approxCount(value)}</span>
         <span className="mt-1 block text-[0.75rem] text-faint">{label}</span>
       </dd>
     </div>
@@ -245,7 +257,7 @@ function CategoryList({ brand, max }: { brand: StorefrontBrand; max: number }) {
           <li key={c.slug}>
             <Link href={c.href} className="group flex items-center justify-between py-2.5 text-[0.9375rem]">
               <span className="text-text group-hover:text-gold-ink">{c.name}</span>
-              <span className="tabular text-[0.8125rem] text-faint">{nf.format(c.count)}</span>
+              <span className="tabular text-[0.8125rem] text-faint">{approxCount(c.count)}</span>
             </Link>
           </li>
         ))}
@@ -270,7 +282,7 @@ function BrandFeature({ brand, tall }: { brand: StorefrontBrand; tall: boolean }
       <div className="p-6 md:p-8">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="text-h2 text-text">{brand.name}</h2>
-          <span className="tabular text-sm text-faint">{nf.format(brand.count)} products</span>
+          <span className="tabular text-sm text-faint">{approxCount(brand.count)} products</span>
         </div>
         <ul className="mt-5 flex flex-wrap gap-2">
           {brand.categories.map((c) => (
@@ -279,7 +291,7 @@ function BrandFeature({ brand, tall }: { brand: StorefrontBrand; tall: boolean }
                 href={c.href}
                 className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[0.8125rem] text-muted transition-colors hover:border-line-strong hover:text-text"
               >
-                {c.name} <span className="tabular text-faint">{nf.format(c.count)}</span>
+                {c.name} <span className="tabular text-faint">{approxCount(c.count)}</span>
               </Link>
             </li>
           ))}

@@ -19,6 +19,7 @@ import { telHref, waHref } from "@/lib/business";
 import { siteUrl } from "@/lib/site-config";
 import { resolveImageRef } from "@/lib/s3-url";
 import { snippet } from "@/lib/seo-copy";
+import { getShowroomPosts } from "@/lib/google-posts";
 import { PRODUCT_INCLUDE, resolveCategory, PUBLIC_PRODUCT_WHERE } from "@/lib/products";
 
 export const revalidate = 300;
@@ -88,6 +89,7 @@ export default async function ShowroomDetailPage({
     prisma.showroom.findFirst({ where: { slug: s.slug } }),
   ]);
   const featured = featuredProducts;
+  const posts = await getShowroomPosts(dbRow?.id ?? null);
 
 
 
@@ -313,6 +315,44 @@ export default async function ShowroomDetailPage({
                 >
                   {b}
                 </span>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Latest updates, offers and events (Admin → Google Posts) */}
+      {posts.length > 0 && (
+        <section className="bg-surface py-20 md:py-24">
+          <Container size="wide">
+            <SectionHeading eyebrow="What's on" title="Latest from the showroom" />
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p) => (
+                <article key={p.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+                  {p.image && (
+                    <div className="relative aspect-[16/10] bg-stone-100">
+                      <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-eyebrow text-stone-400">
+                      {p.type === "OFFER" ? "Offer" : p.type === "EVENT" ? "Event" : "Update"}
+                      {p.endsAt && ` · until ${p.endsAt.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
+                    {p.body && <p className="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted">{p.body}</p>}
+                    {p.ctaUrl && (
+                      <a
+                        href={p.ctaUrl}
+                        target={p.ctaUrl.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex text-sm font-medium text-ink underline underline-offset-4"
+                      >
+                        {p.ctaLabel || "Learn more"}
+                      </a>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
           </Container>

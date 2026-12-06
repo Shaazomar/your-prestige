@@ -8,6 +8,7 @@ import type { ListParams, ListResult } from "@/hooks/useAdminList";
 import { safePaging } from "@/lib/list-params";
 import type { Prisma } from "@prisma/client";
 import { resolveImageRef } from "@/lib/s3-url";
+import { revalidateCatalogPages } from "@/lib/revalidate-content";
 
 export interface ReviewRow {
   id: string;
@@ -160,6 +161,8 @@ export async function resolveClassification(
     },
   });
 
+  revalidateCatalogPages();
+
   await logAudit({
     action: "product.classify",
     entity: "Product",
@@ -183,6 +186,7 @@ export async function runClassifier(apply: boolean) {
   const { report } = await classifyCatalog({ apply });
 
   if (apply) {
+    revalidateCatalogPages();
     await logAudit({
       action: "catalog.classify_run",
       entity: "Product",

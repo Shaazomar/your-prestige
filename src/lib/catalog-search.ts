@@ -23,6 +23,11 @@ import type { CatalogProduct } from "@/lib/catalog";
 
 export interface CatalogFilters {
   q?: string;
+  /**
+   * Extra words that must each match somewhere in the product's text, like
+   * `q` but all required ("white" and "600x1200"). Used by the site assistant.
+   */
+  terms?: string[];
   category?: string;
   /**
    * A section slug (e.g. "bathware") for umbrella pages that span the whole
@@ -140,23 +145,26 @@ function buildWhere(f: CatalogFilters, categoryIds?: string[], includeVariants =
   if (f.size) and.push({ sizes: { array_contains: f.size } });
   if (f.application) and.push({ applications: { array_contains: f.application } });
 
-  if (f.q) {
+  for (const q of [f.q, ...(f.terms ?? [])]) {
+    if (!q) continue;
     and.push({
       OR: [
-        { name: { contains: f.q, mode: "insensitive" } },
-        { collection: { contains: f.q, mode: "insensitive" } },
-        { description: { contains: f.q, mode: "insensitive" } },
-        { productCode: { contains: f.q, mode: "insensitive" } },
-        { sku: { contains: f.q, mode: "insensitive" } },
-        { finish: { contains: f.q, mode: "insensitive" } },
-        { material: { contains: f.q, mode: "insensitive" } },
-        { color: { contains: f.q, mode: "insensitive" } },
-        { brand: { name: { contains: f.q, mode: "insensitive" } } },
-        { category: { name: { contains: f.q, mode: "insensitive" } } },
-        { collectionRelation: { name: { contains: f.q, mode: "insensitive" } } },
+        { name: { contains: q, mode: "insensitive" } },
+        { collection: { contains: q, mode: "insensitive" } },
+        { description: { contains: q, mode: "insensitive" } },
+        { productCode: { contains: q, mode: "insensitive" } },
+        { sku: { contains: q, mode: "insensitive" } },
+        { finish: { contains: q, mode: "insensitive" } },
+        { material: { contains: q, mode: "insensitive" } },
+        { color: { contains: q, mode: "insensitive" } },
+        // Tile sizes live in the single `size` field ("800X1600"), so "800x1600" finds them.
+        { size: { contains: q, mode: "insensitive" } },
+        { brand: { name: { contains: q, mode: "insensitive" } } },
+        { category: { name: { contains: q, mode: "insensitive" } } },
+        { collectionRelation: { name: { contains: q, mode: "insensitive" } } },
         // A customer quoting a variant's article code should land on its
         // product — the variant is what is printed on the box, not the parent.
-        ...(includeVariants ? [{ variants: { some: { sku: { contains: f.q, mode: "insensitive" as const } } } }] : []),
+        ...(includeVariants ? [{ variants: { some: { sku: { contains: q, mode: "insensitive" as const } } } }] : []),
       ],
     });
   }
@@ -219,7 +227,7 @@ export async function searchCatalog(filters: CatalogFilters): Promise<CatalogSea
 
   try {
     // Free-text searches are too varied to be worth storing.
-    const found = await (filters.q ? runSearch(filters) : cachedSearch(filters));
+    const found = await (filters.q || filters.terms?.length ? runSearch(filters) : cachedSearch(filters));
     return { ...found, filters };
   } catch (err) {
     // Never hide this: an empty page with no log looks exactly like "no matching

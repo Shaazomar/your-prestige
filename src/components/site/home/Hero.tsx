@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import type { HomepageHeroInput } from "@/app/admin/(dashboard)/content/homepage/schema";
 import { StageMedia } from "./hero/StageMedia";
+import { approxCount } from "@/lib/format-count";
 
 export interface HeroShortcut {
   name: string;
@@ -17,7 +18,6 @@ export interface HeroShortcut {
   cover: boolean;
 }
 
-const nf = new Intl.NumberFormat("en-IN");
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
@@ -155,7 +155,7 @@ export function Hero({
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[0.875rem] font-semibold text-text">{s.name}</span>
-                      <span className="tabular block text-[0.75rem] text-faint">{nf.format(s.count)} products</span>
+                      <span className="tabular block text-[0.75rem] text-faint">{approxCount(s.count)} products</span>
                     </span>
                   </Link>
                 </li>
@@ -167,7 +167,7 @@ export function Hero({
                 >
                   <span className="text-[0.75rem] text-surface/60">Browse all</span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-[0.9375rem] font-semibold">
-                    {totalProducts > 0 ? `${nf.format(totalProducts)} products` : "All products"}
+                    {totalProducts > 0 ? `${approxCount(totalProducts)} products` : "All products"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
