@@ -60,7 +60,7 @@ export function Logo({ size = "md", tone = "dark", tagline = true, className }: 
           {/* A dotless i with its own square dot, so the dot can be yellow. */}
           <span className="relative">
             ı
-            <span className="absolute left-[calc(50%+0.01em)] top-[0.18em] h-[0.17em] w-[0.17em] -translate-x-1/2 bg-[#FFD900]" />
+            <span className="logo-dot" />
           </span>
           ge
         </span>

@@ -531,3 +531,27 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-tile-turn { animation: none; }
 }
+
+/*
+ * The yellow dot of the "i" in the logo. Measured from the Montserrat Bold
+ * dotless i: its stem is 0.172em wide, starts 0.0625em in, and its top is
+ * 0.421em below the top of the text box. The dot is as wide as the stem, with
+ * a small gap above it. Sizes are snapped to half a pixel where the browser
+ * allows, so it stays a crisp square at small sizes.
+ */
+.logo-dot {
+  position: absolute;
+  left: 0.0625em;
+  top: 0.139em;
+  width: 0.172em;
+  height: 0.172em;
+  background: #ffd900;
+}
+@supports (width: round(1.5px, 0.5px)) {
+  .logo-dot {
+    left: round(0.0625em, 0.5px);
+    top: round(0.139em, 0.5px);
+    width: round(0.172em, 0.5px);
+    height: round(0.172em, 0.5px);
+  }
+}
