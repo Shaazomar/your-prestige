@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "classify": "tsx scripts/classify-catalog.ts",
+    "topup": "tsx scripts/topup.ts",
     "seed:catalog-fixture": "node scripts/seed-catalog-scale.mjs"
   },
   "dependencies": {
