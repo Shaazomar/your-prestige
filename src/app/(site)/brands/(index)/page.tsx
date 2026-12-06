@@ -34,8 +34,12 @@ export default async function BrandsPage() {
   const bathRest = rest.filter((b) => b.section !== "tiles");
   const tileBrands = rest.filter((b) => b.section === "tiles");
 
-  const byLetter = new Map<string, typeof otherBrands>();
-  for (const b of otherBrands) {
+  // Every brand, online or not, in one A–Z directory.
+  const everyBrand = [...brands, ...otherBrands]
+    .map((b) => ({ slug: b.slug, name: b.name, href: b.href, logo: b.logo }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const byLetter = new Map<string, typeof everyBrand>();
+  for (const b of everyBrand) {
     const l = b.name[0].toUpperCase();
     byLetter.set(l, [...(byLetter.get(l) ?? []), b]);
   }
@@ -92,7 +96,6 @@ export default async function BrandsPage() {
                 <div className="flex flex-col justify-between lg:col-span-4">
                   <div>
                     <p className="text-eyebrow mb-4 text-faint">Largest range</p>
-                    <BrandMark logo={lead.logo} name={lead.name} className="mb-5 h-[4.5rem] w-60" />
                     <h2 className="text-display font-medium text-text">{lead.name}</h2>
                     <p className="mt-4 text-[0.9375rem] text-muted">
                       {lead.shortDescription ?? `${approxCount(lead.count)} products across ${lead.categories.length} categories.`}
@@ -155,7 +158,6 @@ export default async function BrandsPage() {
                     <div className={cn("relative overflow-hidden rounded-[1.5rem] bg-stone-100", i === 0 ? "aspect-[4/3]" : i === 1 ? "aspect-[4/5]" : "aspect-[3/5]")}>
                       {b.images[0] && <SafeImage src={b.images[0]} alt={b.name} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover" lightSkeleton />}
                     </div>
-                    <BrandMark logo={b.logo} name={b.name} className="mt-4 h-10 w-32" />
                     <div className="mt-3 flex items-baseline justify-between gap-3">
                       <h3 className="text-h4 text-text">{b.name}</h3>
                       <span className="tabular text-sm text-faint">{approxCount(b.count)}</span>
@@ -169,15 +171,15 @@ export default async function BrandsPage() {
       )}
 
       {/* ——— A–Z of everything else ——— */}
-      {otherBrands.length > 0 && (
+      {everyBrand.length > 0 && (
         <section id="a-z" className="scroll-mt-28 border-t border-line bg-canvas py-16 lg:py-24">
           <Container size="wide">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="text-eyebrow mb-4 text-gold-ink">Also in our showrooms</p>
-                <h2 className="text-h3 text-text">More brands, on the floor today</h2>
+                <p className="text-eyebrow mb-4 text-gold-ink">All our brands</p>
+                <h2 className="text-h3 text-text">Every brand, A to Z</h2>
                 <p className="mt-4 max-w-sm text-[0.9375rem] text-muted">
-                  Not online yet — ask at any showroom, or message us for availability and samples.
+                  Browse the ranges we sell online, or ask at any showroom or message us about the rest — availability and samples on request.
                 </p>
                 <ButtonLink href="/book-visit" variant="outline" className="mt-6">
                   Book a visit <ArrowUpRight className="h-4 w-4" />
@@ -234,18 +236,6 @@ export default async function BrandsPage() {
   );
 }
 
-/** The brand's own logo on a white tile (logos are drawn for light grounds); nothing if none is set. */
-function BrandMark({ logo, name, className }: { logo: string | null; name: string; className?: string }) {
-  if (!logo) return null;
-  return (
-    <span className={cn("relative block rounded-xl bg-white px-4 py-2 ring-1 ring-line", className)}>
-      <span className="relative block h-full w-full">
-        <SafeImage src={logo} alt={`${name} logo`} fill sizes="176px" className="object-contain object-left" lightSkeleton />
-      </span>
-    </span>
-  );
-}
-
 function Stat({ value, label }: { value: number; label: string }) {
   return (
     <div>
@@ -290,7 +280,6 @@ function BrandFeature({ brand, tall }: { brand: StorefrontBrand; tall: boolean }
         ))}
       </Link>
       <div className="p-6 md:p-8">
-        <BrandMark logo={brand.logo} name={brand.name} className="mb-4 h-12 w-40" />
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="text-h2 text-text">{brand.name}</h2>
           <span className="tabular text-sm text-faint">{approxCount(brand.count)} products</span>
