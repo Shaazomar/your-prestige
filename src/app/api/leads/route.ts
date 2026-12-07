@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { notifyNewLead, sendBookingEmail } from "@/lib/notify";
 import { upsertCalendarEvent } from "@/lib/google-calendar";
 import { isSpamLead } from "@/lib/lead-spam";
+import { videoLeadFields } from "@/lib/video-enquiry";
+import { SHOWCASE_CATEGORY, productsForRefs } from "@/lib/showcase-videos";
+import { resolveImageRef } from "@/lib/s3-url";
 
 const leadSchema = z.object({
   type: z.enum(["CONTACT", "QUOTE", "VISIT", "CONCIERGE"]).default("CONTACT"),
@@ -21,6 +24,8 @@ const leadSchema = z.object({
   visitDate: z.string().datetime().optional(),
   preferredTime: z.string().max(30).optional(),
   showroomSlug: z.string().max(150).optional(),
+  /** Set when the enquiry was started from a home page video. */
+  videoId: z.string().max(50).optional(),
   utmSource: z.string().max(100).optional(),
   utmMedium: z.string().max(100).optional(),
   utmCampaign: z.string().max(100).optional(),
@@ -40,6 +45,29 @@ function rateLimited(ip: string): boolean {
   }
   entry.count += 1;
   return entry.count > 5;
+}
+
+/**
+ * Which clip an enquiry is about. A clip that has since been removed, or a
+ * lookup that fails, still leaves a normal enquiry: never lose the lead.
+ */
+async function videoContext(videoId: string, message: string | undefined) {
+  try {
+    const video = await prisma.video.findFirst({
+      where: { id: videoId, category: SHOWCASE_CATEGORY, published: true, deletedAt: null },
+      select: { title: true, url: true, description: true },
+    });
+    if (!video) return null;
+    const [products] = await productsForRefs([video.description]);
+    return videoLeadFields(
+      { title: video.title, url: resolveImageRef(video.url) || video.url },
+      products.map((p) => p.name),
+      message
+    );
+  } catch (err) {
+    console.error("video lookup for lead failed:", err);
+    return null;
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -68,7 +96,8 @@ export async function POST(req: NextRequest) {
 
   const data = { ...parsed.data };
   delete data.website;
-  const { visitDate, email, preferredTime, showroomSlug, type, ...rest } = data;
+  const { visitDate, email, preferredTime, showroomSlug, videoId, type, ...rest } = data;
+  const video = videoId ? await videoContext(videoId, rest.message) : null;
 
   const lead = await prisma.lead.create({
     data: {
@@ -77,6 +106,7 @@ export async function POST(req: NextRequest) {
       email: email || null,
       visitDate: visitDate ? new Date(visitDate) : null,
       source: "website",
+      ...video,
     },
   });
 
