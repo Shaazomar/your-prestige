@@ -115,7 +115,7 @@ export function VideoUploadField({
       <input
         ref={inputRef}
         type="file"
-        accept="video/mp4,video/webm,video/quicktime"
+        accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.MOV,.MP4"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) upload(e.target.files);
