@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play, ShoppingBag, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { Reveal } from "@/components/motion/Reveal";
-import type { ShowcaseVideo } from "@/lib/showcase-videos";
+import type { ShopProduct, ShowcaseVideo } from "@/lib/showcase-videos";
 
 const arrow = "grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10";
 
@@ -93,15 +94,71 @@ function Clip({ video, active, onPlay }: { video: ShowcaseVideo; active: boolean
           </span>
         </button>
       )}
-      {video.productPath && (
-        <Link
-          href={video.productPath}
-          // Sits above the player's own controls once a clip is playing.
-          className={`absolute left-3 inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-semibold text-on-gold ${active ? "bottom-20" : "bottom-3"}`}
-        >
-          View product <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      )}
+      {video.products.length > 0 && <Shop products={video.products} raised={active} />}
     </>
+  );
+}
+
+/**
+ * The products shown in a clip. The button opens a sheet over the video, so
+ * choosing one never means leaving it first; the clip keeps playing behind.
+ */
+function Shop({ products, raised }: { products: ShopProduct[]; raised: boolean }) {
+  const [open, setOpen] = useState(false);
+  const first = products[0];
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={false}
+        // Sits above the player's own controls once a clip is playing.
+        className={`absolute inset-x-3 flex items-center gap-2.5 rounded-xl bg-white p-2 text-left text-black shadow-lg ${raised ? "bottom-20" : "bottom-3"}`}
+      >
+        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
+          <SafeImage src={first.image} alt="" fill sizes="40px" className="object-contain" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1 text-xs font-semibold">
+            <ShoppingBag className="h-3.5 w-3.5" /> Shop {products.length === 1 ? "this product" : `${products.length} products`}
+          </span>
+          <span className="block truncate text-[0.6875rem] text-black/60">{first.name}</span>
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-label="Products in this video"
+      data-lenis-prevent
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      className="absolute inset-x-0 bottom-0 z-10 flex max-h-[75%] flex-col rounded-t-2xl bg-white text-black shadow-lg"
+    >
+      <div className="flex items-center justify-between px-3 py-2.5">
+        <p className="text-xs font-semibold">In this video</p>
+        <button type="button" autoFocus aria-label="Close products" onClick={() => setOpen(false)} className="grid h-7 w-7 place-items-center rounded-full hover:bg-black/5">
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      <ul className="space-y-1 overflow-y-auto overscroll-contain px-2 pb-2">
+        {products.map((p) => (
+          <li key={p.id}>
+            <Link href={p.href} className="flex items-center gap-2.5 rounded-xl p-1.5 hover:bg-black/5">
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/10">
+                <SafeImage src={p.image} alt="" fill sizes="48px" className="object-contain" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-xs font-medium leading-snug">{p.name}</span>
+                <span className="block truncate text-[0.6875rem] text-black/50">{p.brand}</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-black/40" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
