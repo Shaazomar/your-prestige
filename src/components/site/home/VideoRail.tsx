@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, ShoppingBag, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play, ShoppingBag, Volume2, VolumeX, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
+import { VideoEnquiry } from "./VideoEnquiry";
 import type { ShopProduct, ShowcaseVideo } from "@/lib/showcase-videos";
 
 const arrow = "grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10";
@@ -17,7 +18,7 @@ const arrow = "grid h-11 w-11 place-items-center rounded-full border border-whit
  * never leaves half the band empty; three or more become a swipeable rail that
  * ends in an invitation card.
  */
-export function VideoRail({ videos, instagram }: { videos: ShowcaseVideo[]; instagram: string | null }) {
+export function VideoRail({ videos, instagram, whatsapp }: { videos: ShowcaseVideo[]; instagram: string | null; whatsapp: string }) {
   const section = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const staged = videos.length <= 2;
@@ -26,6 +27,7 @@ export function VideoRail({ videos, instagram }: { videos: ShowcaseVideo[]; inst
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
+  const [asking, setAsking] = useState<ShowcaseVideo | null>(null);
   // A visitor's pause sticks: scrolling back must not restart the clip.
   const paused = useRef(false);
 
@@ -53,6 +55,13 @@ export function VideoRail({ videos, instagram }: { videos: ShowcaseVideo[]; inst
     [activeId, playing]
   );
 
+  // The clip waits while its enquiry form is open.
+  const ask = useCallback((v: ShowcaseVideo) => {
+    setActiveId(v.id);
+    setPlaying(false);
+    setAsking(v);
+  }, []);
+
   const clip = (v: ShowcaseVideo) => (
     <Clip
       video={v}
@@ -60,6 +69,7 @@ export function VideoRail({ videos, instagram }: { videos: ShowcaseVideo[]; inst
       muted={muted}
       onToggle={() => toggle(v.id)}
       onMute={() => setMuted((m) => !m)}
+      onEnquire={() => ask(v)}
     />
   );
 
@@ -68,11 +78,21 @@ export function VideoRail({ videos, instagram }: { videos: ShowcaseVideo[]; inst
       <Backdrop />
       <Container size="wide" className="relative">
         {staged ? (
-          <Staged videos={videos} activeId={activeId} instagram={instagram} clip={clip} />
+          <Staged videos={videos} activeId={activeId} instagram={instagram} clip={clip} onEnquire={ask} />
         ) : (
           <Rail videos={videos} instagram={instagram} clip={clip} />
         )}
       </Container>
+      {asking && (
+        <VideoEnquiry
+          video={asking}
+          whatsapp={whatsapp}
+          onClose={() => {
+            setAsking(null);
+            if (!paused.current && !reduced) setPlaying(true);
+          }}
+        />
+      )}
     </section>
   );
 }
@@ -127,11 +147,13 @@ function Staged({
   activeId,
   instagram,
   clip,
+  onEnquire,
 }: {
   videos: ShowcaseVideo[];
   activeId: string;
   instagram: string | null;
   clip: (v: ShowcaseVideo) => React.ReactNode;
+  onEnquire: (v: ShowcaseVideo) => void;
 }) {
   const active = videos.find((v) => v.id === activeId) ?? videos[0];
   const two = videos.length === 2;
@@ -166,7 +188,10 @@ function Staged({
           </div>
         )}
 
-        <div className="mt-8 hidden lg:block">
+        <div className="mt-8 hidden flex-wrap items-center gap-3 lg:flex">
+          <button type="button" onClick={() => onEnquire(active)} className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-semibold text-on-gold transition-opacity hover:opacity-90">
+            <MessageCircle className="h-4 w-4" /> Enquire about this video
+          </button>
           <Invitations instagram={instagram} />
         </div>
       </Reveal>
@@ -189,7 +214,7 @@ function Staged({
                 className={cn(
                   "relative h-full overflow-hidden rounded-[1.75rem] bg-black shadow-2xl ring-1 ring-white/10",
                   // Its products are already listed alongside on wide screens.
-                  v.id === active.id && "lg:[&_[data-shop]]:hidden"
+                  v.id === active.id && "lg:[&_[data-shop]]:hidden lg:[&_[data-shop]~button]:hidden"
                 )}
               >
                 {clip(v)}
@@ -257,12 +282,14 @@ function Clip({
   muted,
   onToggle,
   onMute,
+  onEnquire,
 }: {
   video: ShowcaseVideo;
   playing: boolean;
   muted: boolean;
   onToggle: () => void;
   onMute: () => void;
+  onEnquire: () => void;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
@@ -315,7 +342,17 @@ function Clip({
         </button>
       </div>
 
-      {video.products.length > 0 && <Shop products={video.products} />}
+      <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex items-stretch gap-2">
+        {video.products.length > 0 && <Shop products={video.products} />}
+        <button
+          type="button"
+          onClick={onEnquire}
+          aria-label={`Enquire about ${video.title}`}
+          className="pointer-events-auto flex min-h-14 min-w-16 flex-col items-center justify-center gap-1 rounded-2xl bg-gold px-3 text-[0.6875rem] font-semibold text-on-gold shadow-lg [&:only-child]:flex-1 [&:only-child]:flex-row [&:only-child]:gap-2 [&:only-child]:text-xs"
+        >
+          <MessageCircle className="h-4 w-4" /> Enquire
+        </button>
+      </div>
     </>
   );
 }
@@ -337,7 +374,7 @@ function Shop({ products }: { products: ShopProduct[] }) {
         data-shop
         onClick={() => setOpen(true)}
         aria-expanded={false}
-        className="absolute inset-x-2.5 bottom-2.5 flex items-center gap-2.5 rounded-2xl bg-white p-2 text-left text-black shadow-lg"
+        className="pointer-events-auto flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl bg-white p-2 text-left text-black shadow-lg"
       >
         <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
           <SafeImage src={first.image} alt="" fill sizes="40px" className="object-contain" />
@@ -359,7 +396,8 @@ function Shop({ products }: { products: ShopProduct[] }) {
       aria-label="Products in this video"
       data-lenis-prevent
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      className="absolute inset-x-0 bottom-0 z-10 flex max-h-[75%] animate-rise flex-col rounded-t-2xl bg-white text-black shadow-lg"
+      // Covers the bar it sits in, back out to the clip's edges.
+      className="pointer-events-auto absolute -inset-x-2.5 -bottom-2.5 z-10 flex max-h-[24rem] animate-rise flex-col rounded-t-2xl bg-white text-black shadow-lg"
     >
       <div className="flex items-center justify-between px-3 py-2.5">
         <p className="text-xs font-semibold">In this video</p>
