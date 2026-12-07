@@ -95,7 +95,7 @@ export async function notifyNewLead(lead: LeadAlert): Promise<SendResult> {
           : null,
       ],
       ["Message", lead.message],
-      ["Came from", lead.source === "chat-assistant" ? "Website chat assistant" : "Website form"],
+      ["Came from", lead.source === "chat-assistant" ? "Website chat assistant" : lead.source === "home-video" ? "Home page video" : "Website form"],
     ];
     const table = rows
       .filter(([, v]) => v && String(v).trim())

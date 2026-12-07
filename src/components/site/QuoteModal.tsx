@@ -22,6 +22,8 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
     projectType: "Residential Villa",
     requirement: "",
   });
+  // Honeypot (see lib/lead-spam.ts): hidden from people, filled by bots.
+  const [website, setWebsite] = useState("");
 
   if (!isOpen) return null;
 
@@ -38,10 +40,12 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
           phone: formData.phone,
           email: formData.email,
           city: formData.city,
-          type: "quote",
-          notes: `[Quote Request for: ${productName || "Multiple Items"}] Project: ${
-            formData.projectType
-          }. Details: ${formData.requirement}`,
+          type: "QUOTE",
+          message: `[Quote request${productName ? ` for ${productName}` : ""}] Project: ${formData.projectType}. ${
+            formData.requirement ? `Details: ${formData.requirement}` : ""
+          }`.trim(),
+          ...(productName ? { interest: productName.slice(0, 100) } : {}),
+          website,
         }),
       });
 
@@ -93,7 +97,7 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
               <h3 className="text-2xl font-bold text-ink">Request Submitted</h3>
               <p className="text-sm text-slate-warm max-w-xs mx-auto">
                 Thank you, {formData.name}. Our architectural design specialist will analyze your
-                specifications and call you back within 2 business hours.
+                specifications and call you back.
               </p>
               <button
                 onClick={() => {
@@ -120,6 +124,16 @@ export function QuoteModal({ isOpen, onClose, productName }: QuoteModalProps) {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="absolute -left-[9999px] h-px w-px"
+                />
                 <div>
                   <label className="block text-xs font-bold text-ink mb-1">Full Name *</label>
                   <input
