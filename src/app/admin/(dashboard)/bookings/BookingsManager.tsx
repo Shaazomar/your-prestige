@@ -83,7 +83,7 @@ export function BookingsManager({ permissions }: { permissions: { create: boolea
   async function handleRemind(row: BookingRow) {
     try {
       await sendReminder(row.id);
-      toast.success(row.email ? `Reminder sent to ${row.email}` : "Reminder logged (no email on file)");
+      toast.success(`Reminder sent to ${row.email}`);
       list.refresh();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");

@@ -4,7 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import { logAudit } from "@/lib/audit";
 import { upsertCalendarEvent, deleteCalendarEvent } from "@/lib/google-calendar";
-import { sendEmail } from "@/lib/email";
+import { after } from "next/server";
+import { sendBookingEmail, type BookingMailKind } from "@/lib/notify";
+import { isEmailConfigured } from "@/lib/email";
 import type { ListParams, ListResult } from "@/hooks/useAdminList";
 import { bookingSchema, type BookingInput } from "./schema";
 import type { Prisma } from "@prisma/client";
@@ -109,10 +111,29 @@ export async function updateBooking(id: string, input: BookingInput) {
   return booking;
 }
 
+/** Email the customer about a change to their visit, once the admin's action has returned. */
+async function emailCustomer(kind: BookingMailKind, booking: Prisma.BookingGetPayload<object>) {
+  if (!booking.email) return;
+  const showroom = booking.showroomId
+    ? await prisma.showroom.findUnique({ where: { id: booking.showroomId }, select: { name: true, locality: true, city: true } })
+    : null;
+  await sendBookingEmail(kind, {
+    name: booking.name,
+    email: booking.email,
+    requestedDate: booking.requestedDate,
+    preferredTime: booking.preferredTime,
+    where: showroom ? `${showroom.name}, ${showroom.locality ?? showroom.city}` : "our showroom",
+  });
+}
+
 async function setStatus(id: string, status: "CONFIRMED" | "REJECTED" | "CANCELLED" | "COMPLETED" | "NO_SHOW") {
   const session = await requirePermission("bookings", "edit");
   const before = await prisma.booking.findUniqueOrThrow({ where: { id } });
   const booking = await prisma.booking.update({ where: { id }, data: { status } });
+  if (status === "CONFIRMED" || status === "REJECTED" || status === "CANCELLED") {
+    // Only on a real change, so pressing the button twice does not email twice.
+    if (before.status !== status) after(() => emailCustomer(status === "CONFIRMED" ? "confirmed" : "cancelled", booking));
+  }
   await logAudit({ action: `booking.${status.toLowerCase()}`, entity: "Booking", entityId: id, oldValue: { status: before.status }, newValue: { status }, meta: { by: session.user.id } });
   return booking;
 }
@@ -140,6 +161,7 @@ export async function rescheduleBooking(id: string, newDate: string) {
     where: { id },
     data: { requestedDate: new Date(newDate), status: "RESCHEDULED" },
   });
+  after(() => emailCustomer("rescheduled", booking));
 
   const eventId = await upsertCalendarEvent(booking, before.googleEventId);
   if (eventId && eventId !== before.googleEventId) {
@@ -167,15 +189,22 @@ export async function assignConsultant(id: string, consultantId: string | null) 
 export async function sendReminder(id: string) {
   await requirePermission("bookings", "edit");
   const booking = await prisma.booking.findUniqueOrThrow({ where: { id } });
-  if (booking.email) {
-    await sendEmail({
-      to: booking.email,
-      subject: "Prestige — Visit Reminder",
-      html: `<p>Hi ${booking.name},</p><p>This is a reminder for your showroom visit on ${booking.requestedDate.toLocaleString(
-        "en-IN"
-      )}. We look forward to seeing you!</p>`,
-    });
-  }
+  if (!booking.email) throw new Error("This booking has no email address. Call or WhatsApp the customer instead.");
+  if (!isEmailConfigured()) throw new Error("Email isn't set up yet, so nothing was sent. Add RESEND_API_KEY and EMAIL_FROM.");
+
+  const showroom = booking.showroomId
+    ? await prisma.showroom.findUnique({ where: { id: booking.showroomId }, select: { name: true, locality: true, city: true } })
+    : null;
+  const result = await sendBookingEmail("reminder", {
+    name: booking.name,
+    email: booking.email,
+    requestedDate: booking.confirmedDate ?? booking.requestedDate,
+    preferredTime: booking.preferredTime,
+    where: showroom ? `${showroom.name}, ${showroom.locality ?? showroom.city}` : "our showroom",
+  });
+  // Only record a reminder that was actually sent.
+  if (!result.sent) throw new Error(`The email could not be sent: ${result.error ?? "unknown error"}`);
+
   const updated = await prisma.booking.update({ where: { id }, data: { reminderSentAt: new Date() } });
   await logAudit({ action: "booking.reminder_sent", entity: "Booking", entityId: id });
   return updated;

@@ -1,4 +1,6 @@
 import { unstable_cache } from "next/cache";
+import { after } from "next/server";
+import { notifyNewLead } from "@/lib/notify";
 import { getStorefront } from "@/lib/storefront";
 import { getShowrooms, formatAddress } from "@/lib/showrooms";
 import { getPublishedFaqs } from "@/lib/faqs";
@@ -147,6 +149,25 @@ export function makeTools(onLead: (leadId: string) => void): Tools {
         select: { id: true },
       });
       onLead(row.id);
+      // Tell the team, after the visitor has their reply.
+      after(async () => {
+        const showroom = lead.showroomSlug
+          ? await prisma.showroom
+              .findFirst({ where: { slug: lead.showroomSlug, deletedAt: null }, select: { name: true, email: true } })
+              .catch(() => null)
+          : null;
+        await notifyNewLead({
+          id: row.id,
+          type: lead.type,
+          name: lead.name,
+          phone: lead.phone,
+          message: lead.message,
+          interest: lead.interest,
+          source: "chat-assistant",
+          showroomName: showroom?.name,
+          showroomEmail: showroom?.email,
+        });
+      });
     },
   };
 }

@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { sendEmail } from "@/lib/email";
+import { notifyNewLead, sendBookingEmail } from "@/lib/notify";
 import { upsertCalendarEvent } from "@/lib/google-calendar";
 import { isSpamLead } from "@/lib/lead-spam";
 
@@ -80,16 +80,36 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  const showroom = showroomSlug
+    ? await prisma.showroom.findFirst({
+        where: { slug: showroomSlug, deletedAt: null },
+        select: { id: true, name: true, locality: true, city: true, email: true },
+      })
+    : null;
+
+  // Tell the team, after the visitor has their answer.
+  after(() =>
+    notifyNewLead({
+      id: lead.id,
+      type: lead.type,
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email,
+      city: lead.city,
+      message: lead.message,
+      interest: lead.interest,
+      budget: lead.budget,
+      visitDate: lead.visitDate,
+      preferredTime,
+      source: lead.source,
+      showroomName: showroom?.name,
+      showroomEmail: showroom?.email,
+    })
+  );
+
   // A visit enquiry with a date becomes a real Booking so it lands in the
   // admin Bookings calendar, not just the leads pipeline.
   if (type === "VISIT" && visitDate) {
-    const showroom = showroomSlug
-      ? await prisma.showroom.findFirst({
-          where: { slug: showroomSlug, deletedAt: null },
-          select: { id: true, name: true, locality: true, city: true },
-        })
-      : null;
-
     const booking = await prisma.booking.create({
       data: {
         name: lead.name,
@@ -112,20 +132,15 @@ export async function POST(req: NextRequest) {
     }
 
     if (lead.email) {
-      const where = showroom
-        ? `${showroom.name}, ${showroom.locality ?? showroom.city}`
-        : "our showroom";
-      await sendEmail({
-        to: lead.email,
-        subject: "Prestige showroom visit request",
-        html: `<p>Hi ${lead.name},</p>
-<p>Thank you — we've received your request to visit <strong>${where}</strong> on
-<strong>${new Date(visitDate).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</strong>${
-          preferredTime ? ` around <strong>${preferredTime}</strong>` : ""
-        }.</p>
-<p>Our team will confirm your slot by phone or WhatsApp shortly.</p>
-<p>— Prestige Tiles &amp; Sanitary Ware</p>`,
-      }).catch(() => null);
+      after(() =>
+        sendBookingEmail("received", {
+          name: lead.name,
+          email: lead.email,
+          requestedDate: new Date(visitDate),
+          preferredTime,
+          where: showroom ? `${showroom.name}, ${showroom.locality ?? showroom.city}` : "our showroom",
+        })
+      );
     }
 
     return NextResponse.json(
