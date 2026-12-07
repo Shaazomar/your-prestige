@@ -43,16 +43,17 @@ function readRecents(): string[] {
  * Fullscreen search.
  *
  * Empty state shows recent searches, popular collections and popular
- * products; typing filters instantly. Arrow keys move through a single flat
- * list of hits regardless of which group they belong to, so Enter always has
- * an unambiguous target.
+ * products; typing filters instantly. Enter shows every result for what was
+ * typed; it opens a single suggestion only after the arrow keys (or pointer)
+ * have picked one, so a search never jumps somewhere unasked.
  */
-const EMPTY_RESPONSE: SuggestResponse = { brands: [], products: [], categories: [] };
+const EMPTY_RESPONSE: SuggestResponse = { brands: [], products: [], categories: [], total: 0, corrected: null };
 
 export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   const [query, setQuery] = useState("");
   const [recents, setRecents] = useState<string[]>([]);
-  const [cursor, setCursor] = useState(0);
+  // -1 = nothing picked: Enter searches for the typed words.
+  const [cursor, setCursor] = useState(-1);
   const [response, setResponse] = useState<SuggestResponse>(EMPTY_RESPONSE);
   // Which query `response` answers, so "nothing matches" never flashes while loading.
   const [answered, setAnswered] = useState<string | null>(null);
@@ -64,7 +65,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
     if (isOpen) {
       setRecents(readRecents());
       setQuery("");
-      setCursor(0);
+      setCursor(-1);
       // Autofocus after the entry transition, or the caret lands mid-animation.
       const t = window.setTimeout(() => inputRef.current?.focus(), 120);
       return () => window.clearTimeout(t);
@@ -72,23 +73,35 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
   }, [isOpen]);
 
   // Server-side, debounced — never fetches on every keystroke, and a stale
-  // in-flight request is aborted the moment a newer one is fired.
+  // in-flight request is aborted the moment a newer one is fired. Answers are
+  // kept, so backspacing or reopening is instant.
+  const seen = useRef(new Map<string, SuggestResponse>());
   useEffect(() => {
     if (!isOpen) return;
+    const term = query.trim();
+    setCursor(-1);
+    const known = seen.current.get(term);
+    if (known) {
+      setResponse(known);
+      setAnswered(term);
+      return;
+    }
     const controller = new AbortController();
     const t = window.setTimeout(() => {
-      fetch(`/api/search/suggest?q=${encodeURIComponent(query.trim())}`, { signal: controller.signal })
+      fetch(`/api/search/suggest?q=${encodeURIComponent(term)}`, { signal: controller.signal })
         .then((r) => r.json())
         .then((data: SuggestResponse) => {
+          if (seen.current.size > 50) seen.current.clear();
+          seen.current.set(term, data);
           setResponse(data);
-          setAnswered(query.trim());
+          setAnswered(term);
         })
         .catch((err: unknown) => {
           if (err instanceof DOMException && err.name === "AbortError") return;
           setResponse(EMPTY_RESPONSE);
           setAnswered(query.trim());
         });
-    }, 250);
+    }, 150);
     return () => {
       window.clearTimeout(t);
       controller.abort();
@@ -130,6 +143,12 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
         meta: `${b.count} product${b.count === 1 ? "" : "s"}`,
         group: brandGroup,
       })),
+      ...response.categories.map((c) => ({
+        id: `cat:${c.slug}`,
+        href: c.href,
+        label: c.name,
+        group: "Categories",
+      })),
       ...response.products.map((p) => ({
         id: `prod:${p.slug}`,
         href: `/products/${p.category}/${p.slug}`,
@@ -139,20 +158,16 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
         cover: p.category === "tiles",
         group: productGroup,
       })),
-      ...response.categories.map((c) => ({
-        id: `cat:${c.slug}`,
-        href: c.href,
-        label: c.name,
-        group: "Categories",
-      })),
     ],
     [response, brandGroup, productGroup]
   );
 
   // Keep the cursor in range as the result set shrinks under the user.
   useEffect(() => {
-    setCursor((c) => (c >= hits.length ? 0 : c));
+    setCursor((c) => (c >= hits.length ? -1 : c));
   }, [hits.length]);
+
+  const resultsHref = `/products?q=${encodeURIComponent(trimmed)}`;
 
   const commit = useCallback(
     (hit: Hit) => {
@@ -185,15 +200,18 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
         setCursor((c) => (hits.length ? (c + 1) % hits.length : 0));
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setCursor((c) => (hits.length ? (c - 1 + hits.length) % hits.length : 0));
-      } else if (e.key === "Enter" && e.target === inputRef.current && hits[cursor]) {
-        e.preventDefault();
-        commit(hits[cursor]);
+        setCursor((c) => (hits.length ? (c <= 0 ? hits.length - 1 : c - 1) : -1));
+      } else if (e.key === "Enter" && e.target === inputRef.current) {
+        const hit = hits[cursor] ?? (trimmed ? { id: "all", href: resultsHref, label: trimmed, group: "" } : null);
+        if (hit) {
+          e.preventDefault();
+          commit(hit);
+        }
       }
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [isOpen, hits, cursor, commit, onClose]);
+  }, [isOpen, hits, cursor, commit, onClose, trimmed, resultsHref]);
 
   // Keep the highlighted row in view during keyboard traversal.
   useEffect(() => {
@@ -275,6 +293,19 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
 
             {/* Results. data-lenis-prevent lets this panel scroll by itself. */}
             <div ref={listRef} data-lenis-prevent className="-mx-2 flex-1 overflow-y-auto overscroll-contain px-2 pt-6" aria-busy={loading}>
+              {trimmed && !loading && response.total > 0 && (
+                <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <button
+                    type="button"
+                    onClick={() => commit({ id: "all", href: resultsHref, label: trimmed, group: "" })}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-gold"
+                  >
+                    See all {response.total.toLocaleString("en-IN")} result{response.total === 1 ? "" : "s"} for “{trimmed}”
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  {response.corrected && <span className="text-xs text-faint">Showing matches for “{response.corrected}”</span>}
+                </div>
+              )}
               {hits.length === 0 ? (
                 <p className="py-16 text-center text-muted" role="status">
                   {loading ? "Searching…" : `Nothing matches “${trimmed}”.`}
@@ -330,15 +361,6 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                   );
                 })
               )}
-              {trimmed && response.products.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => commit({ id: "all", href: `/products?q=${encodeURIComponent(trimmed)}`, label: trimmed, group: "" })}
-                  className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-text"
-                >
-                  See all results for “{trimmed}” <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
             </div>
 
             {/* Keyboard hints */}
@@ -352,9 +374,9 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                 <kbd className="rounded border border-line px-1.5 py-0.5">
                   <CornerDownLeft className="h-3 w-3" />
                 </kbd>
-                open
+                search
               </span>
-              <span className="ml-auto hidden sm:inline">{hits.length} results</span>
+              <span className="ml-auto hidden sm:inline">{trimmed ? `${response.total.toLocaleString("en-IN")} products` : ""}</span>
             </div>
           </div>
         </motion.div>

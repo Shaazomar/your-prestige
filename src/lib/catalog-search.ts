@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { toCatalogProduct, PRODUCT_INCLUDE, PUBLIC_PRODUCT_WHERE, PUBLIC_PRODUCT_SQL } from "@/lib/products";
 import { getCategorySubtreeIds } from "@/lib/category-tree";
+import { searchIds } from "@/lib/search";
 import type { CatalogProduct } from "@/lib/catalog";
 
 /**
@@ -105,27 +106,8 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
  * It is passed in rather than looked up here so the search, the count and the
  * facets all filter on exactly the same set of categories.
  */
-/**
- * `ProductVariant` is created by a hand-applied SQL file
- * (prisma/sql/2026-09-15-product-variants.sql), not by `prisma migrate`, so it
- * can be absent from a given database. A `variants: { some: ... }` filter
- * against a missing table throws, and `searchCatalog` used to swallow that
- * into an empty result - every text search then answered "No products found".
- * The answer is cached briefly so this costs one cheap lookup a minute.
- */
-let variantTableCheck: { at: number; ok: boolean } | null = null;
-async function hasVariantTable(): Promise<boolean> {
-  if (variantTableCheck && Date.now() - variantTableCheck.at < 60_000) return variantTableCheck.ok;
-  try {
-    const r = await prisma.$queryRaw<{ ok: boolean }[]>`SELECT to_regclass('public."ProductVariant"') IS NOT NULL AS ok`;
-    variantTableCheck = { at: Date.now(), ok: !!r[0]?.ok };
-  } catch {
-    variantTableCheck = { at: Date.now(), ok: false };
-  }
-  return variantTableCheck.ok;
-}
-
-function buildWhere(f: CatalogFilters, categoryIds?: string[], includeVariants = true): Prisma.ProductWhereInput {
+/** `matched` is the ids the text search found, when there is a query. */
+function buildWhere(f: CatalogFilters, categoryIds?: string[], matched?: string[]): Prisma.ProductWhereInput {
   const and: Prisma.ProductWhereInput[] = [PUBLIC_PRODUCT_WHERE];
 
   // A named category that resolved to nothing must match nothing — falling
@@ -145,29 +127,7 @@ function buildWhere(f: CatalogFilters, categoryIds?: string[], includeVariants =
   if (f.size) and.push({ sizes: { array_contains: f.size } });
   if (f.application) and.push({ applications: { array_contains: f.application } });
 
-  for (const q of [f.q, ...(f.terms ?? [])]) {
-    if (!q) continue;
-    and.push({
-      OR: [
-        { name: { contains: q, mode: "insensitive" } },
-        { collection: { contains: q, mode: "insensitive" } },
-        { description: { contains: q, mode: "insensitive" } },
-        { productCode: { contains: q, mode: "insensitive" } },
-        { sku: { contains: q, mode: "insensitive" } },
-        { finish: { contains: q, mode: "insensitive" } },
-        { material: { contains: q, mode: "insensitive" } },
-        { color: { contains: q, mode: "insensitive" } },
-        // Tile sizes live in the single `size` field ("800X1600"), so "800x1600" finds them.
-        { size: { contains: q, mode: "insensitive" } },
-        { brand: { name: { contains: q, mode: "insensitive" } } },
-        { category: { name: { contains: q, mode: "insensitive" } } },
-        { collectionRelation: { name: { contains: q, mode: "insensitive" } } },
-        // A customer quoting a variant's article code should land on its
-        // product — the variant is what is printed on the box, not the parent.
-        ...(includeVariants ? [{ variants: { some: { sku: { contains: q, mode: "insensitive" as const } } } }] : []),
-      ],
-    });
-  }
+  if (matched) and.push({ id: { in: matched } });
 
   return { AND: and };
 }
@@ -189,17 +149,29 @@ async function runSearch(filters: CatalogFilters): Promise<Omit<CatalogSearchRes
     categoryGroup: filters.categoryGroup,
     brand: filters.brand,
   });
-  const where = buildWhere(filters, scope.categoryIds, await hasVariantTable());
+  const text = [filters.q, ...(filters.terms ?? [])].filter(Boolean).join(" ").trim();
+  const matched = text ? (await searchIds(text)).ids : undefined;
+  const where = buildWhere(filters, scope.categoryIds, matched);
 
-  const [rows, total, facets] = await Promise.all([
-    prisma.product.findMany({
-      where,
-      include: PRODUCT_INCLUDE,
-      orderBy: buildOrder(filters.sort),
-      skip: (page - 1) * perPage,
-      take: perPage,
-    }),
-    prisma.product.count({ where }),
+  const listing = async () => {
+    // A search shows the best matches first unless another sort was chosen.
+    if (matched && (!filters.sort || filters.sort === "featured")) {
+      const found = new Set((await prisma.product.findMany({ where, select: { id: true } })).map((r) => r.id));
+      const ordered = matched.filter((id) => found.has(id));
+      const ids = ordered.slice((page - 1) * perPage, page * perPage);
+      const unordered = await prisma.product.findMany({ where: { id: { in: ids } }, include: PRODUCT_INCLUDE });
+      const byId = new Map(unordered.map((r) => [r.id, r]));
+      return { rows: ids.map((id) => byId.get(id)!).filter(Boolean), total: ordered.length };
+    }
+    const [rows, total] = await Promise.all([
+      prisma.product.findMany({ where, include: PRODUCT_INCLUDE, orderBy: buildOrder(filters.sort), skip: (page - 1) * perPage, take: perPage }),
+      prisma.product.count({ where }),
+    ]);
+    return { rows, total };
+  };
+
+  const [{ rows, total }, facets] = await Promise.all([
+    listing(),
     // Facets deliberately reflect the *unfiltered interactive* scope — the
     // structural "where am I" constraints (category/categoryGroup/brand)
     // still apply, so a brand page's chips only ever show that brand's own
