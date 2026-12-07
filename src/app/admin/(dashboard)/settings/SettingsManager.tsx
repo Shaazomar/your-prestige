@@ -7,7 +7,7 @@ import { CheckCircle2, XCircle, Loader2, ArrowUpRight } from "lucide-react";
 import { AField, ATextArea, AToggle } from "@/components/admin/FormField";
 import { DEFAULT_CHAT_GREETING } from "@/lib/chat/defaults";
 import {
-  getBusinessSettings, saveBusinessSettings, getIntegrationStatuses,
+  getBusinessSettings, saveBusinessSettings, getIntegrationStatuses, sendTestEmail,
   type BusinessSettings, type IntegrationStatus,
 } from "./actions";
 
@@ -20,6 +20,7 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
   const [business, setBusiness] = useState<BusinessSettings | null>(null);
   const [integrations, setIntegrations] = useState<IntegrationStatus[]>([]);
   const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
 
   useEffect(() => {
     getBusinessSettings().then(setBusiness);
@@ -37,6 +38,18 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
       toast.error(err instanceof Error ? err.message : "Save failed");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleTest() {
+    setTesting(true);
+    try {
+      const r = await sendTestEmail();
+      (r.ok ? toast.success : toast.error)(r.message);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Test failed");
+    } finally {
+      setTesting(false);
     }
   }
 
@@ -72,6 +85,27 @@ export function SettingsManager({ canEdit }: { canEdit: boolean }) {
         <AField label="Google Maps URL" value={business.mapUrl} onChange={(e) => set("mapUrl", e.target.value)} disabled={!canEdit} />
         <AField label="Hours, Monday–Saturday" value={business.hoursWeekdays} onChange={(e) => set("hoursWeekdays", e.target.value)} disabled={!canEdit} />
         <AField label="Hours, Sunday" value={business.hoursSunday} onChange={(e) => set("hoursSunday", e.target.value)} disabled={!canEdit} />
+        <div className="space-y-3 border-t border-white/8 pt-5">
+          <p className="text-sm font-medium text-white/70">Email alerts</p>
+          <AField
+            label="Send new enquiries to"
+            value={business.leadAlertEmail}
+            onChange={(e) => set("leadAlertEmail", e.target.value)}
+            placeholder="sales@yourdomain.com, owner@yourdomain.com"
+            disabled={!canEdit}
+            hint="Every contact, quote and visit form and every chat lead is emailed here. Separate several addresses with commas. Empty = the business email above. A showroom's own email is added when the enquiry is for that showroom."
+          />
+          {integrations.some((i) => i.name.startsWith("Resend") && !i.configured) && (
+            <p className="rounded-lg border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
+              Email isn&apos;t switched on yet. Add RESEND_API_KEY and EMAIL_FROM to the server settings, then redeploy.
+            </p>
+          )}
+          {canEdit && (
+            <button type="button" onClick={handleTest} disabled={testing} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-white/70 transition-colors hover:border-gold hover:text-gold disabled:opacity-60">
+              {testing ? "Sending…" : "Send a test email (save first)"}
+            </button>
+          )}
+        </div>
         {save}
       </form>
 

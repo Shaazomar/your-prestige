@@ -6,6 +6,7 @@ import { logAudit } from "@/lib/audit";
 import type { Prisma } from "@prisma/client";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getBusiness } from "@/lib/business";
+import { LEAD_ALERT_KEY, parseEmailList, sendTestAlert } from "@/lib/notify";
 
 /**
  * Everything here is read by the public site (lib/business.ts, the chat
@@ -40,6 +41,8 @@ export interface BusinessSettings {
   chatEnabled: boolean;
   /** Its opening message. Empty = the built-in greeting. */
   chatGreeting: string;
+  /** Who is emailed when an enquiry arrives. Comma-separated. Empty = the business email above. */
+  leadAlertEmail: string;
 }
 
 const KEYS = {
@@ -57,6 +60,7 @@ const KEYS = {
   whatsappGreeting: "whatsapp.greeting",
   ga4MeasurementId: "analytics.ga4Id",
   chatGreeting: "chat.greeting",
+  leadAlertEmail: LEAD_ALERT_KEY,
 } as const;
 
 export async function getBusinessSettings(): Promise<BusinessSettings> {
@@ -65,7 +69,7 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
   // built-in defaults), so a blank field never hides a live value.
   const [live, rows] = await Promise.all([
     getBusiness(),
-    prisma.setting.findMany({ where: { key: { in: ["whatsapp.number", "analytics.ga4Id", "chat.enabled", "chat.greeting"] } } }),
+    prisma.setting.findMany({ where: { key: { in: ["whatsapp.number", "analytics.ga4Id", "chat.enabled", "chat.greeting", LEAD_ALERT_KEY] } } }),
   ]);
   const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   return {
@@ -85,6 +89,7 @@ export async function getBusinessSettings(): Promise<BusinessSettings> {
     ga4MeasurementId: (map["analytics.ga4Id"] as string) ?? "",
     chatEnabled: (map["chat.enabled"] as boolean) ?? true,
     chatGreeting: (map["chat.greeting"] as string) ?? "",
+    leadAlertEmail: (map[LEAD_ALERT_KEY] as string) ?? "",
   };
 }
 
@@ -97,6 +102,11 @@ export async function saveBusinessSettings(data: BusinessSettings) {
   const wa = (data.whatsappNumber ?? "").replace(/[^\d+]/g, "");
   if (wa && wa.replace(/\D/g, "").length < 10) throw new Error("WhatsApp number needs the country code, e.g. +918182996633.");
 
+  const alertRaw = String(data.leadAlertEmail ?? "").trim();
+  const alertList = parseEmailList(alertRaw);
+  const entries = alertRaw.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  if (entries.length !== alertList.length) throw new Error("One of the alert email addresses isn't valid. Separate several with commas.");
+
   const mappings: Record<string, Prisma.InputJsonValue> = {
     "chat.enabled": !!data.chatEnabled,
     // The site reads business.whatsapp; whatsapp.number is kept in step for older readers.
@@ -105,7 +115,7 @@ export async function saveBusinessSettings(data: BusinessSettings) {
   };
   for (const [field, key] of Object.entries(KEYS) as [keyof typeof KEYS, string][]) {
     const v = String(data[field] ?? "").trim();
-    mappings[key] = field === "ga4MeasurementId" ? ga4 : field === "chatGreeting" ? v.slice(0, 400) : v;
+    mappings[key] = field === "ga4MeasurementId" ? ga4 : field === "chatGreeting" ? v.slice(0, 400) : field === "leadAlertEmail" ? alertList.join(", ") : v;
   }
 
   await prisma.$transaction(
@@ -134,4 +144,14 @@ export async function getIntegrationStatuses(): Promise<IntegrationStatus[]> {
     { name: "Google Calendar", configured: !!(process.env.GOOGLE_SERVICE_ACCOUNT_JSON && process.env.GOOGLE_CALENDAR_ID), envVars: ["GOOGLE_SERVICE_ACCOUNT_JSON", "GOOGLE_CALENDAR_ID"] },
     { name: "Google Analytics 4", configured: !!(process.env.GA4_PROPERTY_ID && process.env.GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON), envVars: ["GA4_PROPERTY_ID", "GOOGLE_ANALYTICS_SERVICE_ACCOUNT_JSON"] },
   ];
+}
+
+/** Sends a test message to the alert inboxes, so the owner can see email works. */
+export async function sendTestEmail(): Promise<{ ok: boolean; message: string }> {
+  await requirePermission("settings", "settings");
+  const r = await sendTestAlert();
+  if (r.sent) return { ok: true, message: `Test email sent to ${r.to.join(", ")}.` };
+  if (r.error === "not-configured") return { ok: false, message: "Email isn't set up yet. Add RESEND_API_KEY and EMAIL_FROM in the server settings." };
+  if (r.error === "no-recipient") return { ok: false, message: "Add an alert email address above (or a business email) and save first." };
+  return { ok: false, message: `Resend refused it: ${r.error}` };
 }
